@@ -286,6 +286,23 @@
       renderQuestions();
     });
 
+    // collapsible filter panel (remembered; starts collapsed on small screens)
+    const layout = document.querySelector('.practice-layout');
+    const collapseBtn = document.getElementById('collapse-filters');
+    const showBtn = document.getElementById('show-filters');
+    function setCollapsed(c, focus) {
+      layout.classList.toggle('collapsed', c);
+      showBtn.hidden = !c;
+      collapseBtn.setAttribute('aria-expanded', String(!c));
+      showBtn.setAttribute('aria-expanded', String(!c));
+      store.set('filtersCollapsed', c);
+      if (focus) (c ? showBtn : collapseBtn).focus();
+    }
+    collapseBtn.addEventListener('click', () => setCollapsed(true, true));
+    showBtn.addEventListener('click', () => setCollapsed(false, true));
+    const small = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+    setCollapsed(store.get('filtersCollapsed', small), false);
+
     const onlyAuto = document.getElementById('only-auto');
     onlyAuto.addEventListener('change', () => { P.onlyAuto = onlyAuto.checked; renderQuestions(); });
     const hideDone = document.getElementById('hide-done');
@@ -589,7 +606,20 @@
     return wrap;
   }
 
+  function updateFilterSummary() {
+    const el = document.getElementById('filter-summary');
+    if (!el) return;
+    const parts = [];
+    if (P.sources.size < META.sources.length) parts.push(`${P.sources.size}/${META.sources.length} sources`);
+    if (P.lessons.size < META.lessons.length) parts.push(`${P.lessons.size}/${META.lessons.length} lessons`);
+    if (P.search) parts.push(`“${P.search}”`);
+    if (P.onlyAuto) parts.push('auto-checked only');
+    if (P.hideDone) parts.push('hiding solved');
+    el.textContent = parts.length ? '· ' + parts.join(' · ') : '· all questions';
+  }
+
   function updateProgress() {
+    updateFilterSummary();
     // progress across the questions selected by source + lesson (ignoring search/hide)
     const pool = QUESTIONS.filter(q => P.sources.has(q.source) && P.lessons.has(q.lesson));
     const done = pool.filter(isDone).length;

@@ -50,7 +50,12 @@
       <aside class="filters" id="filters" aria-label="Question filters">
         <div class="filter-head">
           <h2>Filters</h2>
-          <button class="link-btn" id="reset-filters">Reset</button>
+          <div class="filter-head-actions">
+            <button class="link-btn" id="reset-filters">Reset</button>
+            <button class="icon-btn small" id="collapse-filters" title="Hide filters" aria-label="Hide filters" aria-controls="filters" aria-expanded="true">
+              <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
         </div>
         <input type="search" id="q-search" placeholder="Search questions…" aria-label="Search questions">
 
@@ -78,6 +83,10 @@
       </aside>
 
       <div class="q-main">
+        <button class="btn show-filters" id="show-filters" aria-controls="filters" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          Filters <span class="filter-summary" id="filter-summary"></span>
+        </button>
         <div class="q-progress" id="q-progress"></div>
         <div class="q-status" id="q-status" aria-live="polite"></div>
         <div id="q-list"></div>

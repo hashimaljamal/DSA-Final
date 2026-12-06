@@ -46,6 +46,24 @@ body {
 }
 button { font: inherit; color: inherit; }
 
+/* ---------- Scrollbars (follow the theme) ---------- */
+:root { --scroll-thumb: #c3c9d1; --scroll-thumb-hover: #9aa3ae; }
+[data-theme="dark"] { --scroll-thumb: #3a424d; --scroll-thumb-hover: #55606d; }
+html, .toc, .filters, pre, .table-wrap, .tabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+html { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb); border-radius: 999px;
+  border: 3px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: padding-box; border: 3px solid transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+
 /* ---------- Top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 20;
@@ -154,6 +172,20 @@ tr:last-child td { border-bottom: 0; }
 }
 .filter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .filter-head h2 { font-size: 16px; margin: 0; }
+.filter-head-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn.small { width: 28px; height: 28px; border-radius: 7px; }
+.icon-btn.small svg { width: 16px; height: 16px; }
+
+/* collapsible filter panel */
+.practice-layout { transition: grid-template-columns .2s ease; }
+.practice-layout.collapsed { grid-template-columns: minmax(0, 1fr); }
+.practice-layout.collapsed .filters { display: none; }
+.show-filters {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;
+}
+.show-filters svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.show-filters[hidden] { display: none; }
+.filter-summary { font-weight: 500; color: var(--muted); font-size: 13px; }
 .filters input[type="search"] {
   width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
   background: var(--surface); color: var(--text); font: inherit; font-size: 14px; margin-bottom: 8px;
