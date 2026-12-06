@@ -193,8 +193,56 @@
     search: '',
     shuffle: false,
     modes: {},          // question id -> 'practice' | 'solution'
+    answers: {},        // question id -> [typed answer per check]
+    results: {},        // question id -> [true/false per check]
+    self: {},           // question id -> 'right' | 'wrong' (self-marked)
+    scratch: {},        // question id -> scratch text
+    onlyAuto: false,
+    hideDone: false,
     order: null
   };
+
+  /* ---------- answer checking ---------- */
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', 'ⁿ': 'n',
+                '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  function baseNorm(s) {
+    return String(s).toLowerCase()
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ₀-₉]/g, ch => SUP[ch] || ch)
+      .replace(/[−–—]/g, '-').replace(/×/g, '*').replace(/·/g, '')
+      .replace(/(\d),(?=\d{3}\b)/g, '$1');           // 10,000 -> 10000
+  }
+  function tokens(s) { return baseNorm(s).match(/-?[a-z0-9]+/g) || []; }
+  function normalize(s, type) {
+    switch (type) {
+      case 'set': return tokens(s).sort().join(' ');
+      case 'text': return baseNorm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+      case 'symbols': return baseNorm(s).replace(/[\s,]+/g, '');
+      case 'expr': {
+        let t = baseNorm(s).replace(/\s+/g, '').replace(/[\^*]/g, '');
+        const m = t.match(/^(?:big-?)?(?:o|θ|theta|ω|omega)\((.*)\)$/);
+        if (m) t = m[1];
+        return t.replace(/[()]/g, '').replace(/log2/g, 'log');
+      }
+      default: return tokens(s).join(' ');
+    }
+  }
+  function isCorrect(input, check) {
+    if (!String(input).trim()) return null;
+    const accepted = [check.answer].concat(check.alts || []);
+    // Sequences of single letters/digits (e.g. "A B G C"): also accept them typed without separators ("ABGC").
+    if (check.type === 'seq' || !check.type) {
+      const gotJoined = tokens(input).join('');
+      if (accepted.some(a => tokens(a).every(t => t.length === 1) && tokens(a).join('') === gotJoined)) return true;
+    }
+    const got = normalize(input, check.type);
+    return accepted.some(a => normalize(a, check.type) === got);
+  }
+  function isDone(q) {
+    if (P.self[q.id] === 'right') return true;
+    if (!q.checks || !q.checks.length) return false;
+    const r = P.results[q.id] || [];
+    return q.checks.every((_, i) => r[i] === true);
+  }
 
   function initPractice() {
     const savedSources = store.get('sources', null);
@@ -202,6 +250,10 @@
     META.sources.forEach(s => { if (!savedSources || savedSources.includes(s.key)) P.sources.add(s.key); });
     META.lessons.forEach(l => { if (!savedLessons || savedLessons.includes(l.key)) P.lessons.add(l.key); });
     P.modes = store.get('modes', {});
+    P.answers = store.get('answers', {});
+    P.results = store.get('results', {});
+    P.self = store.get('self', {});
+    P.scratch = store.get('scratch', {});
 
     buildChecks('source', META.sources, P.sources);
     buildChecks('lesson', META.lessons, P.lessons);
@@ -232,6 +284,16 @@
       P.shuffle = shuffle.checked;
       P.order = P.shuffle ? shuffled(QUESTIONS.map(q => q.id)) : null;
       renderQuestions();
+    });
+
+    const onlyAuto = document.getElementById('only-auto');
+    onlyAuto.addEventListener('change', () => { P.onlyAuto = onlyAuto.checked; renderQuestions(); });
+    const hideDone = document.getElementById('hide-done');
+    hideDone.addEventListener('change', () => { P.hideDone = hideDone.checked; renderQuestions(); });
+    document.getElementById('reset-progress').addEventListener('click', () => {
+      if (!window.confirm('Clear all your typed answers, checks and self-marks?')) return;
+      P.answers = {}; P.results = {}; P.self = {}; P.scratch = {};
+      persist(); renderQuestions();
     });
 
     renderQuestions();
@@ -306,11 +368,17 @@
     store.set('sources', Array.from(P.sources));
     store.set('lessons', Array.from(P.lessons));
     store.set('modes', P.modes);
+    store.set('answers', P.answers);
+    store.set('results', P.results);
+    store.set('self', P.self);
+    store.set('scratch', P.scratch);
   }
 
   function visibleQuestions() {
     let list = QUESTIONS.filter(q => P.sources.has(q.source) && P.lessons.has(q.lesson));
     if (P.search) list = list.filter(q => (q.q + ' ' + q.a).toLowerCase().includes(P.search));
+    if (P.onlyAuto) list = list.filter(q => q.checks && q.checks.length);
+    if (P.hideDone) list = list.filter(q => !isDone(q));
     if (P.order) {
       const pos = new Map(P.order.map((id, i) => [id, i]));
       list.sort((a, b) => pos.get(a.id) - pos.get(b.id));
@@ -329,6 +397,7 @@
     status.textContent = `Showing ${list.length} of ${QUESTIONS.length} questions` +
       (list.length ? ` · ${solved} with solution open` : '');
 
+    updateProgress();
     const box = document.getElementById('q-list');
     box.innerHTML = '';
     if (!list.length) {
@@ -343,8 +412,9 @@
   function card(q, n) {
     const mode = P.modes[q.id] || 'practice';
     const el = document.createElement('article');
-    el.className = 'q-card';
+    el.className = 'q-card' + (isDone(q) ? ' done' : '');
     el.id = 'q-' + q.id;
+    const rerender = () => { el.replaceWith(card(q, n)); updateStatusOnly(); };
 
     const top = document.createElement('div');
     top.className = 'q-top';
@@ -356,7 +426,9 @@
     const src = sourceInfo[q.source] || { label: q.source, cls: '' };
     const les = lessonInfo[q.lesson] || { label: q.lesson };
     tags.innerHTML = `<span class="tag ${src.cls}">${escapeHtml(src.label)}${q.ref ? ' · ' + escapeHtml(q.ref) : ''}</span>` +
-      `<span class="tag">${escapeHtml(les.label)}</span>`;
+      `<span class="tag">${escapeHtml(les.label)}</span>` +
+      (q.checks && q.checks.length ? '<span class="tag tag-auto">Auto-check</span>' : '') +
+      (isDone(q) ? '<span class="tag tag-done">✓ Got it</span>' : '');
 
     const seg = document.createElement('div');
     seg.className = 'seg';
@@ -366,13 +438,7 @@
       const b = document.createElement('button');
       b.textContent = m === 'practice' ? 'Practice' : 'Solution';
       b.setAttribute('aria-pressed', String(mode === m));
-      b.addEventListener('click', () => {
-        P.modes[q.id] = m;
-        persist();
-        const fresh = card(q, n);
-        el.replaceWith(fresh);
-        updateStatusOnly();
-      });
+      b.addEventListener('click', () => { P.modes[q.id] = m; persist(); rerender(); });
       seg.appendChild(b);
     });
     top.append(num, tags, seg);
@@ -381,6 +447,8 @@
     body.className = 'q-body';
     render(q.q, body);
     el.append(top, body);
+
+    if (q.checks && q.checks.length) el.appendChild(checkBox(q, el));
 
     if (mode === 'solution') {
       const sol = document.createElement('div');
@@ -392,14 +460,146 @@
       render(q.a, content);
       sol.append(lab, content);
       el.appendChild(sol);
+      if (!(q.checks && q.checks.length)) el.appendChild(selfMark(q, rerender));
     } else {
       const work = document.createElement('textarea');
       work.className = 'q-work';
-      work.placeholder = 'Scratch space: work it out here, then flip to Solution to check.';
+      work.placeholder = q.checks && q.checks.length
+        ? 'Scratch space for your working.'
+        : 'Scratch space: write your answer, then flip to Solution and mark yourself.';
       work.setAttribute('aria-label', 'Scratch space for question ' + n);
+      work.value = P.scratch[q.id] || '';
+      work.addEventListener('input', () => { P.scratch[q.id] = work.value; persist(); });
       el.appendChild(work);
     }
     return el;
+  }
+
+  function checkBox(q, cardEl) {
+    const box = document.createElement('div');
+    box.className = 'q-check';
+    const head = document.createElement('div');
+    head.className = 'q-check-head';
+    head.innerHTML = '<span>Check your answer</span><span class="hint">Spaces, commas and brackets don’t matter</span>';
+    box.appendChild(head);
+
+    const answers = P.answers[q.id] || [];
+    const results = P.results[q.id] || [];
+    const rows = [];
+    q.checks.forEach((c, i) => {
+      const row = document.createElement('div');
+      row.className = 'q-check-row';
+      const label = document.createElement('label');
+      const inputId = `ans-${q.id}-${i}`;
+      label.setAttribute('for', inputId);
+      label.textContent = c.label;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = inputId;
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.value = answers[i] || '';
+      const fb = document.createElement('span');
+      fb.className = 'q-fb';
+      fb.setAttribute('aria-live', 'polite');
+      setFeedback(input, fb, results[i]);
+      input.addEventListener('input', () => {
+        const a = P.answers[q.id] || (P.answers[q.id] = []);
+        a[i] = input.value;
+        const r = P.results[q.id] || (P.results[q.id] = []);
+        r[i] = undefined;
+        setFeedback(input, fb, undefined);
+        persist();
+      });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runChecks(); } });
+      row.append(label, input, fb);
+      box.appendChild(row);
+      rows.push({ input, fb });
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'q-check-actions';
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.textContent = q.checks.length > 1 ? 'Check answers' : 'Check';
+    btn.addEventListener('click', runChecks);
+    const summary = document.createElement('span');
+    summary.className = 'q-check-sum';
+    actions.append(btn, summary);
+    box.appendChild(actions);
+    updateSummary();
+
+    function runChecks() {
+      const r = P.results[q.id] || (P.results[q.id] = []);
+      const a = P.answers[q.id] || (P.answers[q.id] = []);
+      q.checks.forEach((c, i) => {
+        a[i] = rows[i].input.value;
+        const ok = isCorrect(rows[i].input.value, c);
+        r[i] = ok === null ? undefined : ok;
+        setFeedback(rows[i].input, rows[i].fb, r[i]);
+      });
+      persist();
+      updateSummary();
+      const done = isDone(q);
+      cardEl.classList.toggle('done', done);
+      const tags = cardEl.querySelector('.q-tags');
+      const existing = tags.querySelector('.tag-done');
+      if (done && !existing) tags.insertAdjacentHTML('beforeend', '<span class="tag tag-done">✓ Got it</span>');
+      if (!done && existing) existing.remove();
+      updateProgress();
+    }
+    function updateSummary() {
+      const r = P.results[q.id] || [];
+      const right = q.checks.filter((_, i) => r[i] === true).length;
+      const tried = q.checks.filter((_, i) => r[i] === true || r[i] === false).length;
+      if (!tried) { summary.textContent = ''; return; }
+      summary.textContent = right === q.checks.length
+        ? 'All correct!'
+        : `${right} of ${q.checks.length} correct. Fix the red ones or open the solution.`;
+      summary.className = 'q-check-sum ' + (right === q.checks.length ? 'ok' : 'bad');
+    }
+    return box;
+  }
+
+  function setFeedback(input, fb, result) {
+    input.classList.toggle('ok', result === true);
+    input.classList.toggle('bad', result === false);
+    fb.textContent = result === true ? '✓ Correct' : result === false ? '✗ Not quite' : '';
+    fb.className = 'q-fb' + (result === true ? ' ok' : result === false ? ' bad' : '');
+  }
+
+  function selfMark(q, rerender) {
+    const wrap = document.createElement('div');
+    wrap.className = 'q-self';
+    const label = document.createElement('span');
+    label.textContent = 'Compare with your answer. How did you do?';
+    wrap.appendChild(label);
+    [['right', '✓ Got it right'], ['wrong', '✗ Got it wrong']].forEach(([val, text]) => {
+      const b = document.createElement('button');
+      b.className = 'btn self-' + val;
+      b.textContent = text;
+      b.setAttribute('aria-pressed', String(P.self[q.id] === val));
+      b.addEventListener('click', () => {
+        P.self[q.id] = P.self[q.id] === val ? undefined : val;
+        if (!P.self[q.id]) delete P.self[q.id];
+        persist(); rerender();
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function updateProgress() {
+    // progress across the questions selected by source + lesson (ignoring search/hide)
+    const pool = QUESTIONS.filter(q => P.sources.has(q.source) && P.lessons.has(q.lesson));
+    const done = pool.filter(isDone).length;
+    const missed = pool.filter(q => !isDone(q) && (P.self[q.id] === 'wrong' ||
+      (P.results[q.id] || []).some(r => r === false))).length;
+    const pct = pool.length ? Math.round(100 * done / pool.length) : 0;
+    document.getElementById('q-progress').innerHTML =
+      `<div class="prog-text"><strong>${done}</strong> of ${pool.length} right` +
+      (missed ? ` · <span class="miss">${missed} to revisit</span>` : '') + `<span class="pct">${pct}%</span></div>` +
+      `<div class="prog-bar"><span style="width:${pct}%"></span></div>`;
   }
 
   function updateStatusOnly() {
@@ -407,6 +607,7 @@
     const solved = list.filter(q => P.modes[q.id] === 'solution').length;
     document.getElementById('q-status').textContent =
       `Showing ${list.length} of ${QUESTIONS.length} questions · ${solved} with solution open`;
+    updateProgress();
   }
 
   /* ---------- start ---------- */

@@ -1,9 +1,11 @@
-# CMP 305 · DSA Final Prep
+# Data Structures & Algorithms Final
+
+by Hashim AlJamal · CMP 305 study site
 
 A static study site for the CMP 305 Data Structures & Algorithms final:
 
 - **Notes** — full lecture notes (lectures 0–11, slides + video transcripts + both practice docs), with a section filter and table of contents.
-- **Practice** — 174 questions from the Final practice sheet, the Midterm 2 practice sheet, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**.
+- **Practice** — 174 questions from the Final practice sheet, the Midterm 2 practice sheet, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**. 98 questions with definite answers (outputs, traversals, heap arrays, Big-O…) have **Check your answer** boxes that mark you right or wrong; the rest let you mark yourself after reading the solution. Progress is saved in your browser.
 - **Summary** — the whole course on one page.
 - **Cheat sheet** — everything condensed into dense columns (use the Print button).
 
@@ -22,6 +24,7 @@ All content lives in `content/`:
 | `content/summary.md` | Summary tab |
 | `content/cheatsheet.md` | Cheat sheet tab |
 | `content/questions/*.yaml` | Practice questions, one file per lesson |
+| `content/checks.yaml` | Auto-check answers, keyed by question id (format explained at the top of the file) |
 
 Each question looks like:
 

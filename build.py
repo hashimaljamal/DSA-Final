@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bundle the site's content into js/content.js.
 
-Edit the sources in content/ (notes.md, summary.md, cheatsheet.md, questions/*.yaml),
+Edit the sources in content/ (notes.md, summary.md, cheatsheet.md, questions/*.yaml, checks.yaml),
 then run:  python3 build.py
 
 The page loads js/content.js directly, so it works from GitHub Pages or by opening
@@ -61,6 +61,22 @@ def main() -> int:
             errors.append(f"{qid}: unknown lesson {q.get('lesson')}")
         q["q"] = str(q.get("q", "")).strip()
         q["a"] = str(q.get("a", "")).strip()
+    checks = yaml.safe_load((CONTENT / "checks.yaml").read_text(encoding="utf-8")) or {}
+    by_id = {q["id"]: q for q in questions}
+    for qid, items in checks.items():
+        if qid not in by_id:
+            errors.append(f"checks.yaml: unknown question id {qid}")
+            continue
+        for c in items:
+            if "label" not in c or "answer" not in c:
+                errors.append(f"checks.yaml {qid}: each check needs label and answer")
+            c["answer"] = str(c.get("answer", ""))
+            c["alts"] = [str(a) for a in c.get("alts", [])]
+            c.setdefault("type", "seq")
+            if c["type"] not in ("seq", "set", "expr", "text", "symbols"):
+                errors.append(f"checks.yaml {qid}: bad type {c['type']}")
+        by_id[qid]["checks"] = items
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -87,7 +103,7 @@ def main() -> int:
     for q in questions:
         by_source[q["source"]] = by_source.get(q["source"], 0) + 1
         by_lesson[q["lesson"]] = by_lesson.get(q["lesson"], 0) + 1
-    print(f"{len(questions)} questions")
+    print(f"{len(questions)} questions, {sum(1 for q in questions if q.get('checks'))} auto-checkable")
     print("by source:", by_source)
     print("by lesson:", by_lesson)
     return 0

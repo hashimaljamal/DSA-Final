@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CMP 305 · DSA Final Prep</title>
+  <title>Data Structures &amp; Algorithms Final · by Hashim AlJamal</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f6feb'/><circle cx='16' cy='9' r='4' fill='white'/><circle cx='9' cy='22' r='4' fill='white'/><circle cx='23' cy='22' r='4' fill='white'/><path d='M14 12 L10.5 19 M18 12 L21.5 19' stroke='white' stroke-width='2'/></svg>">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="vendor/highlight/github.min.css" id="hl-light">
@@ -17,8 +17,8 @@
         <svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="4"/><circle cx="8" cy="23" r="4"/><circle cx="24" cy="23" r="4"/><path d="M14 11.5 L10 19.5 M18 11.5 L22 19.5"/></svg>
       </span>
       <div>
-        <div class="brand-title">CMP 305 · DSA Final</div>
-        <div class="brand-sub">Data Structures &amp; Algorithms</div>
+        <div class="brand-title">Data Structures &amp; Algorithms Final</div>
+        <div class="brand-sub">by Hashim AlJamal</div>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
@@ -71,10 +71,14 @@
             <button data-global="solution">All solutions</button>
           </div>
           <label class="check"><input type="checkbox" id="shuffle"> Shuffle order</label>
+          <label class="check"><input type="checkbox" id="only-auto"> Only auto-checked questions</label>
+          <label class="check"><input type="checkbox" id="hide-done"> Hide questions I got right</label>
+          <button class="link-btn reset-progress" id="reset-progress">Reset my progress</button>
         </fieldset>
       </aside>
 
       <div class="q-main">
+        <div class="q-progress" id="q-progress"></div>
         <div class="q-status" id="q-status" aria-live="polite"></div>
         <div id="q-list"></div>
       </div>

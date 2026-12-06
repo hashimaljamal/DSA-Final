@@ -1,0 +1,353 @@
+# Auto-check answers for practice questions.
+# Each entry: question id -> list of checks.
+#   label:  what to type
+#   answer: the accepted answer
+#   alts:   other accepted answers (optional)
+#   type:   seq (default: compares tokens in order, ignoring brackets/commas/arrows)
+#           set  (same tokens in any order)
+#           expr (Big-O / formulas: ignores spaces, ^, and the O( ) wrapper)
+#           text (words, ignoring punctuation)
+#           symbols (exact characters, ignoring spaces and commas)
+
+# ---------- 0 Memory ----------
+mem-odd-columns:
+  - {label: "Printed count", answer: "2"}
+mem-all-odd-columns:
+  - {label: "Returned value", answer: "2"}
+mem-where-lives:
+  - {label: "(a) counter", answer: "global", type: text, alts: ["global data", "static", "global static"]}
+  - {label: "(b) n", answer: "stack", type: text}
+  - {label: "(c) local", answer: "stack", type: text}
+  - {label: "(d) p", answer: "stack", type: text}
+  - {label: "(e) the n ints", answer: "heap", type: text}
+  - {label: "(f) calls", answer: "static", type: text, alts: ["global", "global data", "global static"]}
+
+# ---------- 1 Recursion ----------
+rec-fact-trace:
+  - {label: "Fact(5) returns", answer: "120"}
+rec-fact-optimised:
+  - {label: "Number of calls", answer: "4"}
+rec-sum-trace:
+  - {label: "sum(3) returns", answer: "6"}
+rec-power-calls:
+  - {label: "Total calls", answer: "5"}
+  - {label: "Returned value", answer: "32"}
+rec-fib-calls:
+  - {label: "Total calls for fib(5)", answer: "15"}
+  - {label: "Times fib(2) is computed", answer: "3"}
+rec-mystery-print:
+  - {label: "Output", answer: "5 3 1 1 3 5"}
+rec-mystery-mult:
+  - {label: "m(4, 3)", answer: "12"}
+rec-digits:
+  - {label: "digits(4096)", answer: "4"}
+rec-space:
+  - {label: "Recursive space", answer: "O(n)", type: expr}
+  - {label: "Iterative space", answer: "O(1)", type: expr}
+
+# ---------- 2 Analysis ----------
+an-arrange:
+  - {label: "Order (e.g. f1 < f2 < …)", answer: "f4 f2 f5 f1 f3"}
+an-sum-count:
+  - {label: "f(N)", answer: "3N+4", type: expr}
+  - {label: "Big-O", answer: "O(N)", type: expr}
+an-samples-1-4:
+  - {label: "Sample 1", answer: "O(n^2)", type: expr}
+  - {label: "Sample 2", answer: "O(n^2)", type: expr}
+  - {label: "Sample 3", answer: "O(n log n)", type: expr}
+  - {label: "Sample 4", answer: "O(n log n)", type: expr}
+an-crossover:
+  - {label: "Smallest integer n where n² is larger", answer: "6"}
+an-simplify:
+  - {label: "(a)", answer: "O(n^3)", type: expr}
+  - {label: "(b)", answer: "O(n^2)", type: expr}
+  - {label: "(c)", answer: "O(n^4)", type: expr}
+  - {label: "(d)", answer: "O(n^3)", type: expr}
+an-loops-a:
+  - {label: "(a)", answer: "O(log n)", type: expr}
+  - {label: "(b)", answer: "O(n^2)", type: expr}
+  - {label: "(c)", answer: "O(n log n)", type: expr}
+  - {label: "(d)", answer: "O(n^2)", type: expr}
+an-loops-b:
+  - {label: "(a)", answer: "O(n^2)", type: expr}
+  - {label: "(b)", answer: "O(n log n)", type: expr}
+  - {label: "(c)", answer: "O(1)", type: expr}
+  - {label: "(d)", answer: "O(n)", type: expr}
+an-space:
+  - {label: "(a) linear search", answer: "O(1)", type: expr}
+  - {label: "(b) findMax", answer: "O(1)", type: expr}
+  - {label: "(c) Fibonacci table", answer: "O(n)", type: expr}
+  - {label: "(d) copy n×n matrix", answer: "O(n^2)", type: expr}
+  - {label: "(e) recursive factorial", answer: "O(n)", type: expr}
+an-logs:
+  - {label: "(a) log(n²)", answer: "O(log n)", type: expr}
+  - {label: "(b) 2^(log₂ n)", answer: "n", type: expr, alts: ["O(n)"]}
+  - {label: "(d) log(n!)", answer: "O(n log n)", type: expr, alts: ["Θ(n log n)"]}
+an-growth-values:
+  - {label: "O(n²) time at n = 4000 (seconds)", answer: "16"}
+
+# ---------- 5 Vector ----------
+vec-mid2-q1a:
+  - {label: "Contents at print A", answer: "3 6 9 12 15"}
+  - {label: "Contents at print B", answer: "6 7 9 12 15 21"}
+  - {label: "Capacity at the end", answer: "8"}
+vec-mid2-q1b:
+  - {label: "Final contents", answer: "5 5 8 8 1"}
+  - {label: "Final size", answer: "5"}
+vec-lec-insert:
+  - {label: "Final contents", answer: "1 2 3 4"}
+  - {label: "Final capacity", answer: "8"}
+vec-lec-copy:
+  - {label: "a", answer: "999 20 30 40 50 60"}
+  - {label: "b", answer: "999 -1 30 40 50 60"}
+vec-lec-remove:
+  - {label: "k after remove(5)", answer: "7 5 9"}
+  - {label: "remove(42) returns", answer: "false", type: text, alts: ["0"]}
+vec-fill-ctor:
+  - {label: "Size", answer: "4"}
+  - {label: "Capacity", answer: "6"}
+  - {label: "Contents", answer: "7 7 7 1"}
+vec-reserve:
+  - {label: "Size", answer: "6"}
+  - {label: "Capacity", answer: "10"}
+  - {label: "Allocations", answer: "2"}
+vec-capacity-count:
+  - {label: "Capacities after 1, 2, 3, 5, 9, 17 pushes", answer: "1 2 4 8 16 32"}
+vec-mixed-trace:
+  - {label: "Contents", answer: "4"}
+  - {label: "Capacity", answer: "8"}
+
+# ---------- 6 Linked list ----------
+ll-lec-pointers:
+  - {label: "(a)", answer: "H E"}
+  - {label: "(b)", answer: "E A"}
+  - {label: "(c)", answer: "H A"}
+ll-lec-demo:
+  - {label: "Final list", answer: "1 2"}
+ll-new-trace:
+  - {label: "Final list", answer: "1 4 5"}
+  - {label: "Size", answer: "3"}
+
+# ---------- 7 Stack & queue ----------
+sq-mid2-q2:
+  - {label: "Output (a)", answer: "20 50 30"}
+  - {label: "Output (b)", answer: "40 4 1"}
+  - {label: "Output (c)", answer: "30 10 5"}
+sq-mid2-q3:
+  - {label: "First output line", answer: "3 0 5"}
+  - {label: "Second output line", answer: "40 1 1"}
+  - {label: "S3 top → bottom", answer: "40 4 3 2 1"}
+sq-lec-63:
+  - {label: "Values returned by the pops, in order (write error for the failed one)", answer: "3 5 error 4 8"}
+  - {label: "Final stack (bottom → top)", answer: "7 9 6"}
+sq-lec-64:
+  - {label: "Values returned by the dequeues, in order", answer: "5 3 error 7"}
+  - {label: "Final queue (front → back)", answer: "9 4"}
+sq-new-balance:
+  - {label: "(a)", answer: "balanced", type: text}
+  - {label: "(b)", answer: "unbalanced", type: text, alts: ["not balanced"]}
+sq-new-reverse-queue:
+  - {label: "Q front → back", answer: "4 3 2 1"}
+sq-new-reverse-string:
+  - {label: "Stack prints", answer: "KCATS"}
+  - {label: "Queue prints", answer: "STACK"}
+sq-new-mixed:
+  - {label: "Output", answer: "4 2 3 7 3"}
+
+# ---------- 7 Circular & doubly ----------
+cd-mid2-q4:
+  - {label: "1st print", answer: "6 8 5 2"}
+  - {label: "first last size", answer: "6 2 4"}
+  - {label: "2nd print", answer: "8 5 2 6 9"}
+  - {label: "3rd print", answer: "5 2 6"}
+  - {label: "first last", answer: "5 6"}
+cd-mid2-q5:
+  - {label: "printForward (1st)", answer: "12 6 2 4 8 10"}
+  - {label: "p, p->prev, p->next", answer: "4 2 8"}
+  - {label: "printForward (2nd)", answer: "12 6 2 99 4 8 10"}
+  - {label: "printBackward", answer: "10 8 4 99 6 12"}
+  - {label: "contains(2) contains(99) size", answer: "0 1 6"}
+cd-lec-rotate:
+  - {label: "A B C D after rotate()", answer: "B C D A"}
+cd-lec-roundrobin:
+  - {label: "P1 finishes at", answer: "8"}
+  - {label: "P2 finishes at", answer: "9"}
+  - {label: "P3 finishes at", answer: "12"}
+cd-new-circ-trace:
+  - {label: "Final list", answer: "5 9 2 4"}
+  - {label: "first()", answer: "5"}
+  - {label: "last()", answer: "4"}
+cd-new-dll-trace:
+  - {label: "printForward", answer: "50 40 35 30 10"}
+  - {label: "p->data and size", answer: "40 5"}
+cd-new-reverse-stop:
+  - {label: "Swaps for 5 nodes", answer: "2"}
+  - {label: "Swaps for 6 nodes", answer: "3"}
+
+# ---------- 8 Trees ----------
+tr-final-q3:
+  - {label: "Height", answer: "5"}
+  - {label: "Nodes at depth 5", answer: "32"}
+tr-final-q11:
+  - {label: "Structure", answer: "right skewed", type: text, alts: ["right-skewed", "rightskewed", "no left children", "no left child", "right skewed tree"]}
+tr-final-q6:
+  - {label: "Visit order", answer: "A B G C D F N X W R"}
+tr-lec-terms:
+  - {label: "Leaves", answer: "D I J F K H", type: set}
+  - {label: "Degree of the tree", answer: "3"}
+  - {label: "Height of B", answer: "2"}
+  - {label: "Height of the tree", answer: "3"}
+  - {label: "Depth of K", answer: "3"}
+  - {label: "Ancestors of K", answer: "G C A", type: set}
+  - {label: "Descendants of B", answer: "D E F I J", type: set}
+tr-lec-traversal-9:
+  - {label: "Preorder", answer: "1 2 3 4 5 6 7 8 9"}
+  - {label: "Inorder", answer: "4 3 5 2 6 1 8 7 9"}
+  - {label: "Postorder", answer: "4 5 3 6 2 8 9 7 1"}
+tr-lec-traversal-aj:
+  - {label: "Preorder", answer: "A B D E H C F G I J"}
+  - {label: "Inorder", answer: "D B H E A F C I G J"}
+  - {label: "Postorder", answer: "D H E B F I J G C A"}
+tr-lec-array:
+  - {label: "Left child index", answer: "9"}
+  - {label: "Right child index", answer: "10"}
+  - {label: "Parent of index 10", answer: "4"}
+tr-lec-perfect-15:
+  - {label: "(a) nodes", answer: "15"}
+  - {label: "(b) height", answer: "3"}
+tr-new-reconstruct:
+  - {label: "Postorder", answer: "4 5 2 6 3 1"}
+  - {label: "Level order", answer: "1 2 3 4 5 6"}
+tr-new-expression:
+  - {label: "Preorder (prefix)", answer: "*+34-52", type: symbols}
+  - {label: "Postorder (postfix)", answer: "34+52-*", type: symbols}
+  - {label: "Value", answer: "21"}
+tr-new-complete-height:
+  - {label: "(a) height", answer: "6"}
+  - {label: "(b) fewest nodes", answer: "5"}
+  - {label: "(b) most nodes", answer: "31"}
+  - {label: "(c) max on level 5", answer: "32"}
+tr-new-pre-post:
+  - {label: "The tree is…", answer: "one node", type: text, alts: ["single node", "1 node", "exactly one node", "a single node", "only one node", "one node or empty", "empty or one node"]}
+tr-new-array-skewed:
+  - {label: "Array size", answer: "15"}
+  - {label: "Wasted slots", answer: "11"}
+tr-new-full-leaves:
+  - {label: "Leaves", answer: "8"}
+  - {label: "Total nodes", answer: "15"}
+tr-new-edges:
+  - {label: "Edges", answer: "24"}
+
+# ---------- 9 BST ----------
+bst-final-q12:
+  - {label: "Height", answer: "3"}
+  - {label: "Depth of 13", answer: "3"}
+  - {label: "Final preorder", answer: "13 8 6 12 11 20 17 16 25"}
+bst-lec-build:
+  - {label: "Height", answer: "4"}
+  - {label: "Preorder", answer: "10 5 4 8 7 12 20 15 13"}
+  - {label: "Inorder", answer: "4 5 7 8 10 12 13 15 20"}
+  - {label: "Postorder", answer: "4 7 8 5 13 15 20 12 10"}
+bst-lec-predsucc:
+  - {label: "Predecessor of 7", answer: "6"}
+  - {label: "Successor of 7", answer: "8"}
+  - {label: "Predecessor of 9", answer: "8"}
+  - {label: "Successor of 9", answer: "11"}
+  - {label: "Predecessor of 12", answer: "11"}
+  - {label: "Successor of 12", answer: "15"}
+bst-new-build-delete:
+  - {label: "Height before deleting", answer: "3"}
+  - {label: "Final preorder", answer: "45 20 40 35 70 60 65 80"}
+  - {label: "Final inorder", answer: "20 35 40 45 60 65 70 80"}
+  - {label: "Final postorder", answer: "35 40 20 65 60 80 70 45"}
+bst-new-build-delete-2:
+  - {label: "Final preorder", answer: "35 15 10 5 30 27 60 50 70"}
+  - {label: "Final level order", answer: "35 15 60 10 30 50 70 5 27"}
+bst-new-valid:
+  - {label: "Valid BST? (yes/no)", answer: "no", type: text}
+bst-new-sorted-insert:
+  - {label: "Height after inserting 1..7 in order", answer: "6"}
+  - {label: "Minimum possible height", answer: "2"}
+bst-new-search-path:
+  - {label: "(a) path for 65", answer: "50 70 60 65"}
+  - {label: "(b) path for 42", answer: "50 30 40 45"}
+
+# ---------- 10 Heap ----------
+hp-final-q1:
+  - {label: "Array after all inserts", answer: "20 15 18 3 7 9 12"}
+  - {label: "1st deleteMax returns", answer: "20"}
+  - {label: "Array after 1st deleteMax", answer: "18 15 12 3 7 9"}
+  - {label: "2nd deleteMax returns", answer: "18"}
+  - {label: "Array after 2nd deleteMax", answer: "15 9 12 3 7"}
+hp-final-q3:
+  - {label: "(a) heap", answer: "45 40 30 15 25 9 12"}
+  - {label: "(b) heap", answer: "30 25 12 15 20 9 10"}
+hp-lec-shiftup-25:
+  - {label: "Final array", answer: "25 20 9 10 17 4 5 3 7 11"}
+  - {label: "Shift operations", answer: "3"}
+hp-lec-shiftdown-3:
+  - {label: "Final array", answer: "20 11 9 10 5 4 5 3 7 3"}
+  - {label: "Shift operations", answer: "2"}
+hp-lec-insert-15:
+  - {label: "Final array", answer: "16 15 10 8 14 9 3 2 4 1 7"}
+hp-lec-delete-0:
+  - {label: "Final array", answer: "14 8 10 4 7 9 3 2 1"}
+hp-lec-exam-style:
+  - {label: "Final array", answer: "16 15 10 14 7 9 3 2 8 1"}
+  - {label: "Shift operations", answer: "2"}
+hp-lec-leaves:
+  - {label: "First leaf index (n = 9)", answer: "4"}
+  - {label: "First leaf index (n = 12)", answer: "6"}
+hp-new-isheap:
+  - {label: "(a) max-heap? (yes/no)", answer: "no", type: text}
+  - {label: "(b)", answer: "yes", type: text}
+  - {label: "(c)", answer: "yes", type: text}
+  - {label: "(d)", answer: "yes", type: text}
+hp-new-insert-trace:
+  - {label: "Final array", answer: "84 22 19 17 10 5 6 3 9"}
+hp-new-extract-3:
+  - {label: "Returned values", answer: "84 22 19"}
+  - {label: "Final array", answer: "17 10 6 9 3 5"}
+hp-new-delete-middle:
+  - {label: "Final array", answer: "100 70 90 50 45 85 80 10 20 42 44"}
+hp-new-minheap:
+  - {label: "Final array", answer: "1 4 2 9 8 7 6"}
+hp-new-complete-count:
+  - {label: "Fewest elements", answer: "16"}
+  - {label: "Most elements", answer: "31"}
+
+# ---------- 11 Graph ----------
+gr-final-q2:
+  - {label: "Number of edges (the course's answer)", answer: "7"}
+gr-final-q4:
+  - {label: "Matrix cells", answer: "10000"}
+  - {label: "List entries (excluding heads)", answer: "240"}
+  - {label: "Choice", answer: "list", type: text, alts: ["adjacency list", "the adjacency list", "list adjacency list"]}
+gr-final-q5:
+  - {label: "Data structure", answer: "queue", type: text, alts: ["a queue"]}
+  - {label: "Time complexity", answer: "O(V+E)", type: expr, alts: ["O(n+m)", "O(E+V)", "O(m+n)"]}
+gr-lec-bfs-2:
+  - {label: "Visit order", answer: "2 8 1 4 0 9 3 7 5 6"}
+gr-lec-complete:
+  - {label: "(a) undirected K6 edges", answer: "15"}
+  - {label: "(b) directed K6 edges", answer: "30"}
+gr-lec-sparse-dense:
+  - {label: "Sparse", answer: "O(n)", type: expr}
+  - {label: "Dense", answer: "O(n^2)", type: expr}
+gr-new-build-reps:
+  - {label: "Degrees of vertices 0, 1, 2, 3, 4", answer: "2 4 2 3 3"}
+gr-new-digraph-degrees:
+  - {label: "In-degrees of A, B, C, D", answer: "1 2 2 1"}
+  - {label: "Out-degrees of A, B, C, D", answer: "2 1 2 1"}
+gr-new-bfs-trace:
+  - {label: "Visit order from A", answer: "A B C D E F G"}
+  - {label: "Visit order from E", answer: "E B F G A D C"}
+gr-new-handshake:
+  - {label: "(a) edges", answer: "6"}
+  - {label: "(b) possible? (yes/no)", answer: "no", type: text}
+gr-new-storage:
+  - {label: "Matrix cells", answer: "1000000"}
+  - {label: "List entries (excluding heads)", answer: "5000"}
+gr-new-tree-vs-graph:
+  - {label: "Is it a tree? (yes/no)", answer: "no", type: text}
+  - {label: "Edges to remove", answer: "3"}
