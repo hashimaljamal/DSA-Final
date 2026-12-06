@@ -1,0 +1,142 @@
+- id: mem-static-size
+  source: lecture
+  lesson: memory
+  ref: Slide 15
+  q: |
+    Why does this code fail to compile in standard C++, and how do you fix it?
+
+    ```cpp
+    int x;
+    cin >> x;
+    int arr[x];
+    ```
+  a: |
+    A **static array** is allocated at compile time, so its size must be a compile-time constant. `x` is only known at run time.
+
+    Fix: allocate it dynamically on the heap, then free it.
+
+    ```cpp
+    int x;
+    cin >> x;
+    int* arr = new int[x];
+    // ... use arr ...
+    delete[] arr;
+    ```
+
+- id: mem-leak-spot
+  source: lecture
+  lesson: memory
+  ref: Slide 18
+  q: |
+    What goes wrong when `foo()` returns, and what single line fixes it?
+
+    ```cpp
+    void foo() {
+        int size;
+        cin >> size;
+        float* ptrA = new float[size];
+        // process the array ...
+    }
+    ```
+  a: |
+    A **memory leak**. When `foo` returns, the local variables `size` and `ptrA` (on the stack) are destroyed. The array on the heap is **not** destroyed, and its address is now lost, so it can never be used or freed.
+
+    Fix: add `delete[] ptrA;` before the function returns.
+
+- id: mem-odd-columns
+  source: lecture
+  lesson: memory
+  ref: Slide 26
+  q: |
+    A 2D array has m = 3 rows and n = 4 columns and is filled with `B[i][j] = i * j`. What does the slide's "count the columns that have **at least one** odd integer" code print?
+  a: |
+    i·j is odd only when both i and j are odd. With rows i = 0, 1, 2, the only odd row is i = 1.
+
+    - Column 1: B[1][1] = 1 (odd) → counts
+    - Column 3: B[1][3] = 3 (odd) → counts
+    - Columns 0 and 2 are all even.
+
+    Output: **count= 2**
+
+- id: mem-all-odd-columns
+  source: lecture
+  lesson: memory
+  ref: Slide 27
+  q: |
+    With m = 3 rows and n = 3 columns filled by `B[i][j] = i * j + 1`, what does `count(B, m, n)` return? (It counts columns where **every** entry is odd.)
+  a: |
+    B[i][j] is odd exactly when i·j is even.
+
+    | Column j | Values for i = 0, 1, 2 | All odd? |
+    | --- | --- | --- |
+    | 0 | 1, 1, 1 | yes |
+    | 1 | 1, 2, 3 | no |
+    | 2 | 1, 3, 5 | yes |
+
+    Returns **2**.
+
+- id: mem-2d-free-order
+  source: new
+  lesson: memory
+  q: |
+    A dynamic 2D array was created with `int** arr = new int*[n];` followed by `arr[i] = new int[m];` for each row. A student frees it like this:
+
+    ```cpp
+    delete[] arr;
+    for (int i = 0; i < n; i++) delete[] arr[i];
+    ```
+
+    What is wrong, and what is the correct code?
+  a: |
+    After `delete[] arr`, the array of row pointers is gone, so reading `arr[i]` is undefined behaviour. In practice, every row leaks.
+
+    Free in **reverse order of allocation**: rows first, then the pointer array.
+
+    ```cpp
+    for (int i = 0; i < n; i++) delete[] arr[i];
+    delete[] arr;
+    ```
+
+- id: mem-where-lives
+  source: new
+  lesson: memory
+  q: |
+    For each item, say whether it lives on the **stack**, the **heap**, or in **global/static** data.
+
+    ```cpp
+    int counter = 0;              // (a)
+    void f(int n) {               // (b) n
+        int local = 5;            // (c)
+        int* p = new int[n];      // (d) p   (e) the n ints
+        static int calls = 0;     // (f)
+        delete[] p;
+    }
+    ```
+  a: |
+    | Item | Where |
+    | --- | --- |
+    | (a) `counter` | Global data |
+    | (b) parameter `n` | Stack |
+    | (c) `local` | Stack |
+    | (d) the pointer `p` | Stack |
+    | (e) the n ints `p` points to | Heap |
+    | (f) `calls` | Global/static data |
+
+- id: mem-delete-vs-delete-array
+  source: new
+  lesson: memory
+  q: |
+    What is the difference between `delete p;` and `delete[] p;`? Which one goes with `int* p = new int[10];`?
+  a: |
+    `delete` frees a **single object** created with `new T`. `delete[]` frees an **array** created with `new T[n]`.
+
+    For `new int[10]`, use **`delete[] p;`**. Mixing them up is undefined behaviour.
+
+- id: mem-dynamic-why
+  source: new
+  lesson: memory
+  q: |
+    Give two reasons the course uses dynamic memory (`new`/`delete`) for its data structures.
+  a: |
+    1. Sizes that are only known **at run time** (a user-entered size, a vector that grows).
+    2. **Dynamic structures** such as linked lists and trees create and destroy nodes one at a time while the program runs. Memory can be given back when it's no longer needed, so a finite resource is used efficiently.

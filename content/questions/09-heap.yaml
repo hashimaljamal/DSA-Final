@@ -1,0 +1,260 @@
+- id: hp-final-q1
+  source: final
+  lesson: heap
+  ref: Heap Q1
+  q: |
+    Let H[] be an empty max-heap.
+
+    1. Build the max-heap by inserting, in order: 12, 7, 15, 3, 18, 9, 20.
+    2. Show the array after every insertion.
+    3. Perform deleteMax(). Show the array and the value returned.
+    4. Perform deleteMax() again. Show the array and the value returned.
+  a: |
+    | Insert | Array after shift-up | Swaps |
+    | --- | --- | --- |
+    | 12 | [12] | 0 |
+    | 7 | [12, 7] | 0 |
+    | 15 | [15, 7, 12] | 1 |
+    | 3 | [15, 7, 12, 3] | 0 |
+    | 18 | [18, 15, 12, 3, 7] | 2 (with 7, then 15) |
+    | 9 | [18, 15, 12, 3, 7, 9] | 0 |
+    | 20 | [20, 15, 18, 3, 7, 9, 12] | 2 (with 12, then 18) |
+
+    - deleteMax() returns **20**: move the last element (12) to the root, then shift down with the larger child 18 → **[18, 15, 12, 3, 7, 9]**
+    - deleteMax() returns **18**: move 9 to the root, swap with 15; 9 > 3 and 7, so stop → **[15, 9, 12, 3, 7]**
+
+- id: hp-final-q2
+  source: final
+  lesson: heap
+  ref: Heap Q2
+  q: |
+    Why does siftUp need only 1 comparison per level, while siftDown needs 2?
+  a: |
+    In **siftUp** the only possible violation is child vs **parent**: one comparison.
+
+    In **siftDown** the node has up to two children. One comparison finds the **larger child**, and a second compares it with the node.
+
+- id: hp-final-q3
+  source: final
+  lesson: heap
+  ref: Heap Q3
+  q: |
+    Given the max-heap [40, 25, 30, 15, 20, 9, 12]:
+
+    (a) The key at index 5 is increased from 20 to 45. Show the heap after restoring it.
+
+    (b) Starting again from the initial heap, the key at index 1 is decreased from 40 to 10. Show the heap after restoring it.
+
+    (The question counts positions from 1.)
+  a: |
+    (a) 20 sits at 0-based index 4. It increased, so **shift-up**: swap with the parent 25 (index 1), then with 40 (index 0).
+    **[45, 40, 30, 15, 25, 9, 12]**
+
+    (b) The root decreased to 10, so **shift-down**: the children are 25 and 30, so swap with 30. Now at index 2, the children are 9 and 12, so swap with 12.
+    **[30, 25, 12, 15, 20, 9, 10]**
+
+- id: hp-lec-shiftup-25
+  source: lecture
+  lesson: heap
+  ref: Slide 17
+  q: |
+    The max-heap is [20, 17, 9, 10, 11, 4, 5, 3, 7, 5]. H[9] is changed to 25. Restore the heap, give the final array, and count the shift operations.
+  a: |
+    Shift-up from index 9: the parent at 4 is 11 → swap; the parent at 1 is 17 → swap; the parent at 0 is 20 → swap.
+
+    **[25, 20, 9, 10, 17, 4, 5, 3, 7, 11]**, **3 shifts** (indices 9, 4, 1, 0 changed).
+
+- id: hp-lec-shiftdown-3
+  source: lecture
+  lesson: heap
+  ref: Slide 19
+  q: |
+    The max-heap is [20, 17, 9, 10, 11, 4, 5, 3, 7, 5]. H[1] is changed to 3. Restore the heap and count the shifts.
+  a: |
+    Shift-down from index 1: the children are 10 and 11 → swap with the larger, 11. Now at index 4, the only child is 5 (index 9) → swap.
+
+    **[20, 11, 9, 10, 5, 4, 5, 3, 7, 3]**, **2 shifts**.
+
+- id: hp-lec-insert-15
+  source: lecture
+  lesson: heap
+  ref: Slide 23
+  q: |
+    Insert 15 into the max-heap [16, 14, 10, 8, 7, 9, 3, 2, 4, 1]. Show the steps.
+  a: |
+    Place 15 at index 10. Its parent (index 4) is 7 → swap. Now at index 4, its parent (index 1) is 14 → swap. Now at index 1, its parent is 16 → stop.
+
+    **[16, 15, 10, 8, 14, 9, 3, 2, 4, 1, 7]** (2 shifts)
+
+- id: hp-lec-delete-0
+  source: lecture
+  lesson: heap
+  ref: Slide 25
+  q: |
+    Perform delete(0) on the max-heap [16, 14, 10, 8, 7, 9, 3, 2, 4, 1].
+  a: |
+    Move the last element (1) to the root and shrink the size → [1, 14, 10, 8, 7, 9, 3, 2, 4]. Shift down: swap with 14, then 8, then 4.
+
+    **[14, 8, 10, 4, 7, 9, 3, 2, 1]**, returns 16.
+
+- id: hp-lec-exam-style
+  source: lecture
+  lesson: heap
+  ref: Heap video (exam hint)
+  q: |
+    *Exam style.* The array [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] is a max-heap. H[8] is changed to 15. Perform the operations needed to keep the heap property, and say how many shift operations you made.
+  a: |
+    Draw the tree first. Index 8 (value 15) has parent index 3 (value 8) → swap. Index 3's parent is index 1 (14) → swap. Index 1's parent is 16 → stop.
+
+    **[16, 15, 10, 14, 7, 9, 3, 2, 8, 1]**, **2 shift operations**.
+
+- id: hp-lec-leaves
+  source: lecture
+  lesson: heap
+  ref: Slides 8, 12 + video
+  q: |
+    A heap array has n = 9 elements (indices 0–8). Without drawing the tree, which indices are leaves and which are internal nodes? What about n = 12?
+  a: |
+    Leaves are indices ⌊n/2⌋ … n − 1.
+
+    - n = 9: leaves **4–8**, internal **0–3**
+    - n = 12: leaves **6–11**, internal **0–5**
+
+- id: hp-lec-properties
+  source: lecture
+  lesson: heap
+  ref: Slide 9
+  q: |
+    What two properties must an array satisfy to be a max-heap? What does the root hold?
+  a: |
+    1. **Structure:** it represents a **complete** binary tree (all levels full except possibly the last, filled left to right).
+    2. **Order:** for every node x, parent(x) ≥ x.
+
+    So the root (index 0) is the **maximum**. For a min-heap the order is reversed, and the root is the minimum.
+
+- id: hp-new-isheap
+  source: new
+  lesson: heap
+  q: |
+    Which of these arrays are max-heaps? For each one that isn't, name a violation.
+
+    (a) [50, 30, 40, 35, 10, 45]  (b) [90, 80, 85, 40, 70, 82, 30]  (c) [10, 9, 8, 7, 6, 5, 4]  (d) [9, 9, 8, 9, 2]
+  a: |
+    - (a) **No**: 35 (index 3) > its parent 30 (index 1), and 45 (index 5) > its parent 40 (index 2).
+    - (b) **Yes**: every parent ≥ its children (80 ≥ 40, 70; 85 ≥ 82, 30).
+    - (c) **Yes**: any descending array is a max-heap.
+    - (d) **Yes**: duplicates are allowed; 9 ≥ 9 and 9 ≥ 2.
+
+- id: hp-new-insert-trace
+  source: new
+  lesson: heap
+  q: |
+    Insert 5, 3, 17, 10, 84, 19, 6, 22, 9 into an empty max-heap. Give the array after each insert and the number of swaps.
+  a: |
+    | Insert | Array | Swaps |
+    | --- | --- | --- |
+    | 5 | [5] | 0 |
+    | 3 | [5, 3] | 0 |
+    | 17 | [17, 3, 5] | 1 |
+    | 10 | [17, 10, 5, 3] | 1 |
+    | 84 | [84, 17, 5, 3, 10] | 2 |
+    | 19 | [84, 17, 19, 3, 10, 5] | 1 |
+    | 6 | [84, 17, 19, 3, 10, 5, 6] | 0 |
+    | 22 | [84, 22, 19, 17, 10, 5, 6, 3] | 2 |
+    | 9 | [84, 22, 19, 17, 10, 5, 6, 3, 9] | 0 |
+
+- id: hp-new-extract-3
+  source: new
+  lesson: heap
+  q: |
+    Starting from [84, 22, 19, 17, 10, 5, 6, 3, 9], perform deleteMax() three times. Give each returned value and the array after each step.
+  a: |
+    | deleteMax | Returns | Array after | Swaps |
+    | --- | --- | --- | --- |
+    | 1st | 84 | [22, 17, 19, 9, 10, 5, 6, 3] | 2 |
+    | 2nd | 22 | [19, 17, 6, 9, 10, 5, 3] | 2 |
+    | 3rd | 19 | [17, 10, 6, 9, 3, 5] | 2 |
+
+    Each time: move the last element to the root, then shift down by swapping with the larger child.
+
+- id: hp-new-delete-middle
+  source: new
+  lesson: heap
+  q: |
+    In the max-heap [100, 50, 90, 20, 45, 85, 80, 10, 15, 42, 44, 70], call `remove(8)` (delete the element at index 8). What happens and why does `remove` call both shift-up and shift-down?
+  a: |
+    15 is removed. The last element, 70, moves into index 8 and the size becomes 11. 70 is **bigger** than its parent (20 at index 3) → shift-up: swap with 20, then with 50 (index 1); 100 is bigger, so stop.
+
+    **[100, 70, 90, 50, 45, 85, 80, 10, 20, 42, 44]**, 2 shifts.
+
+    The element moved in could be too big for its new parent (needs shift-up) or too small for its new children (needs shift-down). You can't know which in advance, so `remove` calls both; one of them does nothing.
+
+- id: hp-new-minheap
+  source: new
+  lesson: heap
+  q: |
+    Insert 9, 4, 7, 1, 8, 2, 6 into an empty **min-heap**. Give the final array.
+  a: |
+    In a min-heap, shift up while the child is **smaller** than its parent.
+
+    | Insert | Array |
+    | --- | --- |
+    | 9 | [9] |
+    | 4 | [4, 9] |
+    | 7 | [4, 9, 7] |
+    | 1 | [1, 4, 7, 9] |
+    | 8 | [1, 4, 7, 9, 8] |
+    | 2 | [1, 4, 2, 9, 8, 7] |
+    | 6 | [1, 4, 2, 9, 8, 7, 6] |
+
+    Final: **[1, 4, 2, 9, 8, 7, 6]**
+
+- id: hp-new-complexity
+  source: new
+  lesson: heap
+  q: |
+    Give the complexity of getMax, insert, extractMax, remove(i), shiftUp and shiftDown on a heap of n elements. Why is the heap better than a plain array for a priority queue?
+  a: |
+    getMax **O(1)**; insert, extractMax, remove(i), shiftUp, shiftDown **O(log n)**: they travel at most the height ⌊log₂ n⌋.
+
+    In an unsorted array, finding or removing the max is O(n). In a sorted array, inserting is O(n) because of shifting. A heap does both in O(log n).
+
+- id: hp-new-shiftdown-code
+  source: new
+  lesson: heap
+  q: |
+    Write `shiftDown(i)` for a max-heap stored in `vector<T> a_`. Why are the checks `l < n` and `r < n` needed?
+  a: |
+    ```cpp
+    void shiftDown(int i) {
+        const int n = a_.size();
+        while (true) {
+            int l = 2 * i + 1, r = 2 * i + 2, largest = i;
+            if (l < n && a_[l] > a_[largest]) largest = l;
+            if (r < n && a_[r] > a_[largest]) largest = r;
+            if (largest == i) break;
+            swap(a_[i], a_[largest]);
+            i = largest;
+        }
+    }
+    ```
+
+    A node may have no children, or only a left child. Index 2i+1 or 2i+2 may be past the end of the array, and reading it would go out of bounds.
+
+- id: hp-new-complete-count
+  source: new
+  lesson: heap
+  q: |
+    A heap has height 4. What is the fewest and the most elements it can hold? What array size should you reserve?
+  a: |
+    A complete tree of height h has between 2^h and 2^(h+1) − 1 nodes: **16 to 31**. Reserve **31** slots.
+
+- id: hp-new-priority
+  source: new
+  lesson: heap
+  q: |
+    What is a priority queue, and how does it differ from a normal queue? Give one real use.
+  a: |
+    Each element has a priority, and the **highest-priority** element is served first, instead of FIFO order. It's usually implemented with a binary heap.
+
+    Uses: CPU scheduling by priority, emergency-room triage, Dijkstra's shortest path, event simulation.

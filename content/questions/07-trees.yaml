@@ -1,0 +1,293 @@
+- id: tr-final-q1
+  source: final
+  lesson: trees
+  ref: Tree Q1
+  q: |
+    Distinguish between the **depth** of a node and the **height** of a node.
+  a: |
+    - **Depth:** the number of edges from the **root down to the node**. The root has depth 0. Depth = level.
+    - **Height:** the number of edges on the **longest path from the node down to a leaf**. Every leaf has height 0.
+
+- id: tr-final-q2
+  source: final
+  lesson: trees
+  ref: Tree Q2
+  q: |
+    For a **perfect** binary tree of height h, give formulas for (a) the total number of nodes, (b) the number of leaves, (c) the number of internal nodes.
+  a: |
+    (a) **2^(h+1) − 1**  (b) **2^h**  (c) **2^h − 1**
+
+- id: tr-final-q3
+  source: final
+  lesson: trees
+  ref: Tree Q3
+  q: |
+    A perfect binary tree has 63 nodes. What is its height? How many nodes are at depth 5?
+  a: |
+    2^(h+1) − 1 = 63 → 2^(h+1) = 64 → **h = 5**. Depth 5 holds 2^5 = **32** nodes (all leaves).
+
+- id: tr-final-q4
+  source: final
+  lesson: trees
+  ref: Tree Q4
+  q: |
+    Is every perfect binary tree full? Is every full binary tree perfect? Justify each answer.
+  a: |
+    - **Every perfect tree is full:** in a perfect tree all leaves are on the same level, so every internal node has exactly 2 children.
+    - **Not every full tree is perfect:** in a full tree each node has 0 or 2 children, but leaves can be at different depths (e.g. a root whose left child is a leaf and whose right child has two children).
+
+- id: tr-final-q9
+  source: final
+  lesson: trees
+  ref: Tree Q9
+  q: |
+    What is the minimum possible height of a binary tree with n nodes? The maximum? Give both in terms of n.
+  a: |
+    - Minimum: **⌊log₂ n⌋**, i.e. log₂(n + 1) − 1 rounded up, ≈ log n (perfect or complete tree).
+    - Maximum: **n − 1** (a skewed tree: one node per level).
+
+- id: tr-final-q10
+  source: final
+  lesson: trees
+  ref: Tree Q10
+  q: |
+    Write a recursive `height(node)` that returns −1 for an empty tree. What is its time complexity on a tree with n nodes?
+  a: |
+    ```cpp
+    int height(Node* v) {
+        if (v == nullptr) return -1;
+        return 1 + max(height(v->left), height(v->right));
+    }
+    ```
+
+    A leaf gets 1 + max(−1, −1) = 0, as required. Every node is visited once → **O(n)**.
+
+- id: tr-final-q11
+  source: final
+  lesson: trees
+  ref: Tree Q11
+  q: |
+    In a binary tree, the preorder and inorder traversals are identical. What must the tree's structure be?
+  a: |
+    Preorder visits the root then the left subtree; inorder visits the left subtree then the root. These can only match at every node if **no node has a left child**. The tree is **right-skewed** (or a single node).
+
+- id: tr-final-q6
+  source: final
+  lesson: trees
+  ref: Tree Q6 (BFS)
+  q: |
+    Traverse the tree breadth-first from A. List the visited nodes and the queue contents at each step.
+
+    Tree: A has children B, G, C. B has children D, F. G has child N. C has child X. F has children W, R.
+  a: |
+    | Visited | Queue |
+    | --- | --- |
+    | { } | {A} |
+    | {A} | {B, G, C} |
+    | {A, B} | {G, C, D, F} |
+    | {A, B, G} | {C, D, F, N} |
+    | {A, B, G, C} | {D, F, N, X} |
+    | {A, B, G, C, D} | {F, N, X} |
+    | {A, B, G, C, D, F} | {N, X, W, R} |
+    | {…, N} | {X, W, R} |
+    | {…, X} | {W, R} |
+    | {…, W} | {R} |
+    | {A, B, G, C, D, F, N, X, W, R} | { } |
+
+- id: tr-lec-terms
+  source: lecture
+  lesson: trees
+  ref: Slides 5–18
+  q: |
+    Tree: A is the root with children B and C. B has children D, E, F; E has children I, J. C has children G, H; G has child K.
+
+    Give: the leaves, the internal nodes, the degree of B and of the tree, the height of B, the height of the tree, the depth of K, the ancestors of K, and the descendants of B.
+  a: |
+    | Question | Answer |
+    | --- | --- |
+    | Leaves | D, I, J, F, K, H |
+    | Internal nodes | A, B, C, E, G (the root counts) |
+    | Degree of B | 3 |
+    | Degree of the tree | 3 (ternary) |
+    | Height of B | 2 (B–E–I) |
+    | Height of tree | 3 (= height of A = last level) |
+    | Depth of K | 3 (A–C–G–K) |
+    | Ancestors of K | G, C, A |
+    | Descendants of B | D, E, F, I, J |
+
+- id: tr-lec-traversal-9
+  source: lecture
+  lesson: trees
+  ref: Slide 43
+  q: |
+    Give the preorder, inorder and postorder traversals of this tree: 1 is the root with children 2 (left) and 7 (right). 2 has children 3 and 6. 3 has children 4 and 5. 7 has children 8 and 9.
+  a: |
+    - Preorder: **1 2 3 4 5 6 7 8 9**
+    - Inorder: **4 3 5 2 6 1 8 7 9**
+    - Postorder: **4 5 3 6 2 8 9 7 1**
+
+- id: tr-lec-traversal-aj
+  source: lecture
+  lesson: trees
+  ref: Slide 44
+  q: |
+    Tree: A has children B and C. B has children D and E; E has a left child H. C has children F and G; G has children I and J. Give all three depth-first traversals.
+  a: |
+    - Preorder: **A B D E H C F G I J**
+    - Inorder: **D B H E A F C I G J**
+    - Postorder: **D H E B F I J G C A**
+
+- id: tr-lec-array
+  source: lecture
+  lesson: trees
+  ref: Slides 62–64 + lecture video
+  q: |
+    A binary tree is stored in an array from index 0. Node F is at index 4. At which indices are F's left and right children? Where is the parent of the node at index 10? What about index 9?
+  a: |
+    - Left = 2·4 + 1 = **9**, right = 2·4 + 2 = **10**.
+    - Parent of 10 = (10 − 1)/2 = 4.5 → **4** (integer division).
+    - Parent of 9 = (9 − 1)/2 = **4**.
+
+- id: tr-lec-perfect-15
+  source: lecture
+  lesson: trees
+  ref: Slide 33 + video
+  q: |
+    (a) How many nodes does a perfect binary tree of height 3 have? (b) What is the height of a perfect binary tree with 15 nodes?
+  a: |
+    (a) 2^(3+1) − 1 = **15**  (b) log₂(15 + 1) − 1 = 4 − 1 = **3**
+
+- id: tr-lec-shapes
+  source: lecture
+  lesson: trees
+  ref: Slides 27–31
+  q: |
+    Define full, perfect, complete and skewed binary trees. Which kinds does the lecture call "balanced"?
+  a: |
+    - **Full:** every internal node has exactly 2 children (each node has 0 or 2).
+    - **Perfect:** full, and all leaves are on the same (last) level.
+    - **Complete:** every level is full except possibly the last, and the last level is filled **strictly left to right**.
+    - **Skewed:** every node has only a left child (left-skewed) or only a right child (right-skewed). The height is n − 1.
+
+    The lecture calls **perfect** and **complete** trees balanced.
+
+- id: tr-new-reconstruct
+  source: new
+  lesson: trees
+  q: |
+    A binary tree has preorder **1 2 4 5 3 6** and inorder **4 2 5 1 6 3**. Draw the tree (describe it) and give its postorder and level order.
+  a: |
+    Preorder's first element is the root: **1**. In the inorder, 1 splits the nodes into left {4, 2, 5} and right {6, 3}.
+
+    - Left subtree: the next preorder element is 2 → root 2, with 4 on its left and 5 on its right.
+    - Right subtree: the next is 3 → root 3; in the inorder 6 comes before 3, so 6 is 3's **left** child.
+
+    Tree: 1 → (2 → 4, 5), (3 → 6, –).
+
+    Postorder: **4 5 2 6 3 1**. Level order: **1 2 3 4 5 6**.
+
+- id: tr-new-expression
+  source: new
+  lesson: trees
+  q: |
+    Draw the expression tree for **(3 + 4) × (5 − 2)** and give its preorder, inorder and postorder. What does each one correspond to?
+  a: |
+    × is the root; its left subtree is + (3, 4) and its right subtree is − (5, 2).
+
+    - Preorder: **× + 3 4 − 5 2** (prefix notation)
+    - Inorder: **3 + 4 × 5 − 2** (infix; you need the parentheses back to read it correctly)
+    - Postorder: **3 4 + 5 2 − ×** (postfix notation)
+
+    Value: 7 × 3 = 21.
+
+- id: tr-new-complete-height
+  source: new
+  lesson: trees
+  q: |
+    (a) What is the height of a complete binary tree with 100 nodes? (b) What are the fewest and the most nodes a binary tree of height 4 can have? (c) How many nodes at most can level 5 hold?
+  a: |
+    (a) ⌊log₂ 100⌋ = **6** (2^6 = 64 ≤ 100 < 128)
+
+    (b) Fewest = h + 1 = **5** (skewed); most = 2^5 − 1 = **31** (perfect)
+
+    (c) 2^5 = **32**
+
+- id: tr-new-count-leaves
+  source: new
+  lesson: trees
+  q: |
+    Write recursive functions `countNodes` and `countLeaves` for a binary tree. What traversal order do they follow?
+  a: |
+    ```cpp
+    int countNodes(Node* v) {
+        if (v == nullptr) return 0;
+        return 1 + countNodes(v->left) + countNodes(v->right);
+    }
+    int countLeaves(Node* v) {
+        if (v == nullptr) return 0;
+        if (v->left == nullptr && v->right == nullptr) return 1;
+        return countLeaves(v->left) + countLeaves(v->right);
+    }
+    ```
+
+    Both combine the children's answers before finishing the node, so they work in **postorder**. O(n).
+
+- id: tr-new-pre-post
+  source: new
+  lesson: trees
+  q: |
+    In a binary tree, preorder and postorder are identical. What can the tree be?
+  a: |
+    Preorder starts with the root and postorder ends with it. For the sequences to be identical, the root must be both first and last, so the tree has **exactly one node** (or is empty).
+
+- id: tr-new-array-skewed
+  source: new
+  lesson: trees
+  q: |
+    A right-skewed binary tree has 4 nodes. How large must the array be to store it with the 2i+1 / 2i+2 scheme, and how many slots are wasted? Why is a complete tree different?
+  a: |
+    The right child of index i is at 2i + 2, so the nodes sit at indices 0, 2, 6, 14. The array needs **15 slots**, and **11 are wasted** (2^(h+1) − 1 slots for h + 1 nodes, with h = 3).
+
+    A complete tree fills slots 0 … n−1 with no gaps (any empty slots are all at the very end), so nothing is wasted. That's why heaps use arrays.
+
+- id: tr-new-bfs-code
+  source: new
+  lesson: trees
+  q: |
+    Which data structure does level-order traversal use? Write it for a binary tree using `std::queue`. Why doesn't it need a visited set?
+  a: |
+    A **queue**.
+
+    ```cpp
+    void levelOrder(Node* root) {
+        if (!root) return;
+        std::queue<Node*> q;
+        q.push(root);
+        while (!q.empty()) {
+            Node* n = q.front(); q.pop();
+            visit(n->data);
+            if (n->left)  q.push(n->left);
+            if (n->right) q.push(n->right);
+        }
+    }
+    ```
+
+    A tree has no cycles and exactly one path to each node, so no node can be reached twice.
+
+- id: tr-new-full-leaves
+  source: new
+  lesson: trees
+  q: |
+    A full binary tree has 7 internal nodes. How many leaves and how many total nodes does it have? (Hint: count the edges.)
+  a: |
+    Each internal node has exactly 2 children, so there are 2 × 7 = 14 edges. A tree has n − 1 edges, so n = **15** nodes. Leaves = 15 − 7 = **8**.
+
+    In general, a full binary tree with I internal nodes has I + 1 leaves.
+
+- id: tr-new-edges
+  source: new
+  lesson: trees
+  q: |
+    A tree has 25 nodes. How many edges does it have? What happens if you add one more edge between two existing nodes?
+  a: |
+    **24** edges (n − 1). Adding any edge between existing nodes creates a **cycle**, so the structure is no longer a tree.

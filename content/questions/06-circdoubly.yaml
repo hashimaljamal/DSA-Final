@@ -1,0 +1,348 @@
+- id: cd-mid2-q4
+  source: mid2
+  lesson: circdoubly
+  ref: Q4
+  q: |
+    Trace the circular list (head → tail) and give every output.
+
+    ```cpp
+    CList<int> L;
+    L.add_Last(new Node(5));
+    L.add_First(new Node(8));
+    L.add_Last(new Node(2));
+    L.add_First(new Node(6));
+    L.print();
+    cout << L.first() << " " << L.last() << " " << L.size() << endl;
+    L.rotate();
+    L.add_Last(new Node(9));
+    L.print();
+    L.remove_Last();
+    L.remove_First();
+    L.print();
+    cout << L.first() << " " << L.last() << endl;
+    ```
+  a: |
+    | Step | List (head → tail) |
+    | --- | --- |
+    | add_Last(5) | 5 |
+    | add_First(8) | 8 5 |
+    | add_Last(2) | 8 5 2 |
+    | add_First(6) | 6 8 5 2 |
+    | rotate() | 8 5 2 6 |
+    | add_Last(9) | 8 5 2 6 9 |
+    | remove_Last() | 8 5 2 6 |
+    | remove_First() | 5 2 6 |
+
+    Output:
+
+    ```
+    6 8 5 2
+    6 2 4
+    8 5 2 6 9
+    5 2 6
+    5 6
+    ```
+
+- id: cd-mid2-q5
+  source: mid2
+  lesson: circdoubly
+  ref: Q5
+  q: |
+    Trace the doubly linked list and give every output.
+
+    ```cpp
+    using Node = DList<int>::Node;
+    DList<int> L;
+    for (int i = 1; i <= 6; i++) {
+        if (i % 3 == 0) L.add_First(new Node(i * 2));
+        else            L.add_Last(new Node(i * 2));
+    }
+    L.printForward();
+    Node* p = L.last();
+    for (int k = 0; k < 2; k++) p = p->prev;
+    cout << p->data << " " << p->prev->data << " " << p->next->data << endl;
+    L.insert_between(new Node(99), p->prev, p);
+    L.printForward();
+    L.remove(p->prev->prev);
+    L.printBackward();
+    cout << L.contains(2) << " " << L.contains(99) << " " << L.size() << endl;
+    ```
+  a: |
+    - Loop: 2 → [2]; 4 → [2 4]; 6 first → [6 2 4]; 8 → [6 2 4 8]; 10 → [6 2 4 8 10]; 12 first → **[12 6 2 4 8 10]**
+    - p = last (10) → 8 → **4**. Its prev is 2 and its next is 8.
+    - insert 99 between 2 and 4 → 12 6 2 99 4 8 10
+    - p->prev is 99, and its prev is 2 → remove 2 → 12 6 99 4 8 10
+
+    Output:
+
+    ```
+    12 -- 6 -- 2 -- 4 -- 8 -- 10
+    4 -- 2 -- 8
+    12 -- 6 -- 2 -- 99 -- 4 -- 8 -- 10
+    10 -- 8 -- 4 -- 99 -- 6 -- 12
+    0 1 6
+    ```
+
+- id: cd-mid2-p3q1
+  source: mid2
+  lesson: circdoubly
+  ref: Part 3 Q1
+  q: |
+    In a doubly linked list, write the code to insert `node` directly after `temp`. You may not declare extra pointers; use only `node` and `temp`.
+  a: |
+    ```cpp
+    node->next = temp->next;
+    node->prev = temp;
+    temp->next->prev = node;
+    temp->next = node;
+    ```
+
+    `temp->next = node` must come **last**: the earlier lines still need `temp->next` to reach the old successor.
+
+- id: cd-mid2-p3q2
+  source: mid2
+  lesson: circdoubly
+  ref: Part 3 Q2
+  q: |
+    Fill in the blanks to complete `clear()`, which destroys a doubly linked list.
+
+    ```cpp
+    void clear() {
+        while (head != nullptr) {
+            Node* temp = ____________;
+            ___________________________;
+            ___________________________;
+        }
+        tail = nullptr;
+        Size = 0;
+    }
+    ```
+  a: |
+    ```cpp
+    Node* temp = head->next;
+    delete head;
+    head = temp;
+    ```
+
+    Also accepted:
+
+    ```cpp
+    Node* temp = head;
+    head = head->next;
+    delete temp;
+    ```
+
+- id: cd-lec-addfirst-addlast
+  source: lecture
+  lesson: circdoubly
+  ref: Slide 46
+  q: |
+    What is the major difference between `add_First()` and `add_Last()` in the circular list (CList) ADT?
+  a: |
+    Both splice the new node in right **after tail**: `node->next = tail->next; tail->next = node;` (or make it point to itself if the list is empty).
+
+    The only difference: **add_Last also does `tail = node`**, so the new node becomes the tail. add_First leaves tail alone, so the new node sits at `tail->next`, the head.
+
+- id: cd-lec-rotate
+  source: lecture
+  lesson: circdoubly
+  ref: Slide 48
+  q: |
+    What does `rotate()` do in the circular list? Give the one-line implementation and its complexity. Apply it to A B C D (A = head, D = tail).
+  a: |
+    It moves the front element to the back: the same as `add_Last(remove_First())`.
+
+    Implementation: `if (!empty()) tail = tail->next;`, which is **O(1)**.
+
+    A B C D → **B C D A** (A becomes the tail).
+
+- id: cd-lec-tail-only
+  source: lecture
+  lesson: circdoubly
+  ref: Slide 36 + lecture video
+  q: |
+    Why does the circular list store only a `tail` pointer and not a `head` pointer?
+  a: |
+    Because `tail->next` is always the head, one tail pointer gives O(1) access to **both** ends. Storing only head would need an O(n) walk to reach the tail.
+
+- id: cd-lec-removelast
+  source: lecture
+  lesson: circdoubly
+  ref: Slide 43
+  q: |
+    Why is `remove_Last()` O(n) in the circular list while `remove_First()` is O(1)? Write remove_Last.
+  a: |
+    It's still singly linked, so to remove the tail you need the node before it, and the only way to find it is to walk from the head.
+
+    ```cpp
+    void remove_Last() {
+        if (isEmpty()) throw std::underflow_error("remove_Last on empty list");
+        if (tail->next == tail) {            // only one node
+            delete tail;
+            tail = nullptr;
+        } else {
+            Node* prev = tail->next;         // start at head
+            while (prev->next != tail) prev = prev->next;
+            prev->next = tail->next;         // prev now points to the head
+            delete tail;
+            tail = prev;
+        }
+        --Size;
+    }
+    ```
+
+- id: cd-lec-roundrobin
+  source: lecture
+  lesson: circdoubly
+  ref: Slides 49–50
+  q: |
+    Round Robin scheduling with time quantum 2. P1 needs 4 units, P2 needs 3, P3 needs 5, all ready at time 0 in that order. Using the circular-list loop (remove_First, run, add_Last if unfinished), give the order of time slices and each process's finish time.
+  a: |
+    | Time | Runs | Remaining afterwards |
+    | --- | --- | --- |
+    | 0–2 | P1 | P1: 2 |
+    | 2–4 | P2 | P2: 1 |
+    | 4–6 | P3 | P3: 3 |
+    | 6–8 | P1 | P1 done at **8** |
+    | 8–9 | P2 | P2 done at **9** |
+    | 9–11 | P3 | P3: 1 |
+    | 11–12 | P3 | P3 done at **12** |
+
+    Each unfinished process is re-inserted at the end of the circular queue, so everyone gets a turn: fair, with low response time.
+
+- id: cd-lec-insert-between
+  source: lecture
+  lesson: circdoubly
+  ref: Slide 59
+  q: |
+    Write `insert_between(node, P, S)` for the doubly linked list, handling P == nullptr and S == nullptr. How are add_First and add_Last written using it?
+  a: |
+    ```cpp
+    void insert_between(Node* node, Node* P, Node* S) {
+        if (node == nullptr) throw std::invalid_argument("node is null");
+        if (P != nullptr && S != nullptr && P->next != S)
+            throw std::invalid_argument("prev and next are not adjacent");
+        node->prev = P;
+        node->next = S;
+        if (P != nullptr) P->next = node; else head = node;   // new head
+        if (S != nullptr) S->prev = node; else tail = node;   // new tail
+        ++Size;
+    }
+    void add_First(Node* node) { insert_between(node, nullptr, head); }
+    void add_Last (Node* node) { insert_between(node, tail, nullptr); }
+    ```
+
+    O(1).
+
+- id: cd-new-circ-trace
+  source: new
+  lesson: circdoubly
+  q: |
+    Trace the circular list and give the final list (head → tail), `first()` and `last()`.
+
+    ```cpp
+    CList<int> L;
+    L.add_First(new Node(4));
+    L.add_Last(new Node(7));
+    L.add_First(new Node(2));
+    L.add_Last(new Node(9));
+    L.rotate();
+    L.rotate();
+    L.remove_First();
+    L.add_First(new Node(5));
+    ```
+  a: |
+    | Step | List |
+    | --- | --- |
+    | add_First(4) | 4 |
+    | add_Last(7) | 4 7 |
+    | add_First(2) | 2 4 7 |
+    | add_Last(9) | 2 4 7 9 |
+    | rotate | 4 7 9 2 |
+    | rotate | 7 9 2 4 |
+    | remove_First | 9 2 4 |
+    | add_First(5) | **5 9 2 4** |
+
+    first() = **5**, last() = **4**.
+
+- id: cd-new-dll-trace
+  source: new
+  lesson: circdoubly
+  q: |
+    Trace and give the outputs. Remember that `reverse()` swaps **data**, not nodes.
+
+    ```cpp
+    DList<int> L;
+    for (int i = 1; i <= 5; i++) L.add_Last(new Node(i * 10));
+    Node* p = L.first()->next->next;
+    L.insert_between(new Node(35), p, p->next);
+    L.remove(p->prev);
+    L.reverse();
+    L.printForward();
+    cout << p->data << " " << L.size() << endl;
+    ```
+  a: |
+    - Start: 10 20 30 40 50. p → the node holding **30**.
+    - insert 35 between 30 and 40 → 10 20 30 35 40 50
+    - remove(p->prev) removes **20** → 10 30 35 40 50
+    - reverse swaps data: 10↔50, 30↔40, 35 stays → 50 40 35 30 10
+
+    p still points to the **same node**, which held 30 and now holds 40.
+
+    Output:
+
+    ```
+    50 <-> 40 <-> 35 <-> 30 <-> 10 <->
+    40 5
+    ```
+
+- id: cd-new-remove-head
+  source: new
+  lesson: circdoubly
+  q: |
+    In `DList::remove(node)`, what happens if `node` is the head (`node->prev == nullptr`)? What if it's the only node in the list?
+  a: |
+    - Head: P is nullptr, so instead of `P->next = S` it does `head = S`. Then `S->prev = P` sets the new head's prev to nullptr.
+    - Only node: P and S are both nullptr → `head = nullptr` and `tail = nullptr`. The list becomes empty.
+
+- id: cd-new-compare
+  source: new
+  lesson: circdoubly
+  q: |
+    Fill in the complexities:
+
+    | Operation | Singly (head + tail) | Circular (tail only) | Doubly (head + tail) |
+    | --- | --- | --- | --- |
+    | add at front | | | |
+    | add at back | | | |
+    | remove front | | | |
+    | remove back | | | |
+    | remove a given node | | | |
+  a: |
+    | Operation | Singly | Circular | Doubly |
+    | --- | --- | --- | --- |
+    | add at front | O(1) | O(1) | O(1) |
+    | add at back | O(1) | O(1) | O(1) |
+    | remove front | O(1) | O(1) | O(1) |
+    | remove back | **O(n)** | **O(n)** | **O(1)** |
+    | remove a given node | O(n) | O(n) | **O(1)** |
+
+- id: cd-new-reverse-stop
+  source: new
+  lesson: circdoubly
+  q: |
+    `reverse()` walks L from the head and R from the tail, swapping data while `L != R && L->prev != R`. How many swaps happen for a list of 5 nodes? For 6? Why are both conditions needed?
+  a: |
+    - 5 nodes: 2 swaps; then L and R meet at the middle node (`L == R`).
+    - 6 nodes: 3 swaps; then they cross (L has passed R, so `L->prev == R`).
+
+    With an odd count they meet; with an even count they pass each other without ever being equal. Each condition catches one case.
+
+- id: cd-new-circ-doubly
+  source: new
+  lesson: circdoubly
+  q: |
+    Define a **circular queue** and a **circular doubly linked list**.
+  a: |
+    - **Circular queue:** a circular list allowed only two operations: insert at the end (add_Last) and remove from the front (remove_First). Used for Round Robin scheduling.
+    - **Circular doubly linked list:** a doubly linked list where `tail->next == head` and `head->prev == tail`.

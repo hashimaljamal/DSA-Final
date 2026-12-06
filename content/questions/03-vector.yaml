@@ -1,0 +1,251 @@
+- id: vec-mid2-q1a
+  source: mid2
+  lesson: vector
+  ref: Q1 (a)
+  q: |
+    Use the course `Vector<T>`. `print(v)` outputs `(size=S, capacity=C): e0 e1 ...`. Trace the code and give both outputs.
+
+    ```cpp
+    Vector<int> v;
+    for (int i = 1; i <= 5; i++) v.push_back(i * 3);
+    print(v);                               // A
+    v.insert_at(2, 7);
+    v.remove_at(0);
+    v.push_back(v.front() + v.back());
+    print(v);                               // B
+    ```
+  a: |
+    Capacity goes 1, 2, 4, 4, 8 during the five push_backs → [3, 6, 9, 12, 15].
+
+    - insert_at(2, 7) → [3, 6, 7, 9, 12, 15]
+    - remove_at(0) → [6, 7, 9, 12, 15]
+    - push_back(6 + 15 = 21) → [6, 7, 9, 12, 15, 21]
+
+    Output:
+
+    ```
+    A (size=5, capacity=8): 3 6 9 12 15
+    B (size=6, capacity=8): 6 7 9 12 15 21
+    ```
+
+- id: vec-mid2-q1b
+  source: mid2
+  lesson: vector
+  ref: Q1 (b)
+  q: |
+    Trace and give the output.
+
+    ```cpp
+    Vector<int> v;
+    int init[] = {5, 5, 2, 8, 8, 8, 1, 4};
+    for (int i = 0; i < 8; i++) v.push_back(init[i]);
+    for (int i = 0; i < v.size(); i++)
+        if (v[i] % 2 == 0)
+            v.remove_at(i);
+    print(v);
+    ```
+  a: |
+    Start: [5, 5, 2, 8, 8, 8, 1, 4], size 8, capacity 8.
+
+    - i=2: 2 is even → remove → [5, 5, 8, 8, 8, 1, 4]
+    - i=3: v[3] = 8 → remove → [5, 5, 8, 8, 1, 4]
+    - i=4: v[4] = 1, odd
+    - i=5: v[5] = 4 → remove → [5, 5, 8, 8, 1]
+    - i=6: 6 < 5 is false → loop ends
+
+    Output: **(size=5, capacity=8): 5 5 8 8 1**
+
+    Trap: after `remove_at(i)` the next element slides into position i, but `i++` skips it. That's why two 8s survive.
+
+- id: vec-lec-insert
+  source: lecture
+  lesson: vector
+  ref: Slides 25–26
+  q: |
+    `h` holds 1 2 3 4 (size 4, capacity 4). Give size, capacity and contents after each line.
+
+    ```cpp
+    h.insert_at(0, 100);
+    h.insert_at(3, 200);
+    h.insert_at(h.size(), 300);
+    h.remove_at(0);
+    h.remove_at(2);
+    h.remove_at(h.size() - 1);
+    ```
+  a: |
+    | After | Size | Capacity | Contents |
+    | --- | --- | --- | --- |
+    | insert_at(0, 100) | 5 | 8 | 100 1 2 3 4 |
+    | insert_at(3, 200) | 6 | 8 | 100 1 2 200 3 4 |
+    | insert_at(size, 300) | 7 | 8 | 100 1 2 200 3 4 300 |
+    | remove_at(0) | 6 | 8 | 1 2 200 3 4 300 |
+    | remove_at(2) | 5 | 8 | 1 2 3 4 300 |
+    | remove_at(last) | 4 | 8 | 1 2 3 4 |
+
+    The first insert triggered a resize (4 → 8). Removing never shrinks capacity.
+
+- id: vec-lec-copy
+  source: lecture
+  lesson: vector
+  ref: Slide 22
+  q: |
+    `a` holds 10 20 30 40 50 60. What do `a` and `b` contain after this code, and why?
+
+    ```cpp
+    a[0] = 999;
+    Vector<int> b(a);
+    b[1] = -1;
+    ```
+  a: |
+    - a: **999 20 30 40 50 60**
+    - b: **999 -1 30 40 50 60**
+
+    The copy constructor makes a **deep copy** (its own heap block), so changing `b[1]` does not touch `a`.
+
+- id: vec-lec-remove
+  source: lecture
+  lesson: vector
+  ref: Slide 27
+  q: |
+    k = [5, 7, 5, 9]. What do `k.remove(5)` and then `k.remove(42)` return, and what is k afterwards? Then what do `k.contains(7)`, `k.contains(42)`, and (after `k.remove(7)`) `k.contains(7)` return?
+  a: |
+    - `remove(5)` → **true**; it removes only the **first** 5 → [7, 5, 9]
+    - `remove(42)` → **false**; k stays [7, 5, 9]
+    - `contains(7)` → true, `contains(42)` → false
+    - after `remove(7)`, `contains(7)` → false
+
+- id: vec-fill-ctor
+  source: new
+  lesson: vector
+  q: |
+    What does this print?
+
+    ```cpp
+    Vector<int> v(3, 7);
+    v.push_back(1);
+    print(v);
+    ```
+  a: |
+    `Vector(3, 7)` calls `reserve(3)`, so capacity = 3 and size = 3. The push_back finds size == capacity and doubles to 6.
+
+    **(size=4, capacity=6): 7 7 7 1**
+
+- id: vec-reserve
+  source: new
+  lesson: vector
+  q: |
+    ```cpp
+    Vector<int> v;
+    v.reserve(5);
+    for (int i = 0; i < 6; i++) v.push_back(i);
+    ```
+
+    What are the size and capacity at the end? How many times was the array reallocated (counting reserve)?
+  a: |
+    `reserve(5)` gives capacity 5 (one allocation). Five push_backs fit. The 6th finds size == capacity = 5 and doubles to 10 (second allocation).
+
+    **size 6, capacity 10, 2 allocations.**
+
+- id: vec-capacity-count
+  source: new
+  lesson: vector
+  q: |
+    Starting from an empty course Vector, what is the capacity after 1, 2, 3, 5, 9 and 17 push_backs?
+  a: |
+    Capacity goes 0 → 1 → 2 → 4 → 8 → 16 → 32 (doubling).
+
+    | Pushes | 1 | 2 | 3 | 5 | 9 | 17 |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Capacity | 1 | 2 | 4 | 8 | 16 | 32 |
+
+- id: vec-mixed-trace
+  source: new
+  lesson: vector
+  q: |
+    Trace and give the final print.
+
+    ```cpp
+    Vector<int> v;
+    for (int i = 1; i <= 5; i++) v.push_back(i);
+    v.pop_back();
+    v.insert_at(0, 9);
+    v.remove(3);
+    v.clear();
+    v.push_back(4);
+    print(v);
+    ```
+  a: |
+    - After the pushes: [1, 2, 3, 4, 5], capacity 8
+    - pop_back → [1, 2, 3, 4]
+    - insert_at(0, 9) → [9, 1, 2, 3, 4]
+    - remove(3) → [9, 1, 2, 4]
+    - clear → size 0, **capacity still 8**
+    - push_back(4) → [4]
+
+    **(size=1, capacity=8): 4**
+
+- id: vec-shallow
+  source: new
+  lesson: vector
+  q: |
+    Suppose the Vector had **no** copy constructor, so the compiler's default copies the members as they are. What would go wrong with `Vector<int> b(a);`?
+  a: |
+    It would be a **shallow copy**: `b.data_` would hold the same address as `a.data_`.
+
+    - Changing `b[0]` would also change `a[0]`.
+    - When both are destroyed, both destructors call `delete[]` on the same block → **double free** (crash/undefined behaviour).
+    - If one of them reallocates, the other is left holding a dangling pointer.
+
+    The course's copy constructor allocates its own block and copies every element (a **deep copy**).
+
+- id: vec-remove-all
+  source: new
+  lesson: vector
+  q: |
+    Write a member `void remove_all(const T& value)` that removes **every** copy of `value` correctly (avoiding the skip bug from Midterm 2 Q1b).
+  a: |
+    Only move forward when nothing was removed:
+
+    ```cpp
+    void remove_all(const T& value) {
+        int i = 0;
+        while (i < size_) {
+            if (data_[i] == value) remove_at(i);   // don't advance: a new element slid into i
+            else ++i;
+        }
+    }
+    ```
+
+    This is O(n²) in the worst case because of the shifting. A faster O(n) version copies the kept elements forward with a write index:
+
+    ```cpp
+    int w = 0;
+    for (int r = 0; r < size_; ++r)
+        if (!(data_[r] == value)) data_[w++] = data_[r];
+    size_ = w;
+    ```
+
+- id: vec-complexity
+  source: new
+  lesson: vector
+  q: |
+    Give the time complexity of each Vector operation: `operator[]`, `push_back`, `insert_at(0, x)`, `remove_at(size-1)`, `contains`, `clear`, the copy constructor.
+  a: |
+    | Operation | Time |
+    | --- | --- |
+    | `operator[]` | O(1) |
+    | `push_back` | O(1) amortised (O(n) on the push that resizes) |
+    | `insert_at(0, x)` | O(n): every element shifts right |
+    | `remove_at(size-1)` | O(1): nothing to shift |
+    | `contains` | O(n) |
+    | `clear` | O(1): it just sets size_ = 0 |
+    | copy constructor | O(n) |
+
+- id: vec-assign-order
+  source: new
+  lesson: vector
+  q: |
+    In the course's copy assignment operator, why is the new block allocated **before** the old block is deleted? And why is the `this != &other` check needed?
+  a: |
+    - Allocating first means that if `new` throws, the object still holds its old, valid data. Deleting first could leave it with a dangling pointer.
+    - The `this != &other` guard makes `a = a` do nothing. For the Vector, the guard mostly saves a pointless copy: because it allocates first, self-assignment would still work. In the linked-list classes, which call `clear()` first, self-assignment without the guard would wipe the data before copying it, so everything is lost.

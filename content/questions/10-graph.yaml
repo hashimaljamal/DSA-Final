@@ -1,0 +1,330 @@
+- id: gr-final-q1
+  source: final
+  lesson: graph
+  ref: Graph Q1
+  q: |
+    Give the worst-case running time of each operation for (i) an adjacency matrix and (ii) a sorted adjacency list:
+
+    - test whether edge (u, v) exists
+    - list all neighbours of u
+    - insert a new edge (u, v)
+  a: |
+    | Operation | Adjacency matrix | Adjacency list |
+    | --- | --- | --- |
+    | Test edge (u, v) | **O(1)** | O(deg u) → **O(V)** worst case |
+    | List neighbours of u | **O(V)** (scan the row) | O(deg u) → O(V) |
+    | Insert edge (u, v) | **O(1)** | O(deg u) → O(V) (find its place in the sorted list) |
+
+    The answer key writes the list column simply as **N** for all three.
+
+- id: gr-final-q2
+  source: final
+  lesson: graph
+  ref: Graph Q2
+  q: |
+    G is a simple undirected graph on 8 vertices. What is the smallest number of edges that **guarantees** G is connected? Justify your answer.
+  a: |
+    **Answer the course expects: 7 = n − 1.** A connected graph on n vertices needs at least n − 1 edges, and exactly n − 1 with no cycles is a tree. The lecture says this directly.
+
+    Note: strictly speaking, 7 edges are *necessary* but don't *guarantee* connectivity (they could form a cycle in one part and leave a vertex isolated). The number that forces connectivity is C(7, 2) + 1 = **22**, because K₇ plus an isolated vertex has 21 edges and is still disconnected. If you have room on the exam, write 7 and mention this.
+
+- id: gr-final-q3
+  source: final
+  lesson: graph
+  ref: Graph Q3
+  q: |
+    Given the adjacency matrix of a directed graph, design an algorithm that counts the in-degree and the out-degree of a given node v.
+  a: |
+    Out-degree = the sum of **row** v; in-degree = the sum of **column** v.
+
+    ```cpp
+    int outDegree(int v) const {
+        int count = 0;
+        for (int j = 0; j < n; ++j) count += adj[v][j];
+        return count;
+    }
+    int inDegree(int v) const {
+        int count = 0;
+        for (int i = 0; i < n; ++i) count += adj[i][v];
+        return count;
+    }
+    ```
+
+    Each is O(V).
+
+- id: gr-final-q4
+  source: final
+  lesson: graph
+  ref: Graph Q4
+  q: |
+    A social network graph is undirected with V = 100 and E = 120.
+
+    1. How many cells does an adjacency matrix need?
+    2. How many entries does an adjacency list store in total?
+    3. Which would you choose, and why?
+  a: |
+    1. V² = **10,000** cells.
+    2. 2E = **240** entries (each undirected edge appears in both lists), plus **100** list heads.
+    3. **Adjacency list.** The graph is sparse (E ≈ V), so the matrix would be almost all zeros and waste memory.
+
+- id: gr-final-q5
+  source: final
+  lesson: graph
+  ref: Graph Q5
+  q: |
+    Answer the following about the BFS algorithm:
+
+    1. What data structure does BFS use?
+    2. What is its time complexity?
+    3. Why does BFS mark a vertex visited when it is **enqueued**?
+    4. What are the main differences between BFS on a tree and BFS on a graph?
+  a: |
+    1. A **queue**.
+    2. **O(V + E)** (or O(n + m)) with adjacency lists.
+    3. To prevent **duplicate enqueues**: a vertex reachable from several others is added only once, so each vertex is processed once.
+    4. Differences:
+
+    | | Tree | Graph |
+    | --- | --- | --- |
+    | Visited tracking | Not needed: no cycles, exactly one path to each node | **Essential**: cycles and multiple paths cause repeated work |
+    | Start | The root | You must choose a source vertex |
+    | Complexity | O(n) | O(V + E) with adjacency lists |
+    | Output | Level-order traversal | A **BFS tree** rooted at the source |
+
+- id: gr-lec-bfs-2
+  source: lecture
+  lesson: graph
+  ref: Graph video BFS example
+  q: |
+    Run BFS from vertex 2 on this graph (neighbours listed in order):
+
+    2: 8, 1, 4 · 8: 2, 0, 9 · 1: 3, 7, 9, 2 · 4: 2, 3 · 0: 8 · 9: 8, 1 · 3: 4, 5, 1 · 7: 1, 6 · 5: 3 · 6: 7
+
+    Show the queue after each dequeue, the visit order, and the BFS tree.
+  a: |
+    | Dequeue | Enqueued (marked visited) | Queue |
+    | --- | --- | --- |
+    | start | 2 | {2} |
+    | 2 | 8, 1, 4 | {8, 1, 4} |
+    | 8 | 0, 9 | {1, 4, 0, 9} |
+    | 1 | 3, 7 | {4, 0, 9, 3, 7} |
+    | 4 | – | {0, 9, 3, 7} |
+    | 0 | – | {9, 3, 7} |
+    | 9 | – | {3, 7} |
+    | 3 | 5 | {7, 5} |
+    | 7 | 6 | {5, 6} |
+    | 5, 6 | – | { } |
+
+    Visit order: **2 8 1 4 0 9 3 7 5 6**.
+    BFS tree: 2 → 8, 1, 4; 8 → 0, 9; 1 → 3, 7; 3 → 5; 7 → 6. It gives the shortest (fewest-edge) path from 2 to every vertex.
+
+- id: gr-lec-paths
+  source: lecture
+  lesson: graph
+  ref: Slides 7, 9
+  q: |
+    The graph has V = {a, b, c, d, e} and E = {(a,b), (a,c), (a,d), (b,e), (c,d), (c,e), (d,e)}. Classify each: abedc, bca, abec, cdec, abeda, abeceda.
+  a: |
+    | Sequence | Classification |
+    | --- | --- |
+    | abedc | path (not a cycle) |
+    | bca | **not** a path: there is no b–c edge |
+    | abec | see note below |
+    | cdec | closed path → a cycle |
+    | abeda | **simple** cycle |
+    | abeceda | a cycle, but **not simple** (repeats e) |
+
+    Note on abec: the slide marks it "NOT a path". But with the edge list as given, a–b, b–e and e–c all exist, so it is a path. The slide's figure probably differs slightly from its edge list. On the exam, check every consecutive pair against the edges you are given.
+
+- id: gr-lec-complete
+  source: lecture
+  lesson: graph
+  ref: Slides 16–17
+  q: |
+    How many edges does the complete graph K₆ have if it is (a) undirected, (b) directed? Why do we divide by 2 in the undirected case?
+  a: |
+    (a) n(n − 1)/2 = 6·5/2 = **15**  (b) n(n − 1) = **30**
+
+    Each of the n vertices connects to n − 1 others, but an undirected edge gets counted from both ends, so we divide by 2.
+
+- id: gr-lec-sparse-dense
+  source: lecture
+  lesson: graph
+  ref: Slide 18
+  q: |
+    A graph algorithm runs in O(n + m), where n = |V| and m = |E|. What is its complexity in terms of n alone for a sparse graph and for a dense graph?
+  a: |
+    - Sparse: m ≈ n → O(n + n) = **O(n)**
+    - Dense: m ≈ n² → O(n + n²) = **O(n²)**
+
+- id: gr-lec-matrix-read
+  source: lecture
+  lesson: graph
+  ref: Slides 20, 23 + video
+  q: |
+    Looking only at an adjacency matrix, how can you tell: (a) the graph has no self-loops, (b) it is undirected, (c) how many edges it has, (d) the neighbours of vertex i?
+  a: |
+    - (a) The diagonal is all 0 (A[i][i] = 0).
+    - (b) It is symmetric (A = Aᵀ).
+    - (c) Directed: the number of 1s. Undirected: the number of 1s ÷ 2.
+    - (d) Row i: every j with A[i][j] = 1.
+
+- id: gr-lec-weighted
+  source: lecture
+  lesson: graph
+  ref: Slide 25
+  q: |
+    In a weighted adjacency matrix, why do we store ∞ rather than 0 for "no edge"?
+  a: |
+    In a weighted graph, 0 would mean an edge with weight (cost or distance) **0**. ∞ means there is no connection, i.e. undefined or unreachable. The diagonal is 0 (the cost to stay put).
+
+- id: gr-lec-connectivity
+  source: lecture
+  lesson: graph
+  ref: Slide 8
+  q: |
+    Define: connected (undirected), strongly connected, weakly connected. Can a digraph be weakly connected but not strongly connected?
+  a: |
+    - **Connected:** there is a path between every pair of vertices.
+    - **Strongly connected (digraph):** there is a directed path from every vertex to every other.
+    - **Weakly connected (digraph):** connected when you ignore edge directions.
+
+    **Yes.** For example A → B → C is weakly connected, but there's no path from C back to A, so it isn't strongly connected.
+
+- id: gr-new-build-reps
+  source: new
+  lesson: graph
+  q: |
+    An undirected graph has vertices 0–4 and edges (0,1), (0,4), (1,2), (1,3), (1,4), (2,3), (3,4). Write its adjacency matrix and adjacency list, and give each vertex's degree.
+  a: |
+    | | 0 | 1 | 2 | 3 | 4 |
+    | --- | --- | --- | --- | --- | --- |
+    | 0 | 0 | 1 | 0 | 0 | 1 |
+    | 1 | 1 | 0 | 1 | 1 | 1 |
+    | 2 | 0 | 1 | 0 | 1 | 0 |
+    | 3 | 0 | 1 | 1 | 0 | 1 |
+    | 4 | 1 | 1 | 0 | 1 | 0 |
+
+    Adjacency list: 0: 1, 4 · 1: 0, 2, 3, 4 · 2: 1, 3 · 3: 1, 2, 4 · 4: 0, 1, 3
+
+    Degrees: 0 → 2, 1 → 4, 2 → 2, 3 → 3, 4 → 3. The sum is 14 = 2 × 7 edges ✔ (handshake rule).
+
+- id: gr-new-digraph-degrees
+  source: new
+  lesson: graph
+  q: |
+    A digraph has edges A→B, A→C, B→C, C→A, C→D, D→B. Give each vertex's in-degree and out-degree, and check that both columns add up to the number of edges.
+  a: |
+    | Vertex | In | Out |
+    | --- | --- | --- |
+    | A | 1 (from C) | 2 |
+    | B | 2 (from A, D) | 1 |
+    | C | 2 (from A, B) | 2 |
+    | D | 1 (from C) | 1 |
+    | **Total** | **6** | **6** |
+
+    Both equal |E| = 6.
+
+- id: gr-new-bfs-trace
+  source: new
+  lesson: graph
+  q: |
+    Run BFS from A (neighbours in alphabetical order):
+
+    A: B, C · B: A, D, E · C: A, F · D: B · E: B, F, G · F: C, E · G: E
+
+    Give the queue after each dequeue and the visit order. Then repeat starting from E.
+  a: |
+    **From A:**
+
+    | Dequeue | Queue after |
+    | --- | --- |
+    | A | B, C |
+    | B | C, D, E |
+    | C | D, E, F |
+    | D | E, F |
+    | E | F, G |
+    | F | G |
+    | G | (empty) |
+
+    Order: **A B C D E F G**
+
+    **From E:** E → enqueue B, F, G; B → A, D; F → C; then G, A, D, C.
+    Order: **E B F G A D C**
+
+- id: gr-new-handshake
+  source: new
+  lesson: graph
+  q: |
+    (a) An undirected graph has degrees 3, 3, 2, 2, 1, 1. How many edges? (b) Can an undirected graph have degrees 3, 3, 3, 2? Why or why not?
+  a: |
+    (a) The sum of degrees = 12 = 2|E| → **6 edges**.
+
+    (b) **No.** The sum is 11, which is odd, but the sum of degrees must equal 2|E|, an even number.
+
+- id: gr-new-storage
+  source: new
+  lesson: graph
+  q: |
+    A road network has V = 1000 intersections and E = 2500 two-way roads. Compare the storage needed by an adjacency matrix and by an adjacency list. Which is better for testing "is there a road between u and v?"
+  a: |
+    - Matrix: 1000² = **1,000,000** cells.
+    - List: 1000 heads + 2 × 2500 = **5000** entries.
+
+    The list uses far less memory (the graph is sparse). The matrix answers the edge test in **O(1)**; the list needs O(deg u). If edge tests are rare, choose the list.
+
+- id: gr-new-tree-vs-graph
+  source: new
+  lesson: graph
+  q: |
+    When is a graph a tree? A connected graph has 10 vertices and 12 edges. Is it a tree? How many edges would you need to remove to make it one?
+  a: |
+    A tree is a **connected graph with no cycles**, with exactly n − 1 edges.
+
+    10 vertices and 12 edges is more than 9, so it **has cycles** and is not a tree. Removing **3** edges (one from each cycle, while keeping it connected) leaves a spanning tree with 9 edges.
+
+- id: gr-new-bfs-code
+  source: new
+  lesson: graph
+  q: |
+    Write BFS for the course's `Graph` class, returning the visit order from `start`.
+  a: |
+    ```cpp
+    vector<int> bfs(const Graph& g, int start) {
+        vector<int> order;
+        if (start < 0 || start >= g.numVertices()) return order;
+        vector<bool> visited(g.numVertices(), false);
+        queue<int> q;
+        visited[start] = true;
+        q.push(start);
+        while (!q.empty()) {
+            int v = q.front(); q.pop();
+            order.push_back(v);
+            for (int w : g.neighbors(v))
+                if (!visited[w]) { visited[w] = true; q.push(w); }
+        }
+        return order;
+    }
+    ```
+
+- id: gr-new-terms
+  source: new
+  lesson: graph
+  q: |
+    Define: self-loop, parallel edges, simple graph, cyclic graph, weighted graph, sparse graph.
+  a: |
+    - **Self-loop:** an edge (v, v) from a vertex to itself.
+    - **Parallel edges:** two or more edges between the same pair of vertices.
+    - **Simple graph:** no self-loops and no parallel edges.
+    - **Cyclic graph:** contains at least one cycle (acyclic: none).
+    - **Weighted graph:** each edge carries a number (cost, distance, time).
+    - **Sparse graph:** |E| = O(|V|) (dense: |E| = O(|V|²)).
+
+- id: gr-new-undirected-matrix-code
+  source: new
+  lesson: graph
+  q: |
+    In the course's adjacency-matrix `Graph`, how do `addEdge` and `numEdges` differ between the undirected and directed versions?
+  a: |
+    - **addEdge:** undirected sets both `adj[u][v] = 1` and `adj[v][u] = 1`; directed sets only `adj[from][to] = 1`. Both reject invalid vertices and u == v (no self-loops).
+    - **numEdges:** undirected counts only the upper triangle (j > i) so each edge is counted once; directed sums every cell.

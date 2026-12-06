@@ -1,0 +1,221 @@
+- id: rec-fact-trace
+  source: lecture
+  lesson: recursion
+  ref: Slides 5–6
+  q: |
+    Trace `Fact(5)` using the recursive factorial below. List the calls in the order they are made, and the value each call returns.
+
+    ```cpp
+    int Fact(int n) {
+        if (n == 1) return 1;
+        return n * Fact(n - 1);
+    }
+    ```
+  a: |
+    Calls (each gets its own stack frame): Fact(5) → Fact(4) → Fact(3) → Fact(2) → Fact(1).
+
+    Returns, from the base case back up:
+
+    | Call | Returns |
+    | --- | --- |
+    | Fact(1) | 1 (base case) |
+    | Fact(2) | 2 · 1 = 2 |
+    | Fact(3) | 3 · 2 = 6 |
+    | Fact(4) | 4 · 6 = 24 |
+    | Fact(5) | 5 · 24 = **120** |
+
+    Each frame is destroyed as soon as it returns.
+
+- id: rec-fact-optimised
+  source: lecture
+  lesson: recursion
+  ref: Slide 7
+  q: |
+    The optimised factorial uses `if (n <= 2) return n;` as its base case. How many calls does `Fact(5)` make now, compared with the `n == 1` version? Does it still give the right answer for n = 1 and n = 2?
+  a: |
+    Calls: Fact(5), Fact(4), Fact(3), Fact(2) → **4 calls** instead of 5. One fewer stack frame.
+
+    It is still correct: 1! = 1 and 2! = 2, so returning n is right for both.
+
+- id: rec-sum-trace
+  source: lecture
+  lesson: recursion
+  ref: Slide 10
+  q: |
+    What does `sum(3)` return? Show how the expression grows and then collapses.
+
+    ```cpp
+    int sum(int n) {
+        if (n == 1) return 1;
+        return n + sum(n - 1);
+    }
+    ```
+  a: |
+    sum(3) = 3 + sum(2) = 3 + (2 + sum(1)) = 3 + (2 + 1) = **6**
+
+- id: rec-power-calls
+  source: lecture
+  lesson: recursion
+  ref: Slide 12
+  q: |
+    Using the version with **two** base cases (`n == 0` returns 1, `n == 1` returns x), trace `pow(2, 5)`. How many calls are made in total, and what is returned?
+  a: |
+    pow(2,5) → pow(2,4) → pow(2,3) → pow(2,2) → pow(2,1). **5 calls** in total; pow(2,1) hits the `n == 1` base case and returns 2.
+
+    Returns: 2 → 4 → 8 → 16 → **32**.
+
+    The running time is O(n): one call per decrement of the exponent.
+
+- id: rec-fib-calls
+  source: lecture
+  lesson: recursion
+  ref: Slides 14–15
+  q: |
+    Using the naive recursive `fib`, how many calls in total does `fib(5)` make? How many times is `fib(2)` computed? Why is this a problem?
+  a: |
+    Let C(n) be the number of calls: C(0) = C(1) = 1 and C(n) = 1 + C(n−1) + C(n−2).
+
+    C(2) = 3, C(3) = 5, C(4) = 9, C(5) = **15 calls**.
+
+    `fib(2)` is computed **3 times** (once inside fib(4)→fib(3), once in fib(4), once in fib(3)).
+
+    The same values are recomputed again and again, so the call tree roughly doubles with each extra n: **exponential time**. The fix is the iterative table version (dynamic programming): O(n) time, O(n) space.
+
+- id: rec-fib-table
+  source: lecture
+  lesson: recursion
+  ref: Slide 16
+  q: |
+    Write the iterative Fibonacci using a 1D table and give its time and space complexity. Which algorithm design technique is it an introduction to?
+  a: |
+    ```cpp
+    int fibonacci(int n) {
+        int F[n + 1];
+        F[0] = 0;
+        F[1] = 1;
+        for (int i = 2; i <= n; i++)
+            F[i] = F[i - 1] + F[i - 2];
+        return F[n];
+    }
+    ```
+
+    Time **O(n)**, space **O(n)**. It introduces **dynamic programming**: solve each subproblem once and store it in a table, so nothing is recalculated.
+
+- id: rec-anatomy
+  source: lecture
+  lesson: recursion
+  ref: Slides 8–9
+  q: |
+    Name the two required parts of a recursive function and what each must do. What happens if the first one is missing?
+  a: |
+    - **Base case (stopping case):** solves the smallest version directly and returns **without** a recursive call.
+    - **Recursive case:** calls the function again on a **smaller** input that moves toward the base case.
+
+    Without a base case, the function keeps calling itself, a new stack frame is built for every call, and the program crashes with a **stack overflow**.
+
+- id: rec-vs-iter
+  source: lecture
+  lesson: recursion
+  ref: Slides 13, 17–18
+  q: |
+    Why is a recursive solution usually slower than an iterative one? When should you still choose recursion?
+  a: |
+    Every recursive call has **call-and-return overhead**: a new stack frame (parameters, locals, return address) is built and later destroyed. A loop reuses one frame and a few variables.
+
+    Choose recursion when the problem is naturally recursive (trees!), when the iterative version would be complicated, or when readability matters more than efficiency. The lecture's bottom line: a trade-off between **readability and efficiency**.
+
+- id: rec-mystery-print
+  source: new
+  lesson: recursion
+  q: |
+    What does `f(5)` print?
+
+    ```cpp
+    void f(int n) {
+        if (n <= 0) return;
+        cout << n << " ";
+        f(n - 2);
+        cout << n << " ";
+    }
+    ```
+  a: |
+    Going down: prints 5, then f(3) prints 3, then f(1) prints 1, then f(−1) returns immediately.
+
+    Coming back up, each call prints its n again: 1, then 3, then 5.
+
+    Output: **5 3 1 1 3 5**
+
+- id: rec-mystery-mult
+  source: new
+  lesson: recursion
+  q: |
+    What does `m(4, 3)` return, and what does `m` compute in general (b ≥ 0)?
+
+    ```cpp
+    int m(int a, int b) {
+        if (b == 0) return 0;
+        return a + m(a, b - 1);
+    }
+    ```
+  a: |
+    m(4,3) = 4 + m(4,2) = 4 + 4 + m(4,1) = 4 + 4 + 4 + m(4,0) = 4 + 4 + 4 + 0 = **12**.
+
+    It computes **a × b** by repeated addition, using b + 1 calls → O(b).
+
+- id: rec-digits
+  source: new
+  lesson: recursion
+  q: |
+    Write a recursive function `int digits(int n)` that returns how many digits a positive integer has. What is `digits(4096)`?
+  a: |
+    ```cpp
+    int digits(int n) {
+        if (n < 10) return 1;          // base case: one digit
+        return 1 + digits(n / 10);     // drop the last digit
+    }
+    ```
+
+    digits(4096) = 1 + digits(409) = 2 + digits(40) = 3 + digits(4) = **4**.
+
+    Complexity O(log₁₀ n): n is divided by 10 each call.
+
+- id: rec-array-sum
+  source: new
+  lesson: recursion
+  q: |
+    Write a recursive function that returns the sum of the first `n` elements of an array `A`. State its base case and its time complexity.
+  a: |
+    ```cpp
+    int sumArr(const int A[], int n) {
+        if (n == 0) return 0;                  // base case: empty array
+        return A[n - 1] + sumArr(A, n - 1);    // last element + rest
+    }
+    ```
+
+    Base case: n == 0 returns 0. There are n + 1 calls, so time **O(n)**, and the stack also uses **O(n)** space.
+
+- id: rec-bug
+  source: new
+  lesson: recursion
+  q: |
+    This function is meant to compute n! for n ≥ 0. Find the bug.
+
+    ```cpp
+    int fact(int n) {
+        if (n == 1) return 1;
+        return n * fact(n - 1);
+    }
+    ```
+  a: |
+    `fact(0)` never reaches the base case: it calls fact(−1), fact(−2), … forever until a **stack overflow**.
+
+    Fix the base case so it covers 0: `if (n <= 1) return 1;` (0! = 1).
+
+- id: rec-space
+  source: new
+  lesson: recursion
+  q: |
+    The recursive `Fact(n)` and the iterative factorial both take O(n) time. What is the **space** complexity of each, and why do they differ?
+  a: |
+    - Recursive: **O(n)** space. Up to n stack frames are alive at the same time (Fact(n) waits for Fact(n−1), …).
+    - Iterative: **O(1)** space. One frame, with just `result` and `i`.

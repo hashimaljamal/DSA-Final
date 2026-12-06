@@ -1,0 +1,315 @@
+- id: ll-mid2-insertbefore
+  source: mid2
+  lesson: linkedlist
+  ref: Part 2 Q1
+  q: |
+    A singly linked list keeps both `head` and `tail`. Write C++ code to insert item `x` **before** the node pointed to by `p`.
+  a: |
+    ```cpp
+    void insertBefore(Node* p, int x) {
+        Node* newNode = new Node(x);
+        if (p == head) {                    // case 1: becomes the new head
+            newNode->next = head;
+            head = newNode;
+            if (tail == nullptr) tail = newNode;
+        } else {                            // case 2: find p's predecessor
+            Node* prev = head;
+            while (prev->next != p)
+                prev = prev->next;
+            prev->next = newNode;
+            newNode->next = p;
+        }
+    }
+    ```
+
+    A singly linked list can only move forward, so you must walk from the head to find the node before p: O(n).
+
+- id: ll-mid2-union
+  source: mid2
+  lesson: linkedlist
+  ref: Part 2 Q2
+  q: |
+    Using only the basic list operations, complete a function that returns a new list R = L1 ∪ L2. Part 1, which copies L1 into R, is given:
+
+    ```cpp
+    template <typename T>
+    linked_list<T> list_union(const linked_list<T>& L1, const linked_list<T>& L2) {
+        linked_list<T> R;
+        for (unsigned int i = 0; i < L1.size(); ++i)
+            R.push_back(L1.at(i));
+        // part 2: your code
+    }
+    ```
+  a: |
+    ```cpp
+        for (unsigned int i = 0; i < L2.size(); ++i)
+            if (!R.contains(L2.at(i)))
+                R.push_back(L2.at(i));
+        return R;
+    ```
+
+    Add each element of L2 that is not already in R.
+
+- id: ll-lec-pointers
+  source: lecture
+  lesson: linkedlist
+  ref: Slide 9
+  q: |
+    The list is H → E → A → P → null, with `head` pointing at H. Each part starts from this original list. What is printed, or what happens?
+
+    (a) `cout << head->data << head->next->data;`
+    (b) `head = head->next; cout << head->data << head->next->data;`
+    (c) `head->next = head->next->next; cout << head->data << head->next->data;`
+    (d) `head->next->next->next->next = head;`
+  a: |
+    - (a) **H E**
+    - (b) **E A**. The H node is now unreachable (lost).
+    - (c) **H A**. E is skipped (and leaked).
+    - (d) P's `next` now points back to H: the list becomes **circular**.
+
+- id: ll-lec-demo
+  source: lecture
+  lesson: linkedlist
+  ref: Slide 37
+  q: |
+    Give the list after each step of the slides' test program.
+
+    ```cpp
+    linked_list<int> list;
+    list.push_back(2); list.push_back(3); list.push_front(1);
+    list.insert_at(1, 10);
+    list.insert_at(4, 99);
+    list.insert_at(0, 0);
+    list.remove_at(2);
+    list.remove_at(4);
+    list.pop_front();
+    list.pop_back();
+    ```
+  a: |
+    | Step | List |
+    | --- | --- |
+    | push_back 2, push_back 3, push_front 1 | 1 2 3 |
+    | insert_at(1, 10) | 1 10 2 3 |
+    | insert_at(4, 99) | 1 10 2 3 99 (index == size → push_back) |
+    | insert_at(0, 0) | 0 1 10 2 3 99 |
+    | remove_at(2) | 0 1 2 3 99 |
+    | remove_at(4) | 0 1 2 3 |
+    | pop_front | 1 2 3 |
+    | pop_back | **1 2** |
+
+- id: ll-lec-insert-order
+  source: lecture
+  lesson: linkedlist
+  ref: Slide 12
+  q: |
+    To insert a new node `nn` after the node `temp`, a student writes:
+
+    ```cpp
+    temp->next = nn;
+    nn->next = temp->next;
+    ```
+
+    What goes wrong? Give the correct order.
+  a: |
+    After the first line `temp->next` already points to `nn`, so the second line makes `nn->next = nn`: a self-loop. The rest of the list after temp is **lost**.
+
+    Correct order: attach the new node first, then redirect the old one.
+
+    ```cpp
+    nn->next = temp->next;
+    temp->next = nn;
+    size++;
+    ```
+
+- id: ll-lec-traverse-head
+  source: lecture
+  lesson: linkedlist
+  ref: Slide 17
+  q: |
+    Why must you not traverse a list using the `head` pointer itself? Write the correct traversal that prints every element.
+  a: |
+    Moving `head` loses the start of the list. Every node before it becomes unreachable and leaks.
+
+    ```cpp
+    Node* cur = head;
+    while (cur != nullptr) {
+        cout << cur->data << " ";
+        cur = cur->next;
+    }
+    ```
+
+- id: ll-lec-popback
+  source: lecture
+  lesson: linkedlist
+  ref: Slides 15–16, 29
+  q: |
+    Why is `pop_back` O(n) on a singly linked list even with a tail pointer? Write it, including the one-node case.
+  a: |
+    You must make the tail point to the node **before** the old tail, and a singly linked list can't move backwards. So you walk from the front: n − 1 steps.
+
+    ```cpp
+    void pop_back() {
+        if (empty()) throw std::underflow_error("empty list");
+        if (front_ == back_) {                 // one node
+            delete front_;
+            front_ = back_ = nullptr;
+        } else {
+            node* prev = front_;
+            while (prev->next != back_) prev = prev->next;
+            delete back_;
+            back_ = prev;
+            back_->next = nullptr;
+        }
+        --size_;
+    }
+    ```
+
+- id: ll-lec-clear
+  source: lecture
+  lesson: linkedlist
+  ref: Slide 23 + lecture video
+  q: |
+    Why isn't `front_ = back_ = nullptr; size_ = 0;` a correct `clear()`? Write the correct version.
+  a: |
+    It leaves every node allocated on the heap with nothing pointing to it: a **memory leak**. Each node must be deleted.
+
+    ```cpp
+    void clear() {
+        while (front_ != nullptr) {
+            node* next = front_->next;   // save the rest first
+            delete front_;
+            front_ = next;
+        }
+        back_ = nullptr;
+        size_ = 0;
+    }
+    ```
+
+    O(n).
+
+- id: ll-new-trace
+  source: new
+  lesson: linkedlist
+  q: |
+    Trace and give the final list and its size.
+
+    ```cpp
+    linked_list<int> L;
+    L.push_front(3);
+    L.push_back(5);
+    L.push_front(1);
+    L.insert_at(2, 4);
+    L.pop_back();
+    L.push_back(L.front() + L.back());
+    L.remove_at(1);
+    ```
+  a: |
+    | Step | List |
+    | --- | --- |
+    | push_front(3) | 3 |
+    | push_back(5) | 3 5 |
+    | push_front(1) | 1 3 5 |
+    | insert_at(2, 4) | 1 3 4 5 |
+    | pop_back() | 1 3 4 |
+    | push_back(1 + 4) | 1 3 4 5 |
+    | remove_at(1) | **1 4 5**, size 3 |
+
+- id: ll-new-count
+  source: new
+  lesson: linkedlist
+  q: |
+    Write a member `int count(const T& x) const` that returns how many times `x` appears in the list. What is its complexity?
+  a: |
+    ```cpp
+    int count(const T& x) const {
+        int c = 0;
+        for (node* cur = front_; cur != nullptr; cur = cur->next)
+            if (cur->data == x) c++;
+        return c;
+    }
+    ```
+
+    O(n): one pass.
+
+- id: ll-new-reverse
+  source: new
+  lesson: linkedlist
+  q: |
+    Write a member `void reverse()` that reverses a singly linked list **in place** by re-linking the nodes (don't create new nodes). Remember to fix `front_` and `back_`.
+  a: |
+    ```cpp
+    void reverse() {
+        node* prev = nullptr;
+        node* cur = front_;
+        back_ = front_;                 // the old front becomes the back
+        while (cur != nullptr) {
+            node* next = cur->next;     // save the rest
+            cur->next = prev;           // flip the link
+            prev = cur;
+            cur = next;
+        }
+        front_ = prev;
+    }
+    ```
+
+    O(n) time, O(1) extra space.
+
+- id: ll-new-middle
+  source: new
+  lesson: linkedlist
+  q: |
+    Give an O(n) way to find the middle node of a singly linked list in **one pass**, without using `size_`.
+  a: |
+    Use two pointers: `slow` moves 1 step and `fast` moves 2 steps per iteration. When `fast` reaches the end, `slow` is at the middle.
+
+    ```cpp
+    node* slow = front_; node* fast = front_;
+    while (fast != nullptr && fast->next != nullptr) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;     // for even sizes, the second of the two middle nodes
+    ```
+
+- id: ll-new-remove-after
+  source: new
+  lesson: linkedlist
+  q: |
+    Write the steps to remove the node **after** `current`, and say what extra line is needed if that node was the tail.
+  a: |
+    ```cpp
+    node* temp = current->next;      // 1. hold the node to remove
+    current->next = temp->next;      // 2. bypass it
+    if (temp == back_) back_ = current;   // removing the tail
+    delete temp;                     // 3. free it
+    size_--;
+    ```
+
+    O(1) once you have `current`.
+
+- id: ll-new-vs-array
+  source: new
+  lesson: linkedlist
+  q: |
+    For each task, which is better, an array/vector or a singly linked list (with head and tail)? Why?
+
+    (a) read the 500th element repeatedly  (b) insert many items at the front  (c) remove the last element repeatedly  (d) append at the end
+  a: |
+    - (a) **Vector**: random access O(1) vs O(n) walking the list.
+    - (b) **Linked list**: push_front O(1) vs a vector's insert_at(0), which is O(n) due to shifting.
+    - (c) **Vector**: pop_back O(1) vs O(n) on a singly linked list (it must find the node before the tail).
+    - (d) Both O(1): a list with a tail pointer, and a vector amortised.
+
+- id: ll-new-complexity
+  source: new
+  lesson: linkedlist
+  q: |
+    Give the complexity of each `linked_list` operation: push_front, push_back, pop_front, pop_back, at(i), insert_at(i, x), contains, copy constructor.
+  a: |
+    | Operation | Time |
+    | --- | --- |
+    | push_front, push_back, pop_front | O(1) |
+    | pop_back | O(n) |
+    | at(i), insert_at(i, x) | O(n): reaching node i (node_at) |
+    | contains | O(n) |
+    | copy constructor | O(n) |

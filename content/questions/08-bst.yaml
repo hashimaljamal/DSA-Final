@@ -1,0 +1,210 @@
+- id: bst-final-q12
+  source: final
+  lesson: bst
+  ref: Tree Q12
+  q: |
+    Start with an empty tree T.
+
+    1. Build a BST by inserting 15, 10, 20, 8, 12, 17, 25, 6, 11, 13, 16.
+    2. Draw the tree.
+    3. Give the height of the tree.
+    4. Give the depth of 13.
+    5. Delete 10.
+    6. Delete 15. Draw the tree after each deletion.
+    7. Give the preorder traversal of the final tree.
+  a: |
+    **Tree:** 15 is the root. 15's left is 10 (children 8 and 12) and its right is 20 (children 17 and 25). 8 has left child 6; 12 has children 11 and 13; 17 has left child 16.
+
+    - Height = **3** (e.g. 15 → 10 → 8 → 6). Depth of 13 = **3** (15 → 10 → 12 → 13).
+    - **Delete 10** (two children, predecessor rule): the max of 10's left subtree is 8. Copy 8 up, then delete the old 8 (one child) → 6 takes its place. Tree: 15 → (8 → 6, 12 → (11, 13)), (20 → …).
+    - **Delete 15** (two children): the max of the left subtree is 13. Copy 13 to the root, then delete the old 13 (a leaf).
+
+    **Final preorder: 13 8 6 12 11 20 17 16 25**
+
+    ![BST before and after](assets/bst-q12.svg)
+
+- id: bst-lec-build
+  source: lecture
+  lesson: bst
+  ref: Slides 15–16
+  q: |
+    Construct a BST by inserting 10, 12, 5, 4, 20, 8, 7, 15, 13. Give its height and its preorder, inorder and postorder traversals.
+  a: |
+    10 is the root. 5 goes left (with 4 on its left and 8 on its right; 7 is the left child of 8). 12 goes right, with right child 20 → 20's left is 15 → 15's left is 13.
+
+    - Height = **4** (10 → 12 → 20 → 15 → 13)
+    - Preorder: **10 5 4 8 7 12 20 15 13**
+    - Inorder: **4 5 7 8 10 12 13 15 20** (sorted ✔)
+    - Postorder: **4 7 8 5 13 15 20 12 10**
+
+- id: bst-lec-predsucc
+  source: lecture
+  lesson: bst
+  ref: Slide 5 + video
+  q: |
+    In the BST with root 7 (left 4 → (2 → right 3), (6 → left 5); right 12 → (9 → 8, 11), (19 → 15, 20)), give the in-order predecessor and successor of 7, 9 and 12. Explain the two ways to find them.
+  a: |
+    | Node | Predecessor | Successor |
+    | --- | --- | --- |
+    | 7 | 6 | 8 |
+    | 9 | 8 | 11 |
+    | 12 | 11 | 15 |
+
+    Method 1: write the inorder (2 3 4 5 6 7 8 9 11 12 15 19 20) and take the neighbours.
+    Method 2: predecessor = **max of the left subtree**; successor = **min of the right subtree**.
+
+- id: bst-lec-delete-cases
+  source: lecture
+  lesson: bst
+  ref: Slides 17–23
+  q: |
+    Tree: 94 is the root with children 10 and 97. 10 has children 5 and 24. 24 has left child 11, and 11 has right child 17. Using the course's predecessor rule, show the tree after each **separate** deletion: (a) delete 5, (b) delete 24, (c) delete 10, (d) delete 94.
+  a: |
+    - (a) **5** is a leaf (case 1): set 10's left to null.
+    - (b) **24** has one child, 11 (case 2): 10's right now points to 11 (with 17 still under 11).
+    - (c) **10** has two children (case 3): predecessor = max of the left subtree = 5. Copy 5 into 10's node, delete the old 5 (a leaf). Root 94 → left 5 → (–, 24 → 11 → 17).
+    - (d) **94** has two children: predecessor = max of the left subtree = 24. Copy 24 to the root, then delete the old 24 (one child) → 10's right becomes 11. Root 24 → (10 → 5, 11 → 17), 97.
+
+- id: bst-lec-search
+  source: lecture
+  lesson: bst
+  ref: Slides 8–10
+  q: |
+    Write the recursive BST search. What is its complexity, and when is that O(log n) vs O(n)?
+  a: |
+    ```cpp
+    bool find(const Node* n, const T& key) const {
+        if (!n) return false;                       // fell off: not found
+        if (key < n->key) return find(n->left, key);
+        if (n->key < key) return find(n->right, key);
+        return true;                                // equal: found
+    }
+    ```
+
+    **O(h)**: one comparison per level. Balanced (perfect/complete): h = log n → O(log n). Skewed: h = n − 1 → O(n).
+
+- id: bst-lec-minmax
+  source: lecture
+  lesson: bst
+  ref: Slides 24–25
+  q: |
+    How do you find the minimum and maximum key in a BST? Do you need to search the whole tree?
+  a: |
+    Minimum: start at the root and keep going **left** until `left == nullptr`. Maximum: keep going **right**.
+
+    No: only one path is followed, O(h).
+
+    ```cpp
+    T minValue(Node* node) {
+        Node* cur = node;
+        while (cur->left != nullptr) cur = cur->left;
+        return cur->key;
+    }
+    ```
+
+- id: bst-lec-inorder
+  source: lecture
+  lesson: bst
+  ref: Slide 6
+  q: |
+    Why is it called a binary **search** tree, and what is special about its inorder traversal?
+  a: |
+    Like binary search on a sorted array, each comparison discards a whole half (subtree). An inorder traversal of a BST visits the keys in **ascending sorted order**.
+
+- id: bst-new-build-delete
+  source: new
+  lesson: bst
+  q: |
+    Insert 50, 30, 70, 20, 40, 60, 80, 35, 45, 65 into an empty BST. Give the height. Then delete 30, then delete 50 (predecessor rule). Give the final preorder, inorder and postorder.
+  a: |
+    Built tree: 50 → (30 → 20, 40 → (35, 45)), (70 → 60 → (–, 65), 80). Height **3**.
+
+    - **Delete 30** (two children): predecessor = max of {20} = 20. Copy 20 up and delete the old leaf 20 → 50 → (20 → –, 40 → (35, 45)), …
+    - **Delete 50** (two children): predecessor = max of the left subtree = 45. Copy 45 to the root and delete the old 45 (a leaf).
+
+    Final:
+
+    - Preorder: **45 20 40 35 70 60 65 80**
+    - Inorder: **20 35 40 45 60 65 70 80**
+    - Postorder: **35 40 20 65 60 80 70 45**
+
+- id: bst-new-build-delete-2
+  source: new
+  lesson: bst
+  q: |
+    Insert 40, 25, 60, 10, 30, 50, 70, 5, 15, 27, 35. Delete 25, then delete 40 (predecessor rule). Give the final preorder and level order.
+  a: |
+    - Delete 25: predecessor = max of {10, 5, 15} = **15** (a leaf) → 15 replaces 25.
+    - Delete 40: predecessor = max of the left subtree = **35** (a leaf) → 35 becomes the root.
+
+    Preorder: **35 15 10 5 30 27 60 50 70**
+    Level order: **35 15 60 10 30 50 70 5 27**
+
+- id: bst-new-valid
+  source: new
+  lesson: bst
+  q: |
+    Is this a valid BST? Root 20; left child 10 with children 5 and **25**; right child 30. Explain.
+  a: |
+    **No.** 25 is correctly the right child of 10 (25 > 10), but it lies in the **left subtree of 20**, so it must be < 20. The BST property applies to all ancestors, not just the parent. (Inorder would give 5 10 25 20 30, which is not sorted.)
+
+- id: bst-new-sorted-insert
+  source: new
+  lesson: bst
+  q: |
+    You insert 1, 2, 3, 4, 5, 6, 7 in that order. What does the tree look like and what is its height? Which insertion order of the same keys gives the minimum height?
+  a: |
+    Each key is bigger than all the previous ones, so it always goes right: a **right-skewed** tree (effectively a linked list), height **6**. Search becomes O(n).
+
+    Inserting **4, 2, 6, 1, 3, 5, 7** gives a perfect tree of height **2**.
+
+- id: bst-new-search-path
+  source: new
+  lesson: bst
+  q: |
+    In the BST from inserting 50, 30, 70, 20, 40, 60, 80, 35, 45, 65, list the nodes compared when searching for (a) 65 and (b) 42. How many comparisons for each?
+  a: |
+    - (a) 65: 50 → 70 → 60 → 65, found after **4** comparisons.
+    - (b) 42: 50 → 30 → 40 → 45, then 45's left is null → **not found** after 4 comparisons.
+
+- id: bst-new-insert-code
+  source: new
+  lesson: bst
+  q: |
+    Write the recursive BST insert from the course. What happens with a duplicate key?
+  a: |
+    ```cpp
+    Node* insert(Node* n, const T& key) {
+        if (!n) return new Node(key);
+        if (key < n->key)      n->left  = insert(n->left, key);
+        else if (n->key < key) n->right = insert(n->right, key);
+        return n;                         // equal key: ignored
+    }
+    // public wrapper: void insert(const T& key) { root = insert(root, key); }
+    ```
+
+    A duplicate falls into neither branch, so it is ignored.
+
+- id: bst-new-why-predecessor
+  source: new
+  lesson: bst
+  q: |
+    When deleting a node with two children, why is replacing it with the in-order predecessor guaranteed to keep the BST property? Why does the predecessor have at most one child?
+  a: |
+    The predecessor is the largest key in the left subtree, so it is bigger than everything left in that subtree and still smaller than everything in the right subtree. That makes it a valid key for that position.
+
+    It is the **rightmost** node of the left subtree, so it has no right child. It can have at most a left child, which means removing it is case 1 or case 2.
+
+- id: bst-new-vs-heap
+  source: new
+  lesson: bst
+  q: |
+    Give three differences between a BST and a max-heap.
+  a: |
+    | | BST | Max-heap |
+    | --- | --- | --- |
+    | Shape | Any binary tree | Must be complete |
+    | Order | left < node < right | parent ≥ both children |
+    | Duplicates | Not allowed | Allowed |
+    | Storage | Linked nodes | Array |
+    | Fast at | Search O(h), sorted output via inorder | Max in O(1), insert/delete O(log n) |

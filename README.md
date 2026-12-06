@@ -1,0 +1,44 @@
+# CMP 305 · DSA Final Prep
+
+A static study site for the CMP 305 Data Structures & Algorithms final:
+
+- **Notes** — full lecture notes (lectures 0–11, slides + video transcripts + both practice docs), with a section filter and table of contents.
+- **Practice** — 174 questions from the Final practice sheet, the Midterm 2 practice sheet, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**.
+- **Summary** — the whole course on one page.
+- **Cheat sheet** — everything condensed into dense columns (use the Print button).
+
+## Viewing
+
+Open `index.html` in a browser, or turn on GitHub Pages: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / root**.
+All libraries (marked, KaTeX, highlight.js) are vendored in `vendor/`, so the site works offline.
+
+## Editing content
+
+All content lives in `content/`:
+
+| File | What it is |
+| --- | --- |
+| `content/notes.md` | Notes tab |
+| `content/summary.md` | Summary tab |
+| `content/cheatsheet.md` | Cheat sheet tab |
+| `content/questions/*.yaml` | Practice questions, one file per lesson |
+
+Each question looks like:
+
+```yaml
+- id: unique-id
+  source: final | mid2 | lecture | new
+  lesson: memory | recursion | analysis | vector | linkedlist | stackqueue | circdoubly | trees | bst | heap | graph
+  ref: Heap Q1          # optional label shown on the card
+  q: |
+    Markdown question text
+  a: |
+    Markdown solution
+```
+
+After editing, rebuild the bundle the page loads:
+
+```sh
+pip install pyyaml
+python3 build.py      # writes js/content.js
+```

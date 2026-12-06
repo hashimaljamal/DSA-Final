@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMP 305 · DSA Final Prep</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f6feb'/><circle cx='16' cy='9' r='4' fill='white'/><circle cx='9' cy='22' r='4' fill='white'/><circle cx='23' cy='22' r='4' fill='white'/><path d='M14 12 L10.5 19 M18 12 L21.5 19' stroke='white' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="vendor/highlight/github.min.css" id="hl-light">
+  <link rel="stylesheet" href="vendor/highlight/github-dark.min.css" id="hl-dark" disabled>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="4"/><circle cx="8" cy="23" r="4"/><circle cx="24" cy="23" r="4"/><path d="M14 11.5 L10 19.5 M18 11.5 L22 19.5"/></svg>
+      </span>
+      <div>
+        <div class="brand-title">CMP 305 · DSA Final</div>
+        <div class="brand-sub">Data Structures &amp; Algorithms</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="notes" aria-selected="true">Notes</button>
+      <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
+      <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
+      <button role="tab" data-tab="cheatsheet" aria-selected="false">Cheat sheet</button>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" class="i-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    </button>
+  </header>
+
+  <!-- NOTES -->
+  <section class="panel" id="panel-notes" role="tabpanel">
+    <div class="doc-layout">
+      <aside class="toc" id="notes-toc" aria-label="Notes contents">
+        <input type="search" id="toc-filter" placeholder="Filter sections…" aria-label="Filter sections">
+        <nav id="notes-toc-list"></nav>
+      </aside>
+      <article class="prose" id="notes-body"></article>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="panel" id="panel-practice" role="tabpanel" hidden>
+    <div class="practice-layout">
+      <aside class="filters" id="filters" aria-label="Question filters">
+        <div class="filter-head">
+          <h2>Filters</h2>
+          <button class="link-btn" id="reset-filters">Reset</button>
+        </div>
+        <input type="search" id="q-search" placeholder="Search questions…" aria-label="Search questions">
+
+        <fieldset>
+          <legend>Source <span class="mini-actions"><button class="link-btn" data-all="source">All</button> · <button class="link-btn" data-none="source">None</button></span></legend>
+          <div id="filter-source" class="checks"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lesson <span class="mini-actions"><button class="link-btn" data-all="lesson">All</button> · <button class="link-btn" data-none="lesson">None</button></span></legend>
+          <div id="filter-lesson" class="checks"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>View</legend>
+          <div class="seg global-seg" role="group" aria-label="Show all questions as">
+            <button data-global="practice">All practice</button>
+            <button data-global="solution">All solutions</button>
+          </div>
+          <label class="check"><input type="checkbox" id="shuffle"> Shuffle order</label>
+        </fieldset>
+      </aside>
+
+      <div class="q-main">
+        <div class="q-status" id="q-status" aria-live="polite"></div>
+        <div id="q-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="panel" id="panel-summary" role="tabpanel" hidden>
+    <div class="doc-layout">
+      <aside class="toc" aria-label="Summary contents"><nav id="summary-toc-list"></nav></aside>
+      <article class="prose" id="summary-body"></article>
+    </div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section class="panel" id="panel-cheatsheet" role="tabpanel" hidden>
+    <div class="cheat-bar">
+      <span>Everything, condensed. Prints on a few pages.</span>
+      <button class="btn" id="print-cheat">Print</button>
+    </div>
+    <article class="cheat" id="cheat-body"></article>
+  </section>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/highlight/highlight.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

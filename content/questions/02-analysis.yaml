@@ -1,0 +1,240 @@
+- id: an-arrange
+  source: lecture
+  lesson: analysis
+  ref: Slides 43–44
+  q: |
+    Arrange these functions in increasing order of growth rate:
+
+    f₁(n) = 10ⁿ, f₂(n) = n^(1/3), f₃(n) = nⁿ, f₄(n) = log₂ n, f₅(n) = 2^(log₂ n)
+  a: |
+    First simplify: f₅ = 2^(log₂ n) = **n**.
+
+    **f₄ < f₂ < f₅ < f₁ < f₃**, i.e. log n < n^(1/3) < n < 10ⁿ < nⁿ.
+
+- id: an-sum-count
+  source: lecture
+  lesson: analysis
+  ref: Slide 21
+  q: |
+    Count the operations line by line and give f(N) and its Big-O.
+
+    ```cpp
+    int Sum(int A[], int N) {
+        int s = 0;
+        int i = 0;
+        while (i < N) {
+            s = s + A[i];
+            i = i + 1;
+        }
+        return s;
+    }
+    ```
+  a: |
+    | Line | Count |
+    | --- | --- |
+    | `s = 0` | 1 |
+    | `i = 0` | 1 |
+    | `while (i < N)` | N + 1 (the last test fails) |
+    | `s = s + A[i]` | N |
+    | `i = i + 1` | N |
+    | `return s` | 1 |
+
+    f(N) = **3N + 4** → **O(N)**, linear.
+
+- id: an-findmax-cases
+  source: lecture
+  lesson: analysis
+  ref: Slide 23 + lecture video
+  q: |
+    For `findMax` (assume A[0] is the max, then loop i = 1..n−1 and update `max` when A[i] > max), what input gives the best case and what gives the worst case? Does findMax really have different complexity cases?
+  a: |
+    - **Best case:** the array is sorted **descending** (the max is first), so `max = A[i]` never runs → 2n + 3 operations.
+    - **Worst case:** sorted **ascending**, so `max = A[i]` runs every iteration → 3n + 3.
+
+    Both are **O(n)**. The cost is driven by the loop, which always runs n − 1 times, so in Big-O terms findMax has only one case.
+
+- id: an-linear-search-cases
+  source: lecture
+  lesson: analysis
+  ref: Slide 9
+  q: |
+    For linear search on [50, 30, 70, 80, 60, 20, 90, 40], which key gives the best, average and worst case in the slides (keys 50, 80, 15)? Give the comparisons and Big-O for each.
+  a: |
+    | Case | Key | Comparisons | Order |
+    | --- | --- | --- | --- |
+    | Best | 50 (first element) | 1 | O(1), Ω(1) |
+    | Average | 80 (somewhere in the middle) | about n/2 | O(n) |
+    | Worst | 15 (not in the list: unsuccessful search) | n = 8 | O(n) |
+
+    We always report the **worst case**.
+
+- id: an-samples-1-4
+  source: lecture
+  lesson: analysis
+  ref: Slides 36–39
+  q: |
+    Give the Big-O of each sample algorithm from the slides.
+
+    1. `for j in 1..n-1: i = j-1; while i >= 0: i = i-1`
+    2. `for i in 0..n-2: for j in 0..n-2: test += i*j`
+    3. `for j in 1..n-1: k = n; while k >= 0: k = k/2`
+    4. `for x in 1..n-1: k = x; while k > 0: k = k/2`
+  a: |
+    1. Inner loop runs 1, 2, …, n−1 times → n(n−1)/2 → **O(n²)**
+    2. n × n → **O(n²)**
+    3. n iterations × log n halvings → **O(n log n)**
+    4. log 1 + log 2 + … + log(n−1) = log((n−1)!) → **O(n log n)**
+
+    (Note on 3: with integer division k = 0 stays 0, so `while (k >= 0)` would never end in real code. The slides intend it as a log n loop.)
+
+- id: an-crossover
+  source: lecture
+  lesson: analysis
+  ref: Slide 14
+  q: |
+    Compare f(n) = 2n + 20 and g(n) = n². Which is larger for small n? From which integer n does n² become larger, and why does this matter for asymptotic analysis?
+  a: |
+    For small n, 2n + 20 is larger (n = 5: 30 vs 25). At **n = 6**, 36 > 32, and n² stays larger from then on (the curves cross near n ≈ 5.6).
+
+    Asymptotic analysis ignores small inputs and looks at n → ∞, where n² grows faster. So 2n + 20 = O(n) is the more efficient algorithm.
+
+- id: an-notation
+  source: lecture
+  lesson: analysis
+  ref: Slide 10 + lecture video
+  q: |
+    Explain O, Ω and Θ in one line each. According to the lecture, when is Θ used?
+  a: |
+    - **O (Big-O):** upper bound, "at most", the worst case. Linear search is O(n).
+    - **Ω (Big-Omega):** lower bound, "at least", the best case. Linear search is Ω(1).
+    - **Θ (Big-Theta):** tight bound, "exactly".
+
+    The lecture uses Θ for algorithms that have **only one case** (best = worst), e.g. summing an array is Θ(n).
+
+- id: an-simplify
+  source: lecture
+  lesson: analysis
+  ref: Slides 11, 16
+  q: |
+    Give the Big-O of each function:
+
+    (a) 19n³ + 17n² − 3n  (b) 2 log n + 5n² − 5  (c) 17n⁴ + 200n³ + 10n + log n + 30  (d) 2n³ + 10n
+
+    Which of (a) and (b) is the more efficient algorithm?
+  a: |
+    (a) O(n³)  (b) O(n²)  (c) O(n⁴)  (d) O(n³)
+
+    Keep the leading term and drop its constant. (b) is **more efficient**: its growth rate is lower. A higher growth rate means a slower algorithm.
+
+- id: an-loops-a
+  source: new
+  lesson: analysis
+  q: |
+    Give the Big-O of each loop:
+
+    ```cpp
+    // (a)
+    for (int i = 1; i < n; i *= 3) x++;
+    // (b)
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < i; j++) x++;
+    // (c)
+    for (int i = 0; i < n; i++)
+        for (int j = 1; j < n; j *= 2) x++;
+    // (d)
+    for (int i = 0; i < n; i += 2) x++;
+    for (int j = 0; j < n * n; j++) x++;
+    ```
+  a: |
+    - (a) i is multiplied by 3 each time → **O(log n)** (log base 3; the base doesn't matter)
+    - (b) 0 + 1 + … + (n−1) = n(n−1)/2 → **O(n²)**
+    - (c) n × log n → **O(n log n)**
+    - (d) consecutive loops add: n/2 + n² → **O(n²)**
+
+- id: an-loops-b
+  source: new
+  lesson: analysis
+  q: |
+    Give the Big-O of each:
+
+    ```cpp
+    // (a)
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            for (int k = 0; k < 100; k++) x++;
+    // (b)
+    int i = n;
+    while (i > 1) { i = i / 2; for (int j = 0; j < n; j++) x++; }
+    // (c)
+    for (int i = 0; i < 1000; i++) x++;
+    // (d)
+    for (int i = n; i > 0; i -= 5) x++;
+    ```
+  a: |
+    - (a) the inner loop is a constant 100 → 100n² → **O(n²)**
+    - (b) about log n outer iterations × n → **O(n log n)**
+    - (c) 1000 is a constant, independent of n → **O(1)**
+    - (d) counting down by a constant step → n/5 → **O(n)**
+
+- id: an-ladder
+  source: new
+  lesson: analysis
+  q: |
+    Order from slowest-growing to fastest-growing:
+
+    n log n, 2ⁿ, 100, n², log n, n!, √n, n³, n
+  a: |
+    **100 < log n < √n < n < n log n < n² < n³ < 2ⁿ < n!**
+
+    (100 is O(1); √n = n^(1/2) is polynomial but slower than n; any positive power of n beats any power of log n.)
+
+- id: an-space
+  source: new
+  lesson: analysis
+  q: |
+    Give the **space** complexity (extra space, not counting the input) of:
+
+    (a) linear search  (b) findMax  (c) iterative Fibonacci with a table F[0..n]  (d) copying an n×n matrix into a new matrix  (e) recursive factorial
+  a: |
+    Rule from the lecture: no extra array → O(1); a 1D table → O(n); a 2D table → O(n²). Recursion uses stack space.
+
+    (a) O(1)  (b) O(1)  (c) O(n)  (d) O(n²)  (e) O(n) (n stack frames)
+
+- id: an-design
+  source: new
+  lesson: analysis
+  q: |
+    Match each algorithm to its design technique (brute force, divide and conquer, greedy, dynamic programming, backtracking, incremental):
+
+    merge sort · N-Queens · Dijkstra · Fibonacci with a table · naive string matching · insertion sort
+  a: |
+    | Algorithm | Technique |
+    | --- | --- |
+    | Merge sort | Divide and conquer |
+    | N-Queens | Backtracking |
+    | Dijkstra | Greedy |
+    | Fibonacci with a table | Dynamic programming |
+    | Naive string matching | Brute force |
+    | Insertion sort | Incremental |
+
+- id: an-logs
+  source: new
+  lesson: analysis
+  q: |
+    Simplify, and give the order of each: (a) log(n²)  (b) 2^(log₂ n)  (c) log₈ n compared with log₂ n  (d) log(n!)
+  a: |
+    - (a) log n² = 2 log n → **O(log n)**
+    - (b) 2^(log₂ n) = **n** → O(n)
+    - (c) log₈ n = log₂ n / 3: a constant factor, so the same order, **O(log n)**
+    - (d) log(n!) = log 1 + log 2 + … + log n → **Θ(n log n)**
+
+- id: an-growth-values
+  source: new
+  lesson: analysis
+  q: |
+    An O(n²) algorithm takes 1 second for n = 1000. Roughly how long for n = 4000? What about an O(n log n) algorithm that also takes 1 second at n = 1000?
+  a: |
+    - O(n²): 4× the input → 4² = **16×** → about **16 s**.
+    - O(n log n): ratio = (4000 · log 4000) / (1000 · log 1000) ≈ 4 × (12 / 10) ≈ **4.8×** → about **5 s**.
+
+    This is why growth rate matters for scalability.

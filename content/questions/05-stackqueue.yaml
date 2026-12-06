@@ -1,0 +1,297 @@
+- id: sq-mid2-q2
+  source: mid2
+  lesson: stackqueue
+  ref: Q2
+  q: |
+    Trace the code. Show the contents of S (top → bottom) and Q (front → back) at each stage, and give outputs (a), (b), (c).
+
+    ```cpp
+    Stack<int> S;
+    queue<int> Q;
+    for (int i = 1; i <= 5; i++) S.push(i * 10);
+    while (S.size() > 2) Q.enqueue(S.pop());
+    cout << S.top() << " " << Q.front() << " " << Q.back() << endl;   // (a)
+    S.push(Q.dequeue());
+    S.push(Q.dequeue());
+    cout << S.top() << " " << S.size() << " " << Q.size() << endl;    // (b)
+    while (!S.is_empty()) Q.enqueue(S.pop());
+    cout << Q.front() << " " << Q.back() << " " << Q.size() << endl;  // (c)
+    ```
+  a: |
+    | After | S (top → bottom) | Q (front → back) |
+    | --- | --- | --- |
+    | for loop | 50 40 30 20 10 | empty |
+    | first while | 20 10 | 50 40 30 |
+    | two pushes | 40 50 20 10 | 30 |
+    | final while | empty | 30 40 50 20 10 |
+
+    Output:
+
+    ```
+    20 50 30
+    40 4 1
+    30 10 5
+    ```
+
+- id: sq-mid2-q3
+  source: mid2
+  lesson: stackqueue
+  ref: Q3
+  q: |
+    Trace the code. Give the final contents of S1, S2, S3 and Q, and the output.
+
+    ```cpp
+    Stack<int> S1;
+    S1.push(1); S1.push(2); S1.push(3);
+    Stack<int> S2(S1);
+    S2.push(4);
+    S1.pop();
+    queue<int> Q;
+    Q.enqueue(S1.top());
+    Q.enqueue(S2.top());
+    Stack<int> S3;
+    S3 = S2;
+    S2.clear();
+    S1.push(Q.dequeue());
+    S3.push(Q.dequeue() * 10);
+    cout << S1.size() << " " << S2.size() << " " << S3.size() << endl;
+    cout << S3.top() << " " << Q.empty() << " " << S2.is_empty() << endl;
+    ```
+  a: |
+    - S2 is a deep copy of S1 (3 2 1), then gets 4 → 4 3 2 1. S1.pop() → S1 = 2 1.
+    - Q gets S1.top() = 2, then S2.top() = 4.
+    - S3 = S2 → 4 3 2 1. S2.clear() → empty.
+    - S1.push(2) → 2 2 1. S3.push(4 · 10 = 40) → 40 4 3 2 1.
+
+    | Structure | Final (top/front first) |
+    | --- | --- |
+    | S1 | 2 2 1 |
+    | S2 | empty |
+    | S3 | 40 4 3 2 1 |
+    | Q | empty |
+
+    Output:
+
+    ```
+    3 0 5
+    40 1 1
+    ```
+
+    (booleans print as 1/0)
+
+- id: sq-lec-63
+  source: lecture
+  lesson: stackqueue
+  ref: Example 6.3
+  q: |
+    Starting from an empty stack, give the return value and the stack after each operation (top on the right):
+
+    push(5), push(3), size(), pop(), is_empty(), pop(), is_empty(), pop(), push(7), push(9), top(), push(4), size(), pop(), push(6), push(8), pop()
+  a: |
+    | Operation | Returns | Stack |
+    | --- | --- | --- |
+    | push(5) | – | [5] |
+    | push(3) | – | [5, 3] |
+    | size() | 2 | [5, 3] |
+    | pop() | 3 | [5] |
+    | is_empty() | false | [5] |
+    | pop() | 5 | [ ] |
+    | is_empty() | true | [ ] |
+    | pop() | error (underflow) | [ ] |
+    | push(7) | – | [7] |
+    | push(9) | – | [7, 9] |
+    | top() | 9 | [7, 9] |
+    | push(4) | – | [7, 9, 4] |
+    | size() | 3 | [7, 9, 4] |
+    | pop() | 4 | [7, 9] |
+    | push(6) | – | [7, 9, 6] |
+    | push(8) | – | [7, 9, 6, 8] |
+    | pop() | 8 | [7, 9, 6] |
+
+- id: sq-lec-64
+  source: lecture
+  lesson: stackqueue
+  ref: Example 6.4
+  q: |
+    Starting from an empty queue, give the return value and the queue after each operation (front on the left):
+
+    enqueue(5), enqueue(3), size(), dequeue(), is_empty(), dequeue(), is_empty(), dequeue(), enqueue(7), enqueue(9), first(), enqueue(4), size(), dequeue()
+  a: |
+    | Operation | Returns | Queue |
+    | --- | --- | --- |
+    | enqueue(5) | – | [5] |
+    | enqueue(3) | – | [5, 3] |
+    | size() | 2 | [5, 3] |
+    | dequeue() | 5 | [3] |
+    | is_empty() | false | [3] |
+    | dequeue() | 3 | [ ] |
+    | is_empty() | true | [ ] |
+    | dequeue() | error (underflow) | [ ] |
+    | enqueue(7) | – | [7] |
+    | enqueue(9) | – | [7, 9] |
+    | first() | 7 | [7, 9] |
+    | enqueue(4) | – | [7, 9, 4] |
+    | size() | 3 | [7, 9, 4] |
+    | dequeue() | 7 | [9, 4] |
+
+- id: sq-lec-apps
+  source: lecture
+  lesson: stackqueue
+  ref: Slide 5 + lecture video
+  q: |
+    Explain how a stack is used for (a) a browser's back button, (b) undo in a text editor, (c) function calls, (d) checking balanced parentheses, (e) reversing a sequence.
+  a: |
+    - (a) Each visited page is **pushed**; Back **pops** the current page and shows the new top.
+    - (b) Each edit is pushed; Undo pops the most recent edit.
+    - (c) Each call pushes a frame with its local variables; `return` pops it and resumes the caller.
+    - (d) Push each opening bracket; pop on each closing one. Popping an empty stack, or a non-empty stack at the end, means unbalanced.
+    - (e) Push every element, then pop them all; they come out in reverse order.
+
+- id: sq-lec-pop
+  source: lecture
+  lesson: stackqueue
+  ref: Slide 15
+  q: |
+    Write the linked-list stack's `T pop()`. Why must the value be copied out **before** `delete`?
+  a: |
+    ```cpp
+    T pop() {
+        if (is_empty()) throw std::underflow_error("pop: stack is empty");
+        Node* old = Top;
+        T value = old->data;     // copy first
+        Top = Top->next;
+        delete old;
+        --S;
+        return value;
+    }
+    ```
+
+    After `delete old`, the node's memory is freed, so reading `old->data` would be undefined behaviour.
+
+- id: sq-lec-dequeue
+  source: lecture
+  lesson: stackqueue
+  ref: Slide 28
+  q: |
+    Write the linked-list queue's `T dequeue()`. What special case does it handle, and why?
+  a: |
+    ```cpp
+    T dequeue() {
+        if (empty()) throw std::underflow_error("empty queue");
+        node* temp = front_;
+        T value = temp->data;
+        front_ = front_->next;
+        if (front_ == nullptr) back_ = nullptr;   // special case
+        delete temp;
+        --size_;
+        return value;
+    }
+    ```
+
+    If the queue had **only one node**, `front_` becomes nullptr, but `back_` would still point at the deleted node (a dangling pointer). So `back_` must also be reset.
+
+- id: sq-new-which-end
+  source: new
+  lesson: stackqueue
+  q: |
+    When building a queue on a singly linked list with `front` and `back`, why do we enqueue at the back and dequeue at the front, and not the other way round?
+  a: |
+    In a singly linked list, insert-first, insert-last and remove-first are O(1), but **remove-last is O(n)** (you must walk to find the node before the tail).
+
+    Enqueue at back = insert-last (O(1)). Dequeue at front = remove-first (O(1)). The reverse arrangement would make dequeue a remove-last, which is O(n).
+
+- id: sq-new-balance
+  source: new
+  lesson: stackqueue
+  q: |
+    Use the stack algorithm to decide whether each string is balanced. Show the stack after each character.
+
+    (a) `(()(()))`  (b) `(()))(`
+  a: |
+    (a) `(` [(], `(` [((], `)` [(], `(` [((], `(` [(((], `)` [((], `)` [(], `)` [ ]. The stack is empty at the end → **balanced**.
+
+    (b) `(` [(], `(` [((], `)` [(], `)` [ ], `)` → pop on an **empty stack** → **unbalanced** (stop at the 5th character).
+
+- id: sq-new-reverse-queue
+  source: new
+  lesson: stackqueue
+  q: |
+    What does Q contain (front → back) at the end?
+
+    ```cpp
+    Stack<int> S; queue<int> Q;
+    for (int i = 1; i <= 4; i++) Q.enqueue(i);
+    while (!Q.empty()) S.push(Q.dequeue());
+    while (!S.is_empty()) Q.enqueue(S.pop());
+    ```
+  a: |
+    Q = 1 2 3 4 → all pushed: S = 4 3 2 1 (top first) → popped back into Q in that order.
+
+    **Q = 4 3 2 1**: using a stack reverses the queue.
+
+- id: sq-new-reverse-string
+  source: new
+  lesson: stackqueue
+  q: |
+    Push the characters of "STACK" one by one onto an empty stack, then pop until it is empty. What is printed? What would a queue print instead?
+  a: |
+    Stack: **KCATS** (LIFO reverses). Queue: **STACK** (FIFO keeps the order).
+
+- id: sq-new-copy-order
+  source: new
+  lesson: stackqueue
+  q: |
+    A student writes the Stack copy constructor as "walk `other` from top to bottom and `push` each value". What is wrong with the result? How does the course's `copy_from` avoid it?
+  a: |
+    Pushing reverses the order: if other is 9 3 5 (top first), the copy becomes 5 3 9.
+
+    `copy_from` keeps a `last` pointer and **appends** each new node at the end of the chain (`Top = n` for the first node, then `last->next = n; last = n`), so the copy keeps 9 3 5.
+
+- id: sq-new-mixed
+  source: new
+  lesson: stackqueue
+  q: |
+    Give the output.
+
+    ```cpp
+    Stack<int> S; queue<int> Q;
+    for (int i = 1; i <= 6; i++) {
+        if (i % 2 == 0) S.push(i);
+        else Q.enqueue(i);
+    }
+    S.push(Q.dequeue());
+    Q.enqueue(S.pop() + S.pop());
+    cout << S.top() << " " << S.size() << " " << Q.front() << " " << Q.back() << " " << Q.size();
+    ```
+  a: |
+    - Loop: S = 6 4 2 (top first), Q = 1 3 5.
+    - `S.push(Q.dequeue())` → S = 1 6 4 2, Q = 3 5.
+    - `S.pop() + S.pop()` = 1 + 6 = 7 → S = 4 2; Q = 3 5 7.
+
+    Output: **4 2 3 7 3**
+
+- id: sq-new-complexity
+  source: new
+  lesson: stackqueue
+  q: |
+    Give the complexity of push, pop, top, enqueue, dequeue, front, back, size, and of the copy constructor/clear for the linked-list stack and queue.
+  a: |
+    push, pop, top, enqueue, dequeue, front, back, size: all **O(1)**.
+
+    Copy constructor, copy assignment, clear, destructor: **O(n)**.
+
+- id: sq-new-copy-vs-assign
+  source: new
+  lesson: stackqueue
+  q: |
+    Which line calls the copy constructor and which calls the copy assignment operator? What are the steps of each?
+
+    ```cpp
+    Stack<int> A;
+    Stack<int> B(A);    // line 2
+    Stack<int> C = A;   // line 3
+    C = B;              // line 4
+    ```
+  a: |
+    - Lines 2 and 3: **copy constructor** (a new object is being created). Step: `copy_from(other)`.
+    - Line 4: **copy assignment** (C already exists). Steps: `if (this != &other) { clear(); copy_from(other); } return *this;`
