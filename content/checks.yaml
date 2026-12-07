@@ -366,3 +366,15 @@ gr-new-storage:
 gr-new-tree-vs-graph:
   - {label: "Is it a tree? (yes/no)", answer: "no", type: text}
   - {label: "Edges to remove", answer: "3"}
+
+# ---------- Midterm 2 (actual exam) ----------
+vec-exam-insert-odd:
+  - {label: "How many lines are printed", answer: "6"}
+  - {label: "Contents at the last print", answer: "1 10 2 3 30"}
+  - {label: "Capacity at the end", answer: "8"}
+cl-exam-rotate-remove:
+  - {label: "1st print", answer: "4 5 6 1 2"}
+  - {label: "2nd print", answer: "1 2 4 5"}
+  - {label: "3rd print", answer: "5 1 2"}
+  - {label: "4th print", answer: "5 1"}
+  - {label: "Last line (first last)", answer: "5 1"}

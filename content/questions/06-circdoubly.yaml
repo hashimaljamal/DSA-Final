@@ -1,3 +1,138 @@
+- id: cl-exam-rotate-remove
+  source: mid2exam
+  lesson: circdoubly
+  ref: Part 1 Q2
+  q: |
+    Use the class `CList<T>` to trace the execution of the following C++ code and state the output. `print()` outputs the circular list contents (head → tail).
+
+    ```cpp
+    CList<int> L;
+    for (int i = 1; i <= 6; i++)
+        L.add_Last(new Node(i));
+    while (L.size() > 2) {
+        L.rotate();
+        L.rotate();
+        L.remove_First();
+        L.print();
+    }
+    cout << L.first() << " " << L.last() << endl;
+    ```
+  a: |
+    ```
+    4 5 6 1 2
+    1 2 4 5
+    5 1 2
+    5 1
+    5 1
+    ```
+
+    `rotate()` is `tail = tail->next`: the head moves to the back.
+
+    | Pass | Start | rotate() | rotate() | remove_First() → print |
+    | --- | --- | --- | --- | --- |
+    | 1 (size 6) | 1 2 3 4 5 6 | 2 3 4 5 6 1 | 3 4 5 6 1 2 | **4 5 6 1 2** |
+    | 2 (size 5) | 4 5 6 1 2 | 5 6 1 2 4 | 6 1 2 4 5 | **1 2 4 5** |
+    | 3 (size 4) | 1 2 4 5 | 2 4 5 1 | 4 5 1 2 | **5 1 2** |
+    | 4 (size 3) | 5 1 2 | 1 2 5 | 2 5 1 | **5 1** |
+
+    size() = 2 → the loop ends. first() = **5**, last() = **1** → prints **5 1**.
+
+    Trap: in the last pass, after two rotations the list is 2 5 1. Removing the first (2) leaves **5 1**, not 1 5.
+
+- id: dl-exam-remove-temp
+  source: mid2exam
+  lesson: circdoubly
+  ref: Part 2 Q1
+  q: |
+    (Doubly linked list) Remove the **temp** node. You cannot declare extra pointers, only the pointers in the figure.
+
+    ![temp points to C in A ⇄ B ⇄ C ⇄ D ⇄ E](assets/mt2-dll-remove.svg)
+  a: |
+    ```cpp
+    temp->prev->next = temp->next;    // B now skips C and points to D
+    temp->next->prev = temp->prev;    // D points back to B
+    delete temp;                      // free C
+    ```
+
+    ![After: A ⇄ B ⇄ D ⇄ E](assets/mt2-dll-remove-after.svg)
+
+    C is in the middle, so both neighbours exist and no head/tail update is needed. Relink first, then `delete`: deleting first would lose `temp->prev` and `temp->next`.
+
+- id: cdl-exam-insert-front
+  source: mid2exam
+  lesson: circdoubly
+  ref: Part 2 Q3
+  q: |
+    (**Circular doubly** linked list) Insert **node** at the beginning of the list. You cannot declare extra pointers, only the pointers in the figure.
+
+    ![node → E (unlinked); head → A ⇄ B ⇄ C ⇄ D ← tail, with D wrapping round to A](assets/mt2-cdll-insert.svg)
+  a: |
+    ```cpp
+    node->next = head;     // E → A
+    node->prev = tail;     // E ← D   (closes the circle backwards)
+    head->prev = node;     // A points back to E
+    tail->next = node;     // D now wraps around to E
+    head = node;           // E is the new head
+    ```
+
+    After: E ⇄ A ⇄ B ⇄ C ⇄ D, with D->next = E and E->prev = D.
+
+    Inserting at the front of a circular doubly linked list changes four links (two on the new node, `head->prev`, `tail->next`) and then moves `head`. `tail` stays the same. Any order works as long as `head = node` comes last, because the other lines read the old `head`.
+
+- id: dl-exam-palindrome
+  source: mid2exam
+  lesson: circdoubly
+  ref: Part 3
+  q: |
+    Write a method `is_palindrome()` that returns true if the list reads the same from head to tail and from tail to head.
+
+    - An **empty** list and a **one-node** list are palindromes
+    - (1 ⇄ 2 ⇄ 2 ⇄ 1) is a palindrome
+    - (1 ⇄ 2 ⇄ 3 ⇄ 1) is not a palindrome
+
+    Write the complete definition of `is_palindrome()` as a member function of `DList<T>`.
+
+    ```cpp
+    template <typename T>
+    bool DList<T>::is_palindrome() const
+    {
+        // ...
+    }
+    ```
+  a: |
+    ```cpp
+    template <typename T>
+    bool DList<T>::is_palindrome() const
+    {
+        if (head == nullptr || head == tail)      // empty list or one node
+            return true;
+
+        Node* left  = head;                       // walks forward
+        Node* right = tail;                       // walks backward
+
+        for (int i = 0; i < Size / 2; i++) {      // only half the list is needed
+            if (left->data != right->data)        // compare the DATA, not the pointers
+                return false;
+            left  = left->next;
+            right = right->prev;
+        }
+        return true;
+    }
+    ```
+
+    | List | Comparisons | Result |
+    | --- | --- | --- |
+    | empty · one node | none (first `if` returns) | true |
+    | 1 ⇄ 2 ⇄ 2 ⇄ 1 | 1 = 1, 2 = 2 | true |
+    | 1 ⇄ 2 ⇄ 3 ⇄ 1 | 1 = 1, 2 ≠ 3 | false |
+    | 1 ⇄ 2 ⇄ 1 | 1 = 1 (the middle is never compared) | true |
+
+    O(n) time, O(1) extra space. The `prev` links are what make walking backward from `tail` possible.
+
+    **Common mistakes:**
+    - Calling `at(i)`: DList has no `at()`, and even if it did, each call walks the list, making it O(n²).
+    - Comparing pointers (`left != right`) instead of `left->data != right->data`: two different nodes are always different pointers, so every list with 2+ nodes would be reported as not a palindrome.
+
 - id: cd-mid2-q4
   source: mid2
   lesson: circdoubly

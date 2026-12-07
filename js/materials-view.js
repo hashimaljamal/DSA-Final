@@ -162,7 +162,7 @@
     $('mat-title').textContent = d.title;
     $('mat-links').innerHTML =
       `<a class="btn" href="${d.base}${d.pdf}" target="_blank" rel="noopener">PDF</a>` +
-      `<a class="btn" href="${d.base}${d.docx}" download>Original .docx</a>` +
+      (d.docx ? `<a class="btn" href="${d.base}${d.docx}" download>Original .docx</a>` : '') +
       `<button class="btn btn-primary" id="mat-practice">Practise these questions</button>`;
     $('mat-practice').addEventListener('click', () => window.DSA && window.DSA.openPractice(null, d.source));
     setTitle(d.title);

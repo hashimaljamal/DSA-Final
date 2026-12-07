@@ -239,11 +239,13 @@ legend {
 .tag.src-final { background: #fdecea; color: #b42318; border-color: #f7c9c4; }
 .tag.src-mid2 { background: #fff4e5; color: #9a5b00; border-color: #f6d9a8; }
 .tag.src-mid1 { background: #f3ecfd; color: #6b3fb5; border-color: #dccbf7; }
+.tag.src-exam { background: #fde8f3; color: #a3175f; border-color: #f5c2dd; }
 .tag.src-lecture { background: #e7f0fe; color: #1849a9; border-color: #c3d6fb; }
 .tag.src-new { background: #e6f4ea; color: #1a6b32; border-color: #bfe3c9; }
 [data-theme="dark"] .tag.src-final { background: #3a1714; color: #ffa198; border-color: #5c2420; }
 [data-theme="dark"] .tag.src-mid2 { background: #33250f; color: #f2c26b; border-color: #574016; }
 [data-theme="dark"] .tag.src-mid1 { background: #261a3d; color: #c9a7ff; border-color: #3f2c63; }
+[data-theme="dark"] .tag.src-exam { background: #3a1328; color: #ff9fcf; border-color: #5e1f41; }
 [data-theme="dark"] .tag.src-lecture { background: #132743; color: #8cb8ff; border-color: #22406b; }
 [data-theme="dark"] .tag.src-new { background: #12291a; color: #7ee2a0; border-color: #1f4a2c; }
 

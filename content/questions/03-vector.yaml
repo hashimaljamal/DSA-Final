@@ -1,3 +1,42 @@
+- id: vec-exam-insert-odd
+  source: mid2exam
+  lesson: vector
+  ref: Part 1 Q1
+  q: |
+    Use the class `Vector<T>` to trace the execution of the following C++ code and state the output. `print()` outputs the vector contents, including size and capacity: `(size=S, capacity=C): e0, e1, e2, ...`
+
+    ```cpp
+    Vector<int> v;
+    v.push_back(1); v.push_back(2); v.push_back(3);
+    print(v);
+    for (int i = 0; i < v.size(); i++) {
+        if (v[i] % 2 == 1)
+            v.insert_at(i + 1, v[i] * 10);
+        print(v);
+    }
+    ```
+  a: |
+    ```
+    (size=3, capacity=4): 1, 2, 3
+    (size=4, capacity=4): 1, 10, 2, 3
+    (size=4, capacity=4): 1, 10, 2, 3
+    (size=4, capacity=4): 1, 10, 2, 3
+    (size=5, capacity=8): 1, 10, 2, 3, 30
+    (size=5, capacity=8): 1, 10, 2, 3, 30
+    ```
+
+    | Step | v[i] | Action | Vector after | size / cap |
+    | --- | --- | --- | --- | --- |
+    | push_back ×3 | | capacity 1 → 2 → 4 | 1 2 3 | 3 / 4 |
+    | i = 0 | 1 (odd) | insert_at(1, 10) | 1 10 2 3 | 4 / 4 |
+    | i = 1 | 10 | even, nothing | 1 10 2 3 | 4 / 4 |
+    | i = 2 | 2 | even, nothing | 1 10 2 3 | 4 / 4 |
+    | i = 3 | 3 (odd) | insert_at(4, 30): full, so capacity doubles | 1 10 2 3 30 | 5 / 8 |
+    | i = 4 | 30 | even, nothing | 1 10 2 3 30 | 5 / 8 |
+    | i = 5 | | 5 < size() is false → loop ends | | |
+
+    `print(v)` is **inside** the loop, so it runs once per iteration (5 times) after the first print. `v.size()` is re-checked every iteration, so the loop also visits the inserted 10 and 30; both are even.
+
 - id: vec-mid2-q1a
   source: mid2
   lesson: vector

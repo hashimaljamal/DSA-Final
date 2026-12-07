@@ -1,3 +1,22 @@
+- id: ll-exam-swap
+  source: mid2exam
+  lesson: linkedlist
+  ref: Part 2 Q2
+  q: |
+    (Singly linked list) Swap the two adjacent nodes **P** and **S** by adjusting only the links (not the data). You cannot declare extra pointers, only the pointers in the figure.
+
+    ![head → A, P → B, S → C, tail → E: A → B → C → D → E → ∅](assets/mt2-sll-swap.svg)
+  a: |
+    ```cpp
+    head->next = S;        // A → C
+    P->next = S->next;     // B → D   (must happen before S->next changes)
+    S->next = P;           // C → B
+    ```
+
+    ![After: A → C → B → D → E](assets/mt2-sll-swap-after.svg)
+
+    No extra pointer is allowed, so order matters: `P->next = S->next` must run before `S->next = P`, otherwise the link to D is lost. P's predecessor (A) is the head node, so it is reached through `head`. `tail` does not change.
+
 - id: ll-mid2-insertbefore
   source: mid2
   lesson: linkedlist
