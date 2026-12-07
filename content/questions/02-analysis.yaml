@@ -1,3 +1,117 @@
+- id: an-mid1-q1
+  source: mid1
+  lesson: analysis
+  ref: Code 1
+  q: |
+    Analyze the count of operations line by line, give the total count F(n), and the order in O( ) notation.
+
+    ```cpp
+    sum = 0;
+    for (i = 0; i < n; ++i) {
+        for (j = 0; j < n * n; ++j)
+            ++sum;
+        cout << i << j;
+    }
+    ```
+  a: |
+    The inner loop runs n² times for **each** of the n outer iterations.
+
+    | Line | Count |
+    | --- | --- |
+    | `sum = 0` | 1 |
+    | `for (i = 0; i < n; ++i)` | n + 1 |
+    | `for (j = 0; j < n * n; ++j)` | n · (n² + 1) = n³ + n |
+    | `++sum` | n · n² = n³ |
+    | `cout << i << j` | n |
+
+    F(n) = 1 + (n + 1) + (n³ + n) + n³ + n = **2n³ + 3n + 2** → **O(n³)**
+
+    (Counting each loop test as n instead of n + 1, as the slides often do, gives 2n³ + 2n + 1. The order is the same.)
+
+- id: an-mid1-q2
+  source: mid1
+  lesson: analysis
+  ref: Code 2
+  q: |
+    Analyze the count of operations line by line, give F(n), and the order in O( ) notation.
+
+    ```cpp
+    for (i = 0; i < n; ++i)
+        for (j = 0; j < i; ++j)
+            ++sum;
+    ```
+  a: |
+    The inner loop depends on i: it runs 0, 1, 2, …, n − 1 times.
+
+    | Line | Count |
+    | --- | --- |
+    | `for (i = 0; i < n; ++i)` | n + 1 |
+    | `for (j = 0; j < i; ++j)` | Σ (i + 1) for i = 0..n−1 = n(n + 1)/2 |
+    | `++sum` | 0 + 1 + … + (n − 1) = n(n − 1)/2 |
+
+    F(n) = (n + 1) + n(n + 1)/2 + n(n − 1)/2 = **n² + n + 1** → **O(n²)**
+
+    Same shape as the slides' Sample (1): a triangle, half of an n × n square.
+
+- id: an-mid1-q3
+  source: mid1
+  lesson: analysis
+  ref: Code 3
+  q: |
+    Analyze the count of operations line by line, give F(n), and the order in O( ) notation.
+
+    ```cpp
+    for (i = 1; i <= n; ++i)
+        for (j = i; j > 0; j = j / 2)
+            cout << i << j;
+    ```
+  a: |
+    The inner loop starts at j = i and **halves** j until it reaches 0, so for a given i it runs ⌊log₂ i⌋ + 1 times (e.g. i = 8: j = 8, 4, 2, 1 → 4 times).
+
+    | Line | Count |
+    | --- | --- |
+    | `for (i = 1; i <= n; ++i)` | n + 1 |
+    | `for (j = i; j > 0; j = j/2)` | Σ (⌊log₂ i⌋ + 2) for i = 1..n |
+    | `cout << i << j` | Σ (⌊log₂ i⌋ + 1) for i = 1..n |
+
+    Σ log₂ i = log₂ 1 + log₂ 2 + … + log₂ n = log₂(n!) ≈ n log₂ n.
+
+    F(n) ≈ (n + 1) + (n log n + 2n) + (n log n + n) = **2n log n + 4n + 1** → **O(n log n)**
+
+    This is the slides' Sample (4): the inner loop starts from the outer variable and halves it.
+
+- id: an-mid1-q4
+  source: mid1
+  lesson: analysis
+  ref: Code 4
+  q: |
+    Analyze the count of operations line by line, give F(n), and the order in O( ) notation.
+
+    ```cpp
+    k = 1;
+    while (k < n) {
+        cout << k;
+        for (i = 0; i < n; ++i)
+            swap(A[i], A[k]);
+        k = k * 2;
+    }
+    ```
+  a: |
+    k doubles each pass: 1, 2, 4, 8, …, so the while loop runs about **log₂ n** times (call it L = ⌈log₂ n⌉). Each pass runs the full inner for loop, n times.
+
+    | Line | Count |
+    | --- | --- |
+    | `k = 1` | 1 |
+    | `while (k < n)` | L + 1 |
+    | `cout << k` | L |
+    | `for (i = 0; i < n; ++i)` | L · (n + 1) |
+    | `swap(A[i], A[k])` | L · n |
+    | `k = k * 2` | L |
+
+    F(n) = 1 + (L + 1) + L + L(n + 1) + Ln + L = **2n log n + 4 log n + 2** → **O(n log n)**
+
+    Multiplying (or dividing) the loop variable gives log n iterations; a full inner loop inside it multiplies by n.
+
 - id: an-arrange
   source: lecture
   lesson: analysis

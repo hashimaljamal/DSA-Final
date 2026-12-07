@@ -6,8 +6,8 @@ A static study site for the CMP 305 Data Structures & Algorithms final:
 
 - **Notes** — full lecture notes (lectures 0–11, slides + video transcripts + both practice docs), with a section filter and table of contents.
 - **Lectures** — all 14 recorded lectures with switchable subtitles, playback speed (0.75×–2.5×), a searchable transcript you can click to jump to any moment, resume-where-you-left-off, and links to the matching notes and practice questions.
-- **Material** — every lecture slide deck (381 slides) and the Final and Midterm 2 practice documents. Slides with PowerPoint animations are split into steps, so builds that overlap never hide anything: step through them with ←/→, play them, or see every step at once in the strip under the slide. Slides are rendered sharp enough to zoom into (Z, drag to pan). Search across all slides, and download the original .pptx/.docx or a PDF.
-- **Practice** — 174 questions from the Final practice sheet, the Midterm 2 practice sheet, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**. 98 questions with definite answers (outputs, traversals, heap arrays, Big-O…) have **Check your answer** boxes that mark you right or wrong; the rest let you mark yourself after reading the solution. Progress is saved in your browser.
+- **Material** — every lecture slide deck (381 slides) and the Final, Midterm 1 and Midterm 2 practice documents. Slides with PowerPoint animations are split into steps, so builds that overlap never hide anything: step through them with ←/→, play them, or see every step at once in the strip under the slide. Slides are rendered sharp enough to zoom into (Z, drag to pan). Search across all slides, and download the original .pptx/.docx or a PDF.
+- **Practice** — 179 questions from the Final, Midterm 1 and Midterm 2 practice sheets, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**. 103 questions with definite answers (outputs, traversals, heap arrays, Big-O…) have **Check your answer** boxes that mark you right or wrong; the rest let you mark yourself after reading the solution. Progress is saved in your browser.
 - **Summary** — the whole course on one page.
 - **Cheat sheet** — everything condensed into dense columns (use the Print button).
 
@@ -34,7 +34,7 @@ Each question looks like:
 
 ```yaml
 - id: unique-id
-  source: final | mid2 | lecture | new
+  source: final | mid1 | mid2 | lecture | new
   lesson: memory | recursion | analysis | vector | linkedlist | stackqueue | circdoubly | trees | bst | heap | graph
   ref: Heap Q1          # optional label shown on the card
   q: |

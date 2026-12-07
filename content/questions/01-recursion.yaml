@@ -1,3 +1,52 @@
+- id: rec-mid1-mystery
+  source: mid1
+  lesson: recursion
+  ref: Mystery(n)
+  q: |
+    Study the function `mystery(n)` and answer:
+
+    1. What is the result of the call **mystery(4)**?
+    2. Show all the recursive calls.
+    3. Analyze the complexity of this function.
+
+    ```cpp
+    void mystery(int n)
+    {
+        if (n < 1)
+            return;
+        mystery(n - 1);
+        cout << n * n << " ";
+    }
+    ```
+  a: |
+    **1. Result.** `mystery` is `void`, so it **returns no value**. What it does is print. The recursive call comes **before** the `cout`, so nothing prints on the way down; each call prints n² on the way back up, smallest first:
+
+    Output: **1 4 9 16**
+
+    **2. Recursive calls.**
+
+    ```
+    mystery(4)
+      └─ mystery(3)
+           └─ mystery(2)
+                └─ mystery(1)
+                     └─ mystery(0)   → n < 1: base case, returns
+                     prints 1        (1·1)
+                prints 4             (2·2)
+           prints 9                  (3·3)
+      prints 16                      (4·4)
+    ```
+
+    **5 calls** in total: mystery(4), (3), (2), (1), (0).
+
+    **3. Complexity.** Each call does a constant amount of work (one test, one print) and makes **one** call on n − 1:
+
+    T(n) = T(n − 1) + c, T(0) = c → T(n) = c(n + 1) → **O(n)** time.
+
+    Space: up to n + 1 stack frames are alive at the deepest point → **O(n)**.
+
+    (If the `cout` came **before** the call, the output would be reversed: 16 9 4 1.)
+
 - id: rec-fact-trace
   source: lecture
   lesson: recursion

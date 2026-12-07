@@ -27,7 +27,7 @@
         <span class="lec-sub">${d.slides.length} slides${animated ? ` · ${animated} animated` : ''}</span></button></li>`;
     }).join('');
     $('mat-docs').innerHTML = M.docs.map(d => `<li><button class="mat-item${mode === 'doc' && doc === d ? ' active' : ''}" data-doc="${d.id}">
-        <span class="mat-name">${esc(d.title)}</span><span class="lec-sub">${d.pages.length} pages</span></button></li>`).join('');
+        <span class="mat-name">${esc(d.title)}</span><span class="lec-sub">${d.pages.length} page${d.pages.length === 1 ? "" : "s"}</span></button></li>`).join('');
     $('mat-decks').querySelectorAll('[data-deck]').forEach(b => b.addEventListener('click', () => openDeck(b.dataset.deck, 0)));
     $('mat-docs').querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => openDoc(b.dataset.doc)));
   }
@@ -158,7 +158,7 @@
     const d = M.docs.find(x => x.id === id);
     doc = d;
     showView('doc');
-    $('mat-kicker').textContent = `Practice document · ${d.pages.length} pages · ${d.sub}`;
+    $('mat-kicker').textContent = `Practice document · ${d.pages.length} page${d.pages.length === 1 ? "" : "s"} · ${d.sub}`;
     $('mat-title').textContent = d.title;
     $('mat-links').innerHTML =
       `<a class="btn" href="${d.base}${d.pdf}" target="_blank" rel="noopener">PDF</a>` +

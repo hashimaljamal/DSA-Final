@@ -18,6 +18,7 @@ CONTENT = ROOT / "content"
 
 SOURCES = [
     {"key": "final", "label": "Final Practice", "cls": "src-final"},
+    {"key": "mid1", "label": "Midterm 1 Practice", "cls": "src-mid1"},
     {"key": "mid2", "label": "Midterm 2 Practice", "cls": "src-mid2"},
     {"key": "lecture", "label": "Lecture & slide examples", "cls": "src-lecture"},
     {"key": "new", "label": "New questions", "cls": "src-new"},
@@ -108,6 +109,7 @@ DECKS = [
 ]
 DOCS = [
     ("final-practice", "Final Practice", "Trees, BSTs, heaps, graphs · by Dr. Ameera Jaradat", "final"),
+    ("midterm-1-practice", "Midterm 1 Practice", "Recursion, algorithm analysis", "mid1"),
     ("midterm-2-practice", "Midterm 2 Practice", "Vector, linked lists, stack, queue, circular, doubly", "mid2"),
 ]
 

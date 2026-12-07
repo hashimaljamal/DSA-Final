@@ -23,6 +23,10 @@ mem-where-lives:
   - {label: "(f) calls", answer: "static", type: text, alts: ["global", "global data", "global static"]}
 
 # ---------- 1 Recursion ----------
+rec-mid1-mystery:
+  - {label: "Output of mystery(4)", answer: "1 4 9 16"}
+  - {label: "Total number of calls", answer: "5"}
+  - {label: "Time complexity", answer: "O(n)", type: expr}
 rec-fact-trace:
   - {label: "Fact(5) returns", answer: "120"}
 rec-fact-optimised:
@@ -46,6 +50,17 @@ rec-space:
   - {label: "Iterative space", answer: "O(1)", type: expr}
 
 # ---------- 2 Analysis ----------
+an-mid1-q1:
+  - {label: "F(n)", answer: "2n^3+3n+2", type: expr, alts: ["2n^3+2n+1"]}
+  - {label: "Big-O", answer: "O(n^3)", type: expr}
+an-mid1-q2:
+  - {label: "F(n)", answer: "n^2+n+1", type: expr}
+  - {label: "Big-O", answer: "O(n^2)", type: expr}
+an-mid1-q3:
+  - {label: "Big-O", answer: "O(n log n)", type: expr}
+an-mid1-q4:
+  - {label: "How many times the while loop runs", answer: "log n", type: expr, alts: ["log2 n", "log₂ n", "O(log n)"]}
+  - {label: "Big-O", answer: "O(n log n)", type: expr}
 an-arrange:
   - {label: "Order (e.g. f1 < f2 < …)", answer: "f4 f2 f5 f1 f3"}
 an-sum-count:
