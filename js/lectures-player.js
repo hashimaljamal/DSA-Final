@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.5];
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem('dsa:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
