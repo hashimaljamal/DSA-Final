@@ -69,7 +69,7 @@
   }
 
   /* ---------- browser-tab title: shows what you're looking at ---------- */
-  const TAB_LABEL = { notes: 'Notes', lectures: 'Lectures', materials: 'Materials', practice: 'Practice', summary: 'Summary', cheatsheet: 'Cheat sheet' };
+  const TAB_LABEL = { notes: 'Notes', lectures: 'Lectures', materials: 'Material', practice: 'Practice', summary: 'Summary', cheatsheet: 'Cheat sheet' };
   const titleDetail = {};
   let currentTab = null;
   function setTitle(tab, detail) {
@@ -129,6 +129,38 @@
 
   /* ---------- tabs ---------- */
   const TABS = ['notes', 'lectures', 'materials', 'practice', 'summary', 'cheatsheet'];
+  /* ---------- collapsible sidebars (Notes, Lectures, Material, Summary; Practice has its own) ---------- */
+  const CHEV = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
+  const smallScreen = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+  document.querySelectorAll('aside[data-side]').forEach(aside => {
+    const layout = aside.parentElement;
+    const main = aside.nextElementSibling;
+    const panel = layout.closest('.panel').id.replace('panel-', '');
+    const label = aside.dataset.side;
+    const head = document.createElement('div');
+    head.className = 'side-head';
+    head.innerHTML = `<h2 class="side-title">${label}</h2><button class="icon-btn small" title="Hide sidebar" aria-label="Hide ${label.toLowerCase()}" aria-expanded="true">${CHEV}</button>`;
+    aside.prepend(head);
+    const hideBtn = head.querySelector('button');
+    const showBtn = document.createElement('button');
+    showBtn.className = 'btn show-filters show-side';
+    showBtn.setAttribute('aria-expanded', 'false');
+    showBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${label}`;
+    layout.insertBefore(showBtn, main);   // grid item: only takes a row when the sidebar is hidden
+    const key = 'sideCollapsed:' + panel;
+    function set(c, focus) {
+      layout.classList.toggle('side-collapsed', c);
+      showBtn.hidden = !c;
+      hideBtn.setAttribute('aria-expanded', String(!c));
+      showBtn.setAttribute('aria-expanded', String(!c));
+      store.set(key, c);
+      if (focus) (c ? showBtn : hideBtn).focus();
+    }
+    hideBtn.addEventListener('click', () => set(true, true));
+    showBtn.addEventListener('click', () => set(false, true));
+    set(store.get(key, smallScreen), false);
+  });
+
   const tabButtons = document.querySelectorAll('.tabs button');
   const rendered = {};
 

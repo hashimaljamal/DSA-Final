@@ -24,7 +24,7 @@
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" data-tab="notes" aria-selected="true">Notes</button>
       <button role="tab" data-tab="lectures" aria-selected="false">Lectures</button>
-      <button role="tab" data-tab="materials" aria-selected="false">Materials</button>
+      <button role="tab" data-tab="materials" aria-selected="false">Material</button>
       <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
       <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
       <button role="tab" data-tab="cheatsheet" aria-selected="false">Cheat sheet</button>
@@ -38,7 +38,7 @@
   <!-- NOTES -->
   <section class="panel" id="panel-notes" role="tabpanel">
     <div class="doc-layout">
-      <aside class="toc" id="notes-toc" aria-label="Notes contents">
+      <aside class="toc" id="notes-toc" aria-label="Notes contents" data-side="Contents">
         <input type="search" id="toc-filter" placeholder="Filter sections…" aria-label="Filter sections">
         <nav id="notes-toc-list"></nav>
       </aside>
@@ -49,8 +49,7 @@
   <!-- LECTURES -->
   <section class="panel" id="panel-lectures" role="tabpanel" hidden>
     <div class="lec-layout">
-      <aside class="lec-list-wrap" aria-label="Lecture list">
-        <h2 class="side-title">Lectures</h2>
+      <aside class="lec-list-wrap" aria-label="Lecture list" data-side="Lectures">
         <ol class="lec-list" id="lec-list"></ol>
       </aside>
       <div class="lec-main">
@@ -97,10 +96,10 @@
     </div>
   </section>
 
-  <!-- MATERIALS -->
+  <!-- MATERIAL -->
   <section class="panel" id="panel-materials" role="tabpanel" hidden>
     <div class="mat-layout">
-      <aside class="lec-list-wrap mat-side" aria-label="Materials">
+      <aside class="lec-list-wrap mat-side" aria-label="Material" data-side="Decks &amp; documents">
         <input type="search" id="mat-search" placeholder="Search all slides…" aria-label="Search all slides">
         <h2 class="side-title">Slide decks</h2>
         <ul class="lec-list" id="mat-decks"></ul>
@@ -218,7 +217,7 @@
   <!-- SUMMARY -->
   <section class="panel" id="panel-summary" role="tabpanel" hidden>
     <div class="doc-layout">
-      <aside class="toc" aria-label="Summary contents"><nav id="summary-toc-list"></nav></aside>
+      <aside class="toc" aria-label="Summary contents" data-side="Contents"><nav id="summary-toc-list"></nav></aside>
       <article class="prose" id="summary-body"></article>
     </div>
   </section>
