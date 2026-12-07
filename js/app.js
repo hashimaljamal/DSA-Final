@@ -109,7 +109,7 @@
   }
 
   /* ---------- tabs ---------- */
-  const TABS = ['notes', 'practice', 'summary', 'cheatsheet'];
+  const TABS = ['notes', 'lectures', 'practice', 'summary', 'cheatsheet'];
   const tabButtons = document.querySelectorAll('.tabs button');
   const rendered = {};
 
@@ -117,6 +117,7 @@
     if (!TABS.includes(name)) name = 'notes';
     tabButtons.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     TABS.forEach(t => { document.getElementById('panel-' + t).hidden = t !== name; });
+    if (name !== 'lectures' && window.pauseLecture) window.pauseLecture();
     ensureRendered(name);
     store.set('tab', name);
     if (!keepScroll) window.scrollTo(0, 0);
@@ -149,6 +150,8 @@
       groupCheatBlocks(body);
     } else if (name === 'practice') {
       initPractice();
+    } else if (name === 'lectures') {
+      if (window.initLectures) window.initLectures();
     }
   }
 
@@ -639,6 +642,30 @@
       `Showing ${list.length} of ${QUESTIONS.length} questions · ${solved} with solution open`;
     updateProgress();
   }
+
+  /* ---------- cross-tab links (used by the Lectures tab) ---------- */
+  window.DSA = {
+    openNotes(prefix) {
+      showTab('notes', true);
+      history.replaceState(null, '', '#notes');
+      const h = Array.from(document.querySelectorAll('#notes-body h2'))
+        .find(x => x.textContent.trim().startsWith(prefix));
+      if (h) h.scrollIntoView({ behavior: 'auto', block: 'start' });
+    },
+    openPractice(lessonKey) {
+      showTab('practice', true);
+      history.replaceState(null, '', '#practice');
+      P.sources.clear(); META.sources.forEach(x => P.sources.add(x.key));
+      P.lessons.clear(); P.lessons.add(lessonKey);
+      syncChecks(); persist(); renderQuestions();
+      window.scrollTo(0, 0);
+    }
+  };
+
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').slice(1);
+    if (TABS.includes(h)) showTab(h, true);
+  });
 
   /* ---------- start ---------- */
   const initial = (location.hash || '').slice(1);

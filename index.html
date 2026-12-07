@@ -23,6 +23,7 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" data-tab="notes" aria-selected="true">Notes</button>
+      <button role="tab" data-tab="lectures" aria-selected="false">Lectures</button>
       <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
       <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
       <button role="tab" data-tab="cheatsheet" aria-selected="false">Cheat sheet</button>
@@ -41,6 +42,57 @@
         <nav id="notes-toc-list"></nav>
       </aside>
       <article class="prose" id="notes-body"></article>
+    </div>
+  </section>
+
+  <!-- LECTURES -->
+  <section class="panel" id="panel-lectures" role="tabpanel" hidden>
+    <div class="lec-layout">
+      <aside class="lec-list-wrap" aria-label="Lecture list">
+        <h2 class="side-title">Lectures</h2>
+        <ol class="lec-list" id="lec-list"></ol>
+      </aside>
+      <div class="lec-main">
+        <div class="lec-head">
+          <div>
+            <div class="lec-kicker" id="lec-kicker"></div>
+            <h1 class="lec-title" id="lec-title">Loading…</h1>
+          </div>
+          <div class="lec-links">
+            <button class="btn" id="lec-notes">Open notes</button>
+            <button class="btn" id="lec-practice">Practice this lesson</button>
+          </div>
+        </div>
+        <div class="player" id="player"></div>
+        <div class="player-bar">
+          <div class="bar-group">
+            <button class="btn" id="lec-prev" title="Previous lecture">‹ Prev</button>
+            <button class="btn" id="lec-back" title="Back 10 seconds (J)">−10s</button>
+            <button class="btn" id="lec-fwd" title="Forward 10 seconds (L)">+10s</button>
+            <button class="btn" id="lec-next" title="Next lecture">Next ›</button>
+          </div>
+          <div class="bar-group">
+            <span class="bar-label" id="speed-label">Speed</span>
+            <div class="seg speed-seg" id="speed-seg" role="group" aria-labelledby="speed-label"></div>
+          </div>
+          <div class="bar-group">
+            <button class="btn toggle" id="cc-toggle" aria-pressed="true" title="Subtitles on/off (C)">CC</button>
+            <button class="btn toggle" id="cc-size" aria-pressed="false" title="Larger subtitles">A+</button>
+            <a class="btn" id="lec-download" download title="Download subtitles (.srt)">.srt</a>
+          </div>
+        </div>
+        <p class="kbd-help">Keys: <kbd>Space</kbd> play/pause · <kbd>J</kbd>/<kbd>L</kbd> ∓10s · <kbd>←</kbd>/<kbd>→</kbd> ∓5s · <kbd>[</kbd>/<kbd>]</kbd> slower/faster · <kbd>C</kbd> subtitles</p>
+
+        <div class="transcript">
+          <div class="transcript-head">
+            <h2>Transcript</h2>
+            <input type="search" id="tx-search" placeholder="Search this lecture…" aria-label="Search transcript">
+            <label class="check"><input type="checkbox" id="tx-follow" checked> Follow along</label>
+          </div>
+          <div class="tx-status" id="tx-status"></div>
+          <div class="tx-body" id="tx-body" tabindex="0" aria-label="Transcript lines; click a line to jump to it"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -115,6 +167,7 @@
   <script src="vendor/katex/katex.min.js"></script>
   <script src="vendor/highlight/highlight.min.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/lectures-player.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

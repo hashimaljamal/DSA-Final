@@ -5,6 +5,7 @@ by Hashim AlJamal · CMP 305 study site
 A static study site for the CMP 305 Data Structures & Algorithms final:
 
 - **Notes** — full lecture notes (lectures 0–11, slides + video transcripts + both practice docs), with a section filter and table of contents.
+- **Lectures** — all 14 recorded lectures with switchable subtitles, playback speed (0.75×–2.5×), a searchable transcript you can click to jump to any moment, resume-where-you-left-off, and links to the matching notes and practice questions.
 - **Practice** — 174 questions from the Final practice sheet, the Midterm 2 practice sheet, lecture/slide examples and new questions. Filter by source and lesson, search, shuffle, and flip each question between **Practice** (with scratch space) and **Solution**. 98 questions with definite answers (outputs, traversals, heap arrays, Big-O…) have **Check your answer** boxes that mark you right or wrong; the rest let you mark yourself after reading the solution. Progress is saved in your browser.
 - **Summary** — the whole course on one page.
 - **Cheat sheet** — everything condensed into dense columns (use the Print button).
@@ -24,6 +25,7 @@ All content lives in `content/`:
 | `content/summary.md` | Summary tab |
 | `content/cheatsheet.md` | Cheat sheet tab |
 | `content/questions/*.yaml` | Practice questions, one file per lesson |
+| `lectures/videos/*.mp4`, `lectures/subtitles/*.vtt` / `*.srt` | Lecture videos and subtitles (the Lectures tab reads the VTT through `build.py`) |
 | `content/checks.yaml` | Auto-check answers, keyed by question id (format explained at the top of the file) |
 
 Each question looks like:
