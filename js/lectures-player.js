@@ -106,6 +106,7 @@
 
     $('lec-kicker').textContent = 'Lecture ' + lec.num + ' · ' + fmt(lec.duration);
     $('lec-title').textContent = lec.title;
+    if (window.DSA) window.DSA.setTitle('lectures', 'Lecture ' + lec.num + ': ' + lec.title);
     $('lec-download').href = lec.srt;
     $('lec-download').setAttribute('download', lec.id + '.srt');
     $('lec-prev').disabled = L.indexOf(lec) === 0;

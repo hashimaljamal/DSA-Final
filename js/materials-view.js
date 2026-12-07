@@ -16,6 +16,7 @@
   let deck = null, doc = null;
   let si = 0, step = 0;    // slide index (0-based), animation step
   let playTimer = 0;
+  const setTitle = t => { if (window.DSA && window.DSA.setTitle) window.DSA.setTitle('materials', t); };
 
   /* ---------- sidebar ---------- */
   function renderSide() {
@@ -78,6 +79,7 @@
     img.src = frameUrl(s, step);
     img.alt = `${deck.title}, slide ${si + 1}${n > 1 ? `, step ${step + 1} of ${n}` : ''}. ${s.text || ''}`.slice(0, 400);
     $('slide-count').textContent = `${si + 1} / ${deck.slides.length}`;
+    setTitle(`${deck.title} · Slide ${si + 1}/${deck.slides.length}`);
     $('step-group').hidden = n <= 1;
     $('step-count').textContent = `Step ${step + 1} of ${n}`;
     $('step-prev').disabled = step === 0;
@@ -162,6 +164,7 @@
       `<a class="btn" href="${d.base}${d.docx}" download>Original .docx</a>` +
       `<button class="btn btn-primary" id="mat-practice">Practise these questions</button>`;
     $('mat-practice').addEventListener('click', () => window.DSA && window.DSA.openPractice(null, d.source));
+    setTitle(d.title);
     $('doc-pages').innerHTML = d.pages.map((p, i) =>
       `<figure class="doc-page"><img loading="lazy" src="${d.base + p}" alt="${esc(d.title)}, page ${i + 1}"><figcaption>Page ${i + 1} of ${d.pages.length}</figcaption></figure>`).join('');
     renderSide();
@@ -178,6 +181,7 @@
     $('mat-kicker').textContent = 'Search';
     $('mat-title').textContent = `Slides mentioning “${$('mat-search').value.trim()}”`;
     $('mat-links').innerHTML = '';
+    setTitle('Search “' + $('mat-search').value.trim() + '”');
     const hits = [];
     M.decks.forEach(d => d.slides.forEach((s, i) => { if ((s.text || '').toLowerCase().includes(q)) hits.push([d, s, i]); }));
     $('search-status').textContent = hits.length ? `${hits.length} slide${hits.length === 1 ? '' : 's'} found. Click one to open it.` : 'No slides match. Try a shorter word.';

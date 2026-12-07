@@ -68,7 +68,18 @@
     }
   }
 
-  function buildToc(bodyEl, tocEl) {
+  /* ---------- browser-tab title: shows what you're looking at ---------- */
+  const TAB_LABEL = { notes: 'Notes', lectures: 'Lectures', materials: 'Materials', practice: 'Practice', summary: 'Summary', cheatsheet: 'Cheat sheet' };
+  const titleDetail = {};
+  let currentTab = null;
+  function setTitle(tab, detail) {
+    if (detail !== undefined) titleDetail[tab] = detail;
+    if (tab !== currentTab) return;
+    const d = titleDetail[tab];
+    document.title = (d ? d + ' — ' : '') + TAB_LABEL[tab] + ' | DSA Final';
+  }
+
+  function buildToc(bodyEl, tocEl, tab) {
     tocEl.innerHTML = '';
     const links = [];
     bodyEl.querySelectorAll('h2, h3').forEach(h => {
@@ -94,6 +105,14 @@
             const a = byId.get(en.target.id);
             if (a) {
               a.classList.add('active');
+              if (tab) {
+                // section name for the browser-tab title: the enclosing h2 (plus the h3 when inside one)
+                let k = links.findIndex(([, x]) => x === a), h2 = null;
+                for (let j = k; j >= 0; j--) if (links[j][0].tagName === 'H2') { h2 = links[j][0]; break; }
+                const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
+                const h = links[k][0];
+                setTitle(tab, h.tagName === 'H3' && h2 ? clean(h) + ' · ' + clean(h2) : clean(h));
+              }
               const box = tocEl.parentElement;
               if (box && box.scrollHeight > box.clientHeight) {
                 const top = a.offsetTop - box.clientHeight / 2;
@@ -115,11 +134,13 @@
 
   function showTab(name, keepScroll) {
     if (!TABS.includes(name)) name = 'notes';
+    currentTab = name;
     tabButtons.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     TABS.forEach(t => { document.getElementById('panel-' + t).hidden = t !== name; });
     if (name !== 'lectures' && window.pauseLecture) window.pauseLecture();
     ensureRendered(name);
     store.set('tab', name);
+    setTitle(name);
     if (!keepScroll) window.scrollTo(0, 0);
   }
 
@@ -134,7 +155,7 @@
     if (name === 'notes') {
       const body = document.getElementById('notes-body');
       render(C.notes, body, 'n');
-      const links = buildToc(body, document.getElementById('notes-toc-list'));
+      const links = buildToc(body, document.getElementById('notes-toc-list'), 'notes');
       const filter = document.getElementById('toc-filter');
       filter.addEventListener('input', () => {
         const q = filter.value.trim().toLowerCase();
@@ -143,7 +164,7 @@
     } else if (name === 'summary') {
       const body = document.getElementById('summary-body');
       render(C.summary, body, 's');
-      buildToc(body, document.getElementById('summary-toc-list'));
+      buildToc(body, document.getElementById('summary-toc-list'), 'summary');
     } else if (name === 'cheatsheet') {
       const body = document.getElementById('cheat-body');
       render(C.cheatsheet, body, 'c');
@@ -621,6 +642,13 @@
     if (P.onlyAuto) parts.push('auto-checked only');
     if (P.hideDone) parts.push('hiding solved');
     el.textContent = parts.length ? '· ' + parts.join(' · ') : '· all questions';
+    const strip = l => l.replace(/^\d+\s*·\s*/, '');
+    let t = '';
+    if (P.lessons.size === 1) t = strip(META.lessons.find(l => P.lessons.has(l.key)).label);
+    else if (P.lessons.size > 1 && P.lessons.size <= 3) t = META.lessons.filter(l => P.lessons.has(l.key)).map(l => strip(l.label)).join(', ');
+    if (P.sources.size === 1) t = (t ? t + ' · ' : '') + META.sources.find(x => P.sources.has(x.key)).label;
+    if (P.search) t = (t ? t + ' · ' : '') + '“' + P.search + '”';
+    setTitle('practice', t);
   }
 
   function updateProgress() {
@@ -647,6 +675,7 @@
 
   /* ---------- cross-tab links (used by the Lectures tab) ---------- */
   window.DSA = {
+    setTitle,
     openNotes(prefix) {
       showTab('notes', true);
       history.replaceState(null, '', '#notes');
