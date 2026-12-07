@@ -1,0 +1,1505 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:05.000
+Welcome back data structure and
+algorithms.
+
+00:00:05.000 --> 00:00:10.000
+This is Dr. Ameera Jaradat and uh today we're
+going to continue discussing linked list
+
+00:00:10.000 --> 00:00:15.000
+variations. So in previous lectures we've
+been
+
+00:00:15.000 --> 00:00:22.000
+through uh data structure uh I mean
+variation of a linked list like stack Q
+
+00:00:22.000 --> 00:00:30.000
+and today we're going to uh go over
+circular linked list. So let's start.
+
+00:00:39.000 --> 00:00:45.000
+So as uh so basically uh I mean when we
+speaks about when we talk about linkage
+
+00:00:45.000 --> 00:00:50.000
+list variation we meant like uh basically
+a linked list
+
+00:00:50.000 --> 00:00:55.000
+where the node is the basic component of
+this list and each node is pointing to
+
+00:00:55.000 --> 00:01:01.000
+the other node and uh we have a head node
+that is pointing to the first node
+
+00:01:01.000 --> 00:01:07.000
+or the beginning of the linked list and
+pre uh um tail uh I mean a head pointer
+
+00:01:07.000 --> 00:01:12.000
+that point it points to the head node and
+the tail pointer that points to the
+
+00:01:12.000 --> 00:01:17.000
+uh tail node or the last node. Now when I
+say linked list variation it means
+
+00:01:17.000 --> 00:01:22.000
+like a linked list with a certain
+limitations or additional features.
+
+00:01:22.000 --> 00:01:27.000
+Okay. And today we're going to discuss
+circular linked list. And the thing about
+
+00:01:27.000 --> 00:01:33.000
+circular linked list is that in single
+linked list in just ordinary single link
+
+00:01:33.000 --> 00:01:39.000
+list till arrow next is always pointing to
+null. So we know that this is the end
+
+00:01:39.000 --> 00:01:46.000
+of the linked list by this condition
+always. Whenever we reach uh at a node
+
+00:01:46.000 --> 00:01:54.000
+where the next of this node is null and
+it's usually like uh tail or next uh
+
+00:01:55.000 --> 00:02:01.000
+then it means that this is uh the uh the
+tail node or the the back node. Now for
+
+00:02:01.000 --> 00:02:08.000
+the circular linked list tail arrow next
+will go back and point to the head node.
+
+00:02:08.000 --> 00:02:12.000
+Okay. So this is the main feature of the
+
+00:02:12.000 --> 00:02:16.000
+circular linked list. So we don't have
+null.
+
+00:02:16.000 --> 00:02:20.000
+Now what we're going to do here, we're
+going to build an abstract data type
+
+00:02:20.000 --> 00:02:27.000
+that represent this circular linked list.
+Now inorder to do so, we have to agree
+
+00:02:27.000 --> 00:02:32.000
+on the basic pointers that we're going to
+keep and the pointers that we we need
+
+00:02:32.000 --> 00:02:37.000
+to drop. So basically in in single linked
+list we used to have a front or
+
+00:02:37.000 --> 00:02:42.000
+head that is pointing to the head node and
+tail that is pointing to the last
+
+00:02:42.000 --> 00:02:48.000
+node and tail aron next is always null.
+Now in circular linked list we have tail
+
+00:02:48.000 --> 00:02:55.000
+aron next is equivalent to the head node.
+So if we are to choose a pointer
+
+00:02:55.000 --> 00:03:00.000
+that will help in determining the last
+node and the first node, it's better to
+
+00:03:00.000 --> 00:03:06.000
+keep the tail pointer because the tail
+pointer will inform us about the head
+
+00:03:06.000 --> 00:03:13.000
+node because always it's true that tail
+arrow next is equal to the head node and
+
+00:03:13.000 --> 00:03:19.000
+the tail pointer itself is always pointing
+to the last node. So as you can
+
+00:03:19.000 --> 00:03:25.000
+see in another way both the tail node and
+the head node are adjacent
+
+00:03:25.000 --> 00:03:32.000
+to each other. They are like uh linked to
+each other because tail aronext is
+
+00:03:32.000 --> 00:03:38.000
+equal to the head mode due to the uh to
+the feature of uh or
+
+00:03:38.000 --> 00:03:45.000
+the the yeah the the feature of the
+circular linked list where tell aron next
+
+00:03:45.000 --> 00:03:50.000
+is always pointing back to the head node.
+Now inorder to build our abstract
+
+00:03:50.000 --> 00:03:56.000
+data type simply as usual I mean we're
+going to see some redundancy here as
+
+00:03:56.000 --> 00:04:03.000
+usual it's basically similar to linked
+list we need to uh create a node which
+
+00:04:03.000 --> 00:04:08.000
+is basically a nested class but it's a
+lightweight class that contains only two
+
+00:04:08.000 --> 00:04:16.000
+fields data field and next field. Uh the
+basic uh constructor of this uh
+
+00:04:16.000 --> 00:04:24.000
+node is will simply create uh an object of
+type node uh and it will pass the
+
+00:04:24.000 --> 00:04:29.000
+value to this object and the next to the
+next uh field. If the next is not
+
+00:04:29.000 --> 00:04:33.000
+provided then it's the default is that the
+value of the next is equivalent to
+
+00:04:33.000 --> 00:04:39.000
+null and the address of this node will be
+saved in n. Okay. Now basically we
+
+00:04:39.000 --> 00:04:47.000
+need this class as uh a nested class
+inside of our uh circular list class. In
+
+00:04:48.000 --> 00:04:53.000
+addition to that, we're going to declare
+uh a pointer
+
+00:04:53.000 --> 00:04:58.000
+uh of type node which is the tail pointer
+and the size
+
+00:04:58.000 --> 00:05:04.000
+which will always be updated and it will
+inform us about or tell us what is the
+
+00:05:04.000 --> 00:05:08.000
+number of the nodes in this circular
+linked list or what is the number of
+
+00:05:08.000 --> 00:05:15.000
+values in this circular linked list. Now
+all the time I want you to imagine the
+
+00:05:15.000 --> 00:05:21.000
+circular linked list in this way. So we
+have simply a single linked list where
+
+00:05:21.000 --> 00:05:28.000
+each node the next of each point node is
+pointing to the next node and we have a
+
+00:05:28.000 --> 00:05:35.000
+pointer tail which is always pointing to
+the tail node or the last node and tail
+
+00:05:35.000 --> 00:05:41.000
+arrow next is pointing to the first node
+or to the head node. Now what if the
+
+00:05:41.000 --> 00:05:45.000
+linked list or the circular linked list
+was empty? Empty it means that it does not
+
+00:05:45.000 --> 00:05:51.000
+have any nodes. So simply the tail is
+pointing to null. What if the circular
+
+00:05:51.000 --> 00:05:57.000
+linked list contains only one node? Then
+in this case this node is going to be
+
+00:05:57.000 --> 00:06:01.000
+the head node and the tail node. So the
+tail pointer will point to this node and
+
+00:06:01.000 --> 00:06:06.000
+tail arrow next will also point to this
+node because this is the first and the
+
+00:06:06.000 --> 00:06:12.000
+last and everything. So this is the view
+in the general view of any circular link
+
+00:06:12.000 --> 00:06:19.000
+list whether it contains multiple nodes or
+whether it is a circular linked list
+
+00:06:19.000 --> 00:06:25.000
+with one node or with if it is an empty
+linked list.
+
+00:06:25.000 --> 00:06:33.000
+Now uh so basically this is the view of uh
+it's going to be uh we're going to
+
+00:06:33.000 --> 00:06:39.000
+create a class let's call it C list that
+refers to the circular linked list. It's a
+
+00:06:39.000 --> 00:06:46.000
+generic class uh of any specified type and
+we're going
+
+00:06:46.000 --> 00:06:54.000
+to make uh the the class node a nested and
+public node. Now for the circular uh
+
+00:06:54.000 --> 00:06:59.000
+linked list just for the sake of change
+we're going to make uh the class node a
+
+00:06:59.000 --> 00:07:04.000
+nested public node so that in the future
+we're going to declare we're going to be
+
+00:07:04.000 --> 00:07:11.000
+able to declare uh the node outside of u
+of this class
+
+00:07:11.000 --> 00:07:16.000
+we're going to be able to do that and
+whenever we want to insert or remove
+
+00:07:16.000 --> 00:07:23.000
+just going to send a reference to this
+newly created node. Okay. Now for the
+
+00:07:23.000 --> 00:07:27.000
+private part as I said earlier tail which
+is initially equal to null and
+
+00:07:27.000 --> 00:07:32.000
+size is equal to null. So in the future if
+I said for example I'm declaring an
+
+00:07:32.000 --> 00:07:39.000
+object uh CL which is an object of type C
+list of integer C list. So it's going
+
+00:07:39.000 --> 00:07:45.000
+to declare this CL1. Okay, which is
+basically a circular linked list with
+
+00:07:45.000 --> 00:07:50.000
+tail pointer that is pointing to null size
+is equal to zero and currently it
+
+00:07:50.000 --> 00:07:56.000
+contains no items. So this is basically
+the default constructor.
+
+00:07:56.000 --> 00:07:59.000
+Now for I mean to achieve the big three
+
+00:07:59.000 --> 00:08:02.000
+which is the destructor, the copy
+constructor and the copy assignment
+
+00:08:02.000 --> 00:08:07.000
+operator, we're going to need a helping
+function. So there is like a little bit
+
+00:08:07.000 --> 00:08:11.000
+of redundancy because we've been through
+this helping function. We're going to do
+
+00:08:11.000 --> 00:08:14.000
+the same. We're going to need the help of
+a helping function. Let's call it
+
+00:08:14.000 --> 00:08:20.000
+copy from. And uh it's a helper function,
+a private that's going to be
+
+00:08:20.000 --> 00:08:26.000
+used by the copy constructor and the copy
+assignment. And simply this helper
+
+00:08:26.000 --> 00:08:32.000
+function what it will do is that it will
+uh
+
+00:08:32.000 --> 00:08:40.000
+um it will copy every node from the other
+to this. Okay. So simply uh in
+
+00:08:40.000 --> 00:08:45.000
+order to achieve this purpose so it's
+going to accept the other linked list. For
+
+00:08:45.000 --> 00:08:51.000
+example, if I say I'm going to create
+circular linked list CL2 which is a
+
+00:08:51.000 --> 00:08:58.000
+replica of CL1. So CL2 is newly created.
+Okay. What we're going to do is we're
+
+00:08:58.000 --> 00:09:06.000
+going to make it a copy of CL1. So CL1 is
+the other. inorder to make a copy of
+
+00:09:07.000 --> 00:09:15.000
+CL1 and put it in CL2, we're going to
+append each node of CL1 one by one uh
+
+00:09:16.000 --> 00:09:22.000
+append it to the uh to CL2. So CL2 is
+initially empty because we have just
+
+00:09:22.000 --> 00:09:30.000
+created it. So the uh and then we're going
+to append each node of CL1 to CL2.
+
+00:09:32.000 --> 00:09:36.000
+inorder to do that, what we're going to do
+is by the help of let's say a
+
+00:09:36.000 --> 00:09:39.000
+temporary pointer, let's call it current.
+Current is initially equal to
+
+00:09:39.000 --> 00:09:44.000
+the other tail do next. So current will
+point to the header node. So we're going
+
+00:09:44.000 --> 00:09:49.000
+to start from the head node until the tail
+
+00:09:49.000 --> 00:09:55.000
+uh we're going to need the help of I mean
+because we always know the size of
+
+00:09:55.000 --> 00:10:01.000
+the list will tell us how much time do we
+need to iterate. So if I put the
+
+00:10:01.000 --> 00:10:05.000
+current at the head node, the current
+pointer at the head node, then I'm going
+
+00:10:05.000 --> 00:10:10.000
+to iterate a size a number of times that
+is
+
+00:10:10.000 --> 00:10:15.000
+equivalent to the size of this circular
+linked list. So for i equal to0, i is less
+
+00:10:15.000 --> 00:10:22.000
+than the size i plus. And each time I'm
+going to say add last
+
+00:10:22.000 --> 00:10:27.000
+to this newly created node. And the newly
+created node, I'm going to fill it
+
+00:10:27.000 --> 00:10:34.000
+with current arrow data. So the current is
+a pointer that will iterate through
+
+00:10:34.000 --> 00:10:42.000
+each node of the other list. And each time
+we're going to extract extract
+
+00:10:42.000 --> 00:10:48.000
+current arrow data, build a new node out
+of this current arrow data and add it or
+
+00:10:48.000 --> 00:10:56.000
+append it to the end of this newly created
+uh circular link to. So it's a
+
+00:10:56.000 --> 00:11:02.000
+helper function that we're going to use it
+whenever we want to copy the other
+
+00:11:02.000 --> 00:11:07.000
+uh into this whether it is in the copy
+constructor or in the copy assignment
+
+00:11:07.000 --> 00:11:12.000
+operator. Now simply for the copy
+constructor we're just going to call
+
+00:11:12.000 --> 00:11:20.000
+this function copy from and the other. Why
+is that? Because cl is simply newly
+
+00:11:20.000 --> 00:11:26.000
+created circular list. It is empty. it
+does not contain any node. So we're
+
+00:11:26.000 --> 00:11:34.000
+going to append each node of the other
+into this. Now for the copy assignment
+
+00:11:34.000 --> 00:11:37.000
+operator, the only difference between copy
+constructor and copy assignment
+
+00:11:37.000 --> 00:11:44.000
+operator is that whenever I say CL2 is
+equal to CL1 for example. So both CL2
+
+00:11:44.000 --> 00:11:48.000
+and CL1 are already created and
+initialized and
+
+00:11:48.000 --> 00:11:56.000
+each one has its own items. Okay. So
+inorder To make CL2 equal to CL1, what we
+
+00:11:58.000 --> 00:12:03.000
+need to do is we're going to clear CL2
+first. We're going to remove all the
+
+00:12:03.000 --> 00:12:07.000
+nodes in CL2 and then we're going to copy
+
+00:12:07.000 --> 00:12:13.000
+using the function copy from. We're going
+to copy all the elements or all
+
+00:12:13.000 --> 00:12:21.000
+the nodes in CL1 to CL2 by making an
+iteration and appending each node of CL1
+
+00:12:22.000 --> 00:12:26.000
+into CL2. So inorder to do that we need to
+make
+
+00:12:26.000 --> 00:12:34.000
+sure that this does not equal other
+meaning we need to avoid uh self
+
+00:12:34.000 --> 00:12:39.000
+assignment. Why do we need to avoid self
+assignment? because the operation of uh
+
+00:12:39.000 --> 00:12:47.000
+the copy assignment operator involve
+clearing the space of CL2. So if we
+
+00:12:47.000 --> 00:12:52.000
+if we allow self assignment then we're
+going to lose the data. Okay. Now first
+
+00:12:52.000 --> 00:13:00.000
+make sure that it's not self assignment.
+Clear the space of this and then copy
+
+00:13:00.000 --> 00:13:05.000
+from the other and at the end return this.
+Now for the destructor, what we're
+
+00:13:05.000 --> 00:13:09.000
+going to do, it's also a redundant. What
+we're going to do is we're going to go
+
+00:13:09.000 --> 00:13:14.000
+over each node of the provided circular
+list and we're
+
+00:13:14.000 --> 00:13:20.000
+going to remove it by performing delete.
+So uh inorder to
+
+00:13:20.000 --> 00:13:26.000
+do that first I mean after making sure
+that
+
+00:13:26.000 --> 00:13:29.000
+this is not empty list I mean because if
+it's empty list we're going to return.
+
+00:13:29.000 --> 00:13:34.000
+If it's not empty list then with the help
+of a pointer let's call it current
+
+00:13:34.000 --> 00:13:38.000
+pointer. We're going to start from tail
+arrow next and tail arrow next is simply
+
+00:13:38.000 --> 00:13:45.000
+the head node moving all the way until the
+last node and then we're going to
+
+00:13:45.000 --> 00:13:51.000
+dstruct the nodes one by one. Okay. The
+only thing different about the clear
+
+00:13:51.000 --> 00:13:56.000
+function here is that simply what we're
+going to do first
+
+00:13:56.000 --> 00:14:01.000
+inorder to avoid confusion is that we're
+going to break the circle by
+
+00:14:01.000 --> 00:14:07.000
+saying okay till arrow next is now
+equivalent to null. This will help break
+
+00:14:07.000 --> 00:14:13.000
+the circle and it will make deleting the
+elements easier. Then we're going to
+
+00:14:13.000 --> 00:14:19.000
+start an an iteration. So while current
+does not equal null each time we're
+
+00:14:19.000 --> 00:14:25.000
+going to destruct this node and move to
+the next node. Okay. And at the end
+
+00:14:25.000 --> 00:14:30.000
+after we destruct all the nodes we're
+going to say tail equal null pointer and
+
+00:14:30.000 --> 00:14:36.000
+size is equal to zero. So basically the
+destructor will call the function clear
+
+00:14:36.000 --> 00:14:43.000
+which will delete every node one by one.
+It will put this circular list in its
+
+00:14:43.000 --> 00:14:49.000
+basic form where it does not contain any
+nodes. Head is equivalent to null. Size
+
+00:14:49.000 --> 00:14:55.000
+is I mean sorry not head tail equal to
+null. Size is equal to zero.
+
+00:14:55.000 --> 00:15:01.000
+Now let's go to the basic operations.
+Remove first, remove last, insert first
+
+00:15:01.000 --> 00:15:06.000
+and insert last. So this is basically a
+circular linked list. So it's basically a
+
+00:15:06.000 --> 00:15:14.000
+linked list with a feature where the tail
+arrow next is equal to the head.
+
+00:15:14.000 --> 00:15:19.000
+So basically if I want to remove the first
+node it means that I need to
+
+00:15:19.000 --> 00:15:25.000
+remove head arrow next. If I want to
+remove the tail node I simply need to
+
+00:15:25.000 --> 00:15:32.000
+remove the tail. And also for the ad, if I
+want to insert
+
+00:15:32.000 --> 00:15:37.000
+after the tail, it means I'm going to
+insert after the tail. If I want to
+
+00:15:37.000 --> 00:15:43.000
+insert the last uh after at the end, I
+need to insert after tail. And if I want
+
+00:15:43.000 --> 00:15:50.000
+to insert at the beginning, it's going to
+be like basically or um uh it's going
+
+00:15:50.000 --> 00:15:57.000
+to be like inserting after the tail. So um
+a certain uh operations or a certain
+
+00:15:57.000 --> 00:16:05.000
+a certain pointer assignment will uh I
+mean uh will make each um each
+
+00:16:05.000 --> 00:16:10.000
+addition or remover make sense. So let's
+start with remove first.
+
+00:16:10.000 --> 00:16:15.000
+So basically when I say remove first okay
+it means that I need to remove the
+
+00:16:15.000 --> 00:16:20.000
+first node. Now in general in remove first
+I need to make sure that this is
+
+00:16:20.000 --> 00:16:24.000
+not an empty because if it's an empty
+circular linked list I'm going to throw an
+
+00:16:24.000 --> 00:16:31.000
+exception. Now if it is not empty then
+it's either a circular linked list with
+
+00:16:31.000 --> 00:16:36.000
+one node or a circular linked list with
+multiple nodes. So basically we're going
+
+00:16:36.000 --> 00:16:42.000
+to do the common operation which is I'm
+going to usually when if you want to
+
+00:16:42.000 --> 00:16:46.000
+delete you need to come up with temporary
+pointer because this pointer
+
+00:16:46.000 --> 00:16:50.000
+is the one that is going to help you
+delete this node. So I need to remove
+
+00:16:50.000 --> 00:16:54.000
+the first node. The first node is simply
+tell arrow next. So I'm going to say
+
+00:16:54.000 --> 00:16:59.000
+okay I'm going to declare pointer let's
+call it head and head is
+
+00:16:59.000 --> 00:17:05.000
+equal to tell arrow next. Now at the end
+we need to delete head. Now before
+
+00:17:05.000 --> 00:17:11.000
+deleting head I need to make sure is it a
+circular
+
+00:17:11.000 --> 00:17:16.000
+linked list with only one node with or
+it's a circular linked list with multiple
+
+00:17:16.000 --> 00:17:21.000
+nodes because if it is a circular linked
+list with only one node this means that
+
+00:17:21.000 --> 00:17:25.000
+if I say delete head it's going to remove
+this node so I need to make sure
+
+00:17:25.000 --> 00:17:31.000
+that it will go back to its empty state.
+So if head is equal equal to tail
+
+00:17:31.000 --> 00:17:38.000
+meaning that this is a circular linked
+list with only one node and that's why
+
+00:17:38.000 --> 00:17:45.000
+tail arrow next is equivalent to tail.
+Okay then simply just say tail equal
+
+00:17:45.000 --> 00:17:50.000
+null pointer and it will put this circular
+linked list in its initial
+
+00:17:50.000 --> 00:17:58.000
+situation. else what we're going to do is
+simply now I need to delete this node
+
+00:17:58.000 --> 00:18:03.000
+that is pointing to by head so I need to
+delete the node that contains P simply
+
+00:18:03.000 --> 00:18:09.000
+I'm going to say tail arrow next is
+equivalent to head arrow next I need to
+
+00:18:09.000 --> 00:18:13.000
+isolate this node by saying tail arrow
+next is equal to head arrow next and
+
+00:18:13.000 --> 00:18:21.000
+after doing that we need to delete head so
+we're going to remove head
+
+00:18:21.000 --> 00:18:28.000
+now If I want to remove the last node, so
+basically I mean it's going to be
+
+00:18:28.000 --> 00:18:34.000
+either I'm trying to remove from empty
+list or linked list with one nodes or
+
+00:18:34.000 --> 00:18:40.000
+multiple nodes. So if it is uh first if it
+is empty then we're not going to
+
+00:18:40.000 --> 00:18:48.000
+remove anything and we're going to throw
+an exception. Now the second question is
+
+00:18:48.000 --> 00:18:54.000
+if tail arrow next is equal to tail
+meaning that this is the only node. Okay
+
+00:18:54.000 --> 00:19:00.000
+simply delete tail and tail equal null
+pointer. Okay this is if we are trying
+
+00:19:00.000 --> 00:19:05.000
+to remove the only node. Now what if it is
+
+00:19:05.000 --> 00:19:12.000
+a circular linked list with multiple nodes
+and I need to delete the last node. So
+
+00:19:12.000 --> 00:19:16.000
+inorder to delete the last node we need to
+make I mean take in consideration
+
+00:19:16.000 --> 00:19:22.000
+that it is a single linked list. Basically
+it's a circular but it's a single link
+
+00:19:22.000 --> 00:19:28.000
+list meaning that we can only move in one
+direction move for like each node is
+
+00:19:28.000 --> 00:19:34.000
+pointing to the next and if I am to remove
+any node I have to have a pointer
+
+00:19:34.000 --> 00:19:40.000
+that is pointing to the node directly
+before this node to be removed because
+
+00:19:40.000 --> 00:19:46.000
+it's it's easier or it makes it easier
+inorder not to lose the tail. So
+
+00:19:46.000 --> 00:19:52.000
+basically I want to remove the tail node
+which is the node containing D. I cannot
+
+00:19:52.000 --> 00:19:59.000
+perform this deletion operation unless I'm
+having a pointer that is directly
+
+00:19:59.000 --> 00:20:05.000
+before just before the tail node. So
+inorder to achieve this so what I'm going
+
+00:20:05.000 --> 00:20:10.000
+to do is I'm going to do an iteration.
+Let's uh let's say that I'm going to
+
+00:20:10.000 --> 00:20:13.000
+come up with a pointer. Let's call it
+previous. and previous is initially tell
+
+00:20:13.000 --> 00:20:19.000
+arrow next which is like the head node.
+I'm going to move this pointer
+
+00:20:19.000 --> 00:20:25.000
+next previous equal previous arrow next
+until previous arrow next is equal to
+
+00:20:25.000 --> 00:20:33.000
+tell. So here where I want to make the
+previous stand. Now it's easy for me to
+
+00:20:33.000 --> 00:20:39.000
+delete this node. Simply what we're going
+to say is
+
+00:20:39.000 --> 00:20:44.000
+delete tell I mean first previous arrow
+next is equal to tell arrow next we need
+
+00:20:44.000 --> 00:20:50.000
+to isolate this node so previous arrow
+next will point to the same location
+
+00:20:50.000 --> 00:20:56.000
+where tell next used to point okay and
+then delete tail we're going to get rid
+
+00:20:56.000 --> 00:21:02.000
+of this node and after that I need to make
+sure that tail is equal to
+
+00:21:02.000 --> 00:21:07.000
+previous and in this case I have removed
+this node. Okay, which is the tail node.
+
+00:21:07.000 --> 00:21:12.000
+So removing the first node is simpler than
+removing the last node. Removing
+
+00:21:12.000 --> 00:21:17.000
+the first node requires O of one. It does
+not require any iteration. But
+
+00:21:17.000 --> 00:21:23.000
+removing the last node requires O of N
+because we have to iterate through all
+
+00:21:23.000 --> 00:21:30.000
+the elements until we make the pointer.
+Okay. Uh I mean the helping pointer
+
+00:21:30.000 --> 00:21:35.000
+point to the node just before the tail
+node.
+
+00:21:35.000 --> 00:21:40.000
+Now let's go to add last. Before we go to
+the function, let's
+
+00:21:40.000 --> 00:21:46.000
+understand the basic steps of add last. So
+basically add last it means that I
+
+00:21:46.000 --> 00:21:50.000
+have this. So adlast will accept a
+reference to a node. So the node is
+
+00:21:50.000 --> 00:21:55.000
+already generated and created and I have a
+reference to this node and I need to
+
+00:21:55.000 --> 00:22:02.000
+add this node at the end. Make it the end
+node or the last node. So it will
+
+00:22:02.000 --> 00:22:08.000
+take the place of the tail node. So
+inorder to do that first we're going to
+
+00:22:08.000 --> 00:22:13.000
+say okay this is our newly uh created node
+and this is our linked list. What
+
+00:22:13.000 --> 00:22:19.000
+we're going to say is node arrow next is
+equal to tail arrow next. So we have
+
+00:22:19.000 --> 00:22:25.000
+attached our node to this circular list
+and we make it so far the last node
+
+00:22:25.000 --> 00:22:31.000
+because tail node aron next is equivalent
+to tail arrow next. The next
+
+00:22:31.000 --> 00:22:37.000
+step is that we're going to disconnect
+tail arrow next from its current
+
+00:22:37.000 --> 00:22:42.000
+connection and make tell our next point to
+this node by saying tail arrow next
+
+00:22:42.000 --> 00:22:49.000
+is equivalent to this node. So we have
+attached and we build uh attach this
+
+00:22:49.000 --> 00:22:57.000
+node perfectly and we put it directly
+after tail. But at this point
+
+00:22:57.000 --> 00:23:02.000
+this node is simply I mean the the first
+node or the head node because always
+
+00:23:02.000 --> 00:23:06.000
+tail arrow next point to the head node. If
+I want to make it the last node I'm
+
+00:23:06.000 --> 00:23:12.000
+going to say tail equal node. So if I say
+tail equal node this mean that I
+
+00:23:12.000 --> 00:23:20.000
+inserted this node directly after tail and
+I make it the last node. Okay.
+
+00:23:21.000 --> 00:23:27.000
+So tail equal node. So this is simply if I
+want to insert at the end of the link
+
+00:23:27.000 --> 00:23:32.000
+list. Now in the in the function we need
+to take care of the other exceptions
+
+00:23:32.000 --> 00:23:40.000
+which is like what if we are trying to
+insert to an empty circular list. So
+
+00:23:40.000 --> 00:23:45.000
+if I'm trying to insert to an empty
+circular linked list first make sure that
+
+00:23:45.000 --> 00:23:52.000
+this node is not not null because I'm
+accepting a node. If it is empty then
+
+00:23:52.000 --> 00:23:57.000
+the newly created node will be the only
+node. So simply what I'm going to say if
+
+00:23:57.000 --> 00:24:02.000
+it is empty linked list I'm going to say
+node ar next is equal to node make
+
+00:24:02.000 --> 00:24:09.000
+this newly created node circular and just
+say equal node okay
+
+00:24:09.000 --> 00:24:15.000
+else okay if it is not empty linked list
+then we're going to do the operations
+
+00:24:15.000 --> 00:24:23.000
+that we have done here which is simply
+note arrow next equal tail arrow next
+
+00:24:23.000 --> 00:24:28.000
+tell arrow next equal note And at the end
+tail is equal to node. And of course
+
+00:24:28.000 --> 00:24:33.000
+whenever we perform any remove we're going
+to do size minus minus. Whenever
+
+00:24:33.000 --> 00:24:40.000
+we perform any insert size plus+. So this
+is add last. Now
+
+00:24:40.000 --> 00:24:45.000
+you're going to be surprised that add
+first is simply
+
+00:24:45.000 --> 00:24:50.000
+to a certain limit is pretty much
+equivalent to add last. Now at last I'm
+
+00:24:50.000 --> 00:24:54.000
+going to insert this node to the end of
+the linked list which is directly after
+
+00:24:54.000 --> 00:24:59.000
+the tail. Now and then the key trick is
+that after
+
+00:24:59.000 --> 00:25:05.000
+inserting this node I'm going to make it
+the tail node by saying tail equal node.
+
+00:25:05.000 --> 00:25:10.000
+Now at first I know that the first node is
+always the node directly after the
+
+00:25:10.000 --> 00:25:17.000
+tail. So it's simply add first I'm going
+to insert at the end after last or sorry
+
+00:25:17.000 --> 00:25:22.000
+after the tail pointer but I'm not going
+to move the tail and make it equivalent
+
+00:25:22.000 --> 00:25:28.000
+to the node. So I'm going to perform the
+same operations. So at first basically
+
+00:25:28.000 --> 00:25:34.000
+if it is empty then node arrow next equal
+n and tail equal node. Else if it
+
+00:25:34.000 --> 00:25:38.000
+is not empty I'm going to say node arrow
+next equal to tail arrow next and tail
+
+00:25:38.000 --> 00:25:43.000
+arrow next equal to node. But the only
+difference here is that I did not say
+
+00:25:43.000 --> 00:25:49.000
+tail equal node in the second uh in the
+else part or
+
+00:25:49.000 --> 00:25:55.000
+after the else part. Why is that? Because
+I wanted this node to be the
+
+00:25:55.000 --> 00:26:00.000
+first node. So in at first or in at last
+simply I'm
+
+00:26:00.000 --> 00:26:06.000
+inserting after the tail. The only
+difference between at first and at last
+
+00:26:06.000 --> 00:26:13.000
+is in at first I add directly after the
+tail and I do I'm not going to switch
+
+00:26:13.000 --> 00:26:19.000
+the value of the tail. The tail will stay
+as it is in add this is in add
+
+00:26:19.000 --> 00:26:25.000
+first in add last. Okay, I'm going to
+insert after the tail
+
+00:26:25.000 --> 00:26:31.000
+and after the insertion I'm going to say
+okay tail equal to node.
+
+00:26:31.000 --> 00:26:35.000
+Okay, so this is basically the only
+difference between insert first and
+
+00:26:35.000 --> 00:26:41.000
+insert last in circular linked list. Why
+in circular linked list? They are pretty
+
+00:26:41.000 --> 00:26:48.000
+much the same except for this uh
+assignment because simply it's a
+
+00:26:48.000 --> 00:26:53.000
+circular linked list and tail is always
+pointing to the last node. Tail arrow
+
+00:26:53.000 --> 00:26:58.000
+next is the first node. So if you want to
+insert at the end just insert after
+
+00:26:58.000 --> 00:27:04.000
+the tail and make sure to make this new
+node is the tail. If you want to insert
+
+00:27:04.000 --> 00:27:10.000
+at the beginning just insert after the
+tail but do not adjust the value of the
+
+00:27:10.000 --> 00:27:17.000
+tail. Okay. So this is basically add
+front. Now we have other operations like
+
+00:27:17.000 --> 00:27:23.000
+contains which is basically iterate
+through all the nodes of the
+
+00:27:23.000 --> 00:27:29.000
+circular linked list. It will accept a
+value and it will return either true or
+
+00:27:29.000 --> 00:27:33.000
+false. It's going to iterate through each
+node of the nodes of the circular
+
+00:27:33.000 --> 00:27:40.000
+linked list. And if I mean let's using for
+example a temporary pointer let's call
+
+00:27:40.000 --> 00:27:45.000
+it current. And if current arrow data is
+equivalent to value then I'm going to
+
+00:27:45.000 --> 00:27:51.000
+return true. So it's simply uh return true
+after the first match.
+
+00:27:51.000 --> 00:27:58.000
+Okay. And if we iterate through all over
+the circular linked list without returning
+
+00:27:58.000 --> 00:28:06.000
+true it's going to simply return false.
+Okay. And the same thing for the print.
+
+00:28:06.000 --> 00:28:11.000
+Okay, the print operation it's uh it's
+basically
+
+00:28:11.000 --> 00:28:16.000
+uh with the help of a pointer. Let's call
+it current pointer which start at
+
+00:28:16.000 --> 00:28:22.000
+the head node and the head node is tail
+arrow. Next, it's going to go visit each
+
+00:28:22.000 --> 00:28:29.000
+node of the circular linked list and print
+current arrow data. Okay. Now let's go
+
+00:28:29.000 --> 00:28:34.000
+to another topic which is related to
+circular list which is how to rotate
+
+00:28:34.000 --> 00:28:41.000
+circular linked list. So basically
+rotating circular linked list meaning I
+
+00:28:41.000 --> 00:28:48.000
+mean the meaning of rotate circular list
+rotation is simply remove the first
+
+00:28:48.000 --> 00:28:53.000
+element or the first node and then
+reinsert this
+
+00:28:53.000 --> 00:29:00.000
+first node at I mean reinserted at the
+end. So it's basically performing two
+
+00:29:00.000 --> 00:29:05.000
+basic operations. Remove first and add
+last. Which means
+
+00:29:05.000 --> 00:29:11.000
+that now I'm going to take the head node,
+remove it from the linked list, the
+
+00:29:11.000 --> 00:29:16.000
+circular linked list. So the head node
+will be in this case
+
+00:29:16.000 --> 00:29:22.000
+the node that contains B. And then I'm
+going to reinsert this
+
+00:29:22.000 --> 00:29:28.000
+the one that was previously head node. I'm
+going to insert it at the end of the
+
+00:29:28.000 --> 00:29:33.000
+circular linked list meaning that I'm
+going to insert it after tail and make
+
+00:29:33.000 --> 00:29:40.000
+tail point to it. So basically the
+rotation or rotate the circular linkage
+
+00:29:40.000 --> 00:29:45.000
+list mean remove the head node which is
+basically
+
+00:29:45.000 --> 00:29:53.000
+tell arrow next and then reinsert this
+removed node to be at the end. So
+
+00:29:53.000 --> 00:29:59.000
+basically we are performing two basic
+operations which is remove first insert
+
+00:29:59.000 --> 00:30:07.000
+last directly after each other. Okay. Now
+single link uh I mean rotation of
+
+00:30:07.000 --> 00:30:13.000
+circular linked list can be achieved by
+calling both operations which is remove
+
+00:30:13.000 --> 00:30:20.000
+first. I mean first we're going to uh
+remove the first node and then this
+
+00:30:20.000 --> 00:30:26.000
+first node we're going to reinsert it at
+the end or we can simply say tail equal
+
+00:30:26.000 --> 00:30:34.000
+tail arrow next I mean if you just move
+the tail one step ahead it will like be
+
+00:30:34.000 --> 00:30:41.000
+equivalent to just remove the head node
+and reinsert the head node to the end
+
+00:30:41.000 --> 00:30:45.000
+simply say tail is equal tail arrow next
+if you Say tail is equal till or next. I
+
+00:30:45.000 --> 00:30:51.000
+mean look at this linked list circular
+linked list. This is before the rotation
+
+00:30:51.000 --> 00:30:57.000
+and this is after the rotation which is
+simply what we have done is we removed
+
+00:30:57.000 --> 00:31:03.000
+the node that contains a. So the head node
+is now b and we insert the node
+
+00:31:03.000 --> 00:31:09.000
+that contains a at the end. So the head
+node the tail node is now a. Now if we
+
+00:31:09.000 --> 00:31:14.000
+simply say head tail equal tail arrow next
+it will basically do the same
+
+00:31:14.000 --> 00:31:20.000
+thing. So simply if you want to rotate the
+circular linked list
+
+00:31:20.000 --> 00:31:26.000
+just say tail equal tail arrow next which
+is equivalent to remove first
+
+00:31:26.000 --> 00:31:33.000
+insert last of the same node. Okay. Now
+
+00:31:33.000 --> 00:31:37.000
+an application or I mean we have a lot of
+applications that are related to
+
+00:31:37.000 --> 00:31:44.000
+circular list. One of these application is
+uh related to roundro scheduling
+
+00:31:44.000 --> 00:31:48.000
+round robin scheduling algorithm. Now what
+is a roundrobin scheduling
+
+00:31:48.000 --> 00:31:54.000
+algorithm? Uh roundroin scheduling
+algorithm is basically a CPU scheduling
+
+00:31:54.000 --> 00:31:57.000
+algorithm which is used by the operating
+system to
+
+00:31:57.000 --> 00:32:03.000
+manage the execution. uh time of multiple
+processes that are
+
+00:32:03.000 --> 00:32:11.000
+competing for a CPU time slice. So
+basically due in the in the operating
+
+00:32:11.000 --> 00:32:16.000
+system that are multirogram in
+multirogramming or time share operating
+
+00:32:16.000 --> 00:32:23.000
+system we have usually the operating
+system manages a queue or a list which
+
+00:32:23.000 --> 00:32:28.000
+is called ready list or ready Q. It
+contains all the processes in the system
+
+00:32:28.000 --> 00:32:35.000
+that are waiting and are competing to get
+CPU time slice. Okay, they are
+
+00:32:35.000 --> 00:32:42.000
+competing to be executed on the CPU. So we
+have a lot of scheduling algorithm.
+
+00:32:42.000 --> 00:32:46.000
+One of these scheduling algorithm is
+called roundroin. So roundroin
+
+00:32:46.000 --> 00:32:51.000
+scheduling algorithm simply comes with
+what what is called time slice or time
+
+00:32:51.000 --> 00:32:56.000
+quantum. So what round robbing will do is
+that let's assume that we have three
+
+00:32:56.000 --> 00:33:03.000
+processes B1 B2 B3 and each one inorder to
+complete its execution now B1 need
+
+00:33:03.000 --> 00:33:08.000
+for let's say 4 seconds B2 3 seconds B3 5
+seconds
+
+00:33:08.000 --> 00:33:14.000
+so round robin will say okay I'm going to
+make so it will like do first and
+
+00:33:14.000 --> 00:33:20.000
+first out so B1 will stay at the beginning
+B2 and B3 because it will
+
+00:33:20.000 --> 00:33:26.000
+follow first and first out But the trick
+here is that I'm going to give B1 only
+
+00:33:26.000 --> 00:33:31.000
+two seconds. So I'm going to give it time
+slice which is 2 millisecond or the
+
+00:33:31.000 --> 00:33:37.000
+time quantum. And when this time is
+expired, I'm gonna force P1 to be
+
+00:33:37.000 --> 00:33:42.000
+removed out of the queue or removed out of
+the CPU because like I'm going to
+
+00:33:42.000 --> 00:33:47.000
+give it time on CPU to be removed and then
+I'm going to insert it at the end
+
+00:33:47.000 --> 00:33:55.000
+of the ready list already Q. Then it's
+time for B2. Now B2
+
+00:33:55.000 --> 00:34:01.000
+will take uh will start executing its uh
+statements or operation. But when the
+
+00:34:01.000 --> 00:34:06.000
+time is up, the time slice is up, then the
+operating system will force B2 to
+
+00:34:06.000 --> 00:34:12.000
+move out of the queue and it will inserted
+at the end of the queue. Okay?
+
+00:34:12.000 --> 00:34:18.000
+And the same thing for B3. So that that's
+why it's called roundroin because
+
+00:34:18.000 --> 00:34:25.000
+the processes will keep going in and out
+of the ready Q again and again. And
+
+00:34:25.000 --> 00:34:31.000
+round dropping is like uh it's considered
+a very fair uh scheduling
+
+00:34:31.000 --> 00:34:37.000
+algorithm because all the process will
+eventually get a chance to be executed
+
+00:34:37.000 --> 00:34:42.000
+and the average I mean it's a fair
+algorithm and the average waiting time
+
+00:34:42.000 --> 00:34:49.000
+for the process will be not uh very high
+and the response time will
+
+00:34:49.000 --> 00:34:54.000
+be not very high. So it's like a good
+scheduling algorithm. It has its
+
+00:34:54.000 --> 00:34:59.000
+advantages. Now the big idea is here. Can
+we
+
+00:34:59.000 --> 00:35:03.000
+implement scheduling algorithm using a
+circular
+
+00:35:03.000 --> 00:35:07.000
+linked list or what is the connection
+between round robin scheduling algorithm
+
+00:35:07.000 --> 00:35:13.000
+and circular linked list? Basically we can
+implement because like uh this is a
+
+00:35:13.000 --> 00:35:19.000
+scheduling algorithm and theuler is
+basically a a program that is like uh
+
+00:35:19.000 --> 00:35:25.000
+related to the operating system. It's one
+of the operating system modules that
+
+00:35:25.000 --> 00:35:31.000
+deals or select the process to be executed
+on the CPU. So we can the
+
+00:35:31.000 --> 00:35:38.000
+connection is that we can implement this
+ready Q the one that contains all the
+
+00:35:38.000 --> 00:35:42.000
+reference to the processes that are
+competing for the CPU. We can implement
+
+00:35:42.000 --> 00:35:49.000
+them using circular linked list with only
+two valid operations which is remove
+
+00:35:49.000 --> 00:35:55.000
+first and insert last. Okay. So basically
+it's going to be like circular
+
+00:35:55.000 --> 00:36:00.000
+Q because we have only two basic
+operations which is remove first and
+
+00:36:00.000 --> 00:36:06.000
+insert last. So the what is good about I
+mean the
+
+00:36:06.000 --> 00:36:11.000
+uh we can implement round robin scheduling
+
+00:36:11.000 --> 00:36:15.000
+as a first and first out circular list and
+by saying first and first out
+
+00:36:15.000 --> 00:36:22.000
+circular list I mean just circular Q by
+repeatedly repeatedly performing the
+
+00:36:22.000 --> 00:36:27.000
+following steps like let's assume that P
+is the process we have lot of processes
+
+00:36:27.000 --> 00:36:33.000
+waiting for CPU time slice or any shared
+resources is okay. So what we're going
+
+00:36:33.000 --> 00:36:39.000
+to do is we're going to remove the first
+element, provide the service for this
+
+00:36:39.000 --> 00:36:45.000
+element and then reinsert this process to
+the end of the circular queue and so
+
+00:36:45.000 --> 00:36:51.000
+on. So this is basically uh circular link
+
+00:36:51.000 --> 00:36:57.000
+list. Next we're going to go over doubly
+linked list.

@@ -1,0 +1,2506 @@
+WEBVTT
+
+00:00:04.000 --> 00:00:07.000
+Welcome back data structure and
+algorithms.
+
+00:00:07.000 --> 00:00:13.000
+This is Dr. Ameera Jaradat. Uh and the
+topic of uh today's topic is
+
+00:00:13.000 --> 00:00:20.000
+going to be uh part two of linked list. So
+last time we've been through linked list.
+
+00:00:20.000 --> 00:00:26.000
+Basically we've explained the basic idea
+of uh linked list. The basic component of
+
+00:00:26.000 --> 00:00:32.000
+linked list. the main differences between
+linked list and arrays
+
+00:00:32.000 --> 00:00:39.000
+and uh we uh like it was a journey of
+exploring
+
+00:00:39.000 --> 00:00:45.000
+the nodes and basically how to deal with
+linked list. How to extract elements from
+
+00:00:45.000 --> 00:00:50.000
+linked list? How ins to insert a new
+element into unlinked list. Uh whether
+
+00:00:50.000 --> 00:00:55.000
+it is like remove first, remove last,
+insert first, insert last, insert in
+
+00:00:55.000 --> 00:01:01.000
+between. and we've been through like the
+basic idea or the basic concepts that
+
+00:01:01.000 --> 00:01:09.000
+are related to linked list. Okay. So today
+we're going to start actual
+
+00:01:09.000 --> 00:01:16.000
+uh building we're going to build a C++
+class that represent
+
+00:01:16.000 --> 00:01:23.000
+linked list the abstract uh abstract data
+type linked list. Okay. So let's start.
+
+00:01:23.000 --> 00:01:28.000
+Uh so what we're going to do is basically
+
+00:01:28.000 --> 00:01:35.000
+our linked list is going to contain
+basically the basic component is a node.
+
+00:01:35.000 --> 00:01:40.000
+So the node as you uh as you remember the
+node is basically the basic
+
+00:01:40.000 --> 00:01:46.000
+component of the linked list and it's
+basically like a box or a container that
+
+00:01:46.000 --> 00:01:53.000
+contains two fields data field and next
+field. Okay. So in our class which is
+
+00:01:53.000 --> 00:02:00.000
+called linked list class we're going to
+build this class as as
+
+00:02:00.000 --> 00:02:05.000
+you can see linked list t it's going to be
+uh the t is a element type it's going to
+
+00:02:05.000 --> 00:02:12.000
+be a template or uh generic parameter uh
+now uh we have you know when we
+
+00:02:12.000 --> 00:02:18.000
+declare a class we have private uh uh data
+member and public data member. So
+
+00:02:18.000 --> 00:02:25.000
+in the private section we are going to
+declare a node which is going to be a
+
+00:02:25.000 --> 00:02:30.000
+nested class but it's going to be a
+lightweight class
+
+00:02:30.000 --> 00:02:37.000
+uh non-public class that belongs to the
+bigger linked list class and basically as
+
+00:02:37.000 --> 00:02:45.000
+we said it contains two fields data and
+next the data is of the generic type and
+
+00:02:47.000 --> 00:02:54.000
+The next is act is basically a pointer uh
+that points to an object of type
+
+00:02:54.000 --> 00:02:59.000
+node. Um in addition to the the nested
+class
+
+00:02:59.000 --> 00:03:04.000
+which is node, we need a front which is
+basically a pointer of type node that
+
+00:03:04.000 --> 00:03:09.000
+will point to the first node of the linked
+list. Back which is a pointer that
+
+00:03:09.000 --> 00:03:15.000
+points to the last node of the linked
+list. and size which is an integer
+
+00:03:15.000 --> 00:03:21.000
+that uh shows or contains the number of
+elements in the linked list or the number
+
+00:03:21.000 --> 00:03:25.000
+of notes and actually the number of nodes
+in the linked list is equivalent to
+
+00:03:25.000 --> 00:03:32.000
+the number of elements because each
+element needs a node inorder to save it
+
+00:03:32.000 --> 00:03:37.000
+inside of the linked list. Whenever we
+want to insert a new element, we have to
+
+00:03:37.000 --> 00:03:42.000
+generate or reserve a place for a new node
+and add this element to this new
+
+00:03:42.000 --> 00:03:47.000
+node. Whenever we want to remove an
+element, then we're going to remove this
+
+00:03:47.000 --> 00:03:53.000
+element along with the node. And when I
+say remove node, it means that we're
+
+00:03:53.000 --> 00:03:58.000
+going to delete this node. And by delete
+we means that we're going to return the
+
+00:03:58.000 --> 00:04:04.000
+space that was occupied by this node uh to
+the free space. We're going to
+
+00:04:04.000 --> 00:04:12.000
+recycle this space inorder to make
+efficient use of memory. Now these
+
+00:04:12.000 --> 00:04:18.000
+are basically the basic data members of
+the linked list class.
+
+00:04:18.000 --> 00:04:24.000
+Uh now uh we have other public methods or
+operations
+
+00:04:24.000 --> 00:04:30.000
+uh like for example node at which will
+return uh I mean node at is going to be
+
+00:04:30.000 --> 00:04:37.000
+private. It will basically take an index
+and return a reference to the node of
+
+00:04:37.000 --> 00:04:40.000
+this index and we're going to explain it
+later.
+
+00:04:40.000 --> 00:04:47.000
+uh we need to uh define destructor,
+constructor, copy, assignment operator
+
+00:04:47.000 --> 00:04:52.000
+in addition to other methods that are
+related to the insertion and the
+
+00:04:52.000 --> 00:04:58.000
+insertion in the linked list can be either
+in uh at front or at the back uh or in
+
+00:04:58.000 --> 00:05:04.000
+between or in any place in between as well
+as the removal it can be at front
+
+00:05:04.000 --> 00:05:08.000
+and the back or at the back or in any
+place.
+
+00:05:08.000 --> 00:05:14.000
+So the methods are varies between like uh
+either modifiers like that will
+
+00:05:14.000 --> 00:05:20.000
+change the linked list by inserting a new
+nodes or removing nodes or it can be
+
+00:05:20.000 --> 00:05:27.000
+like a query operation like for example
+the function contains which simply if I
+
+00:05:27.000 --> 00:05:33.000
+want to inquire whether a certain value
+does exist in this linked list and I want
+
+00:05:33.000 --> 00:05:38.000
+to answer yes or no or it can be an access
+uh these functions can be an
+
+00:05:38.000 --> 00:05:44.000
+accessor like if I want to uh return the
+size of the linked list or return the
+
+00:05:44.000 --> 00:05:50.000
+front element or the back element. Okay.
+
+00:05:50.000 --> 00:05:57.000
+Now before we start okay and before we
+build our class let's uh take a look or
+
+00:05:57.000 --> 00:06:04.000
+agree on the basic view of the linked
+list. I want you all always to remember
+
+00:06:04.000 --> 00:06:09.000
+the view the basic view of the linked
+list. So let's start left to right. So
+
+00:06:09.000 --> 00:06:15.000
+basically this is how the node look looks
+like. The node is like a box or a
+
+00:06:15.000 --> 00:06:22.000
+container that contains two fields data
+field and next field. The data field is
+
+00:06:22.000 --> 00:06:28.000
+the type of I mean the value that it's
+going to be inserted at each node the
+
+00:06:28.000 --> 00:06:35.000
+actual value and it's going to be of any
+type either character integer uh double
+
+00:06:35.000 --> 00:06:40.000
+etc. The next is basically a pointer that
+is
+
+00:06:40.000 --> 00:06:48.000
+pointing to um an object of type node.
+Okay. inorder to be able to achieve the
+
+00:06:49.000 --> 00:06:53.000
+certain view of the linked list where each
+node is pointing to the next node. Now
+
+00:06:53.000 --> 00:07:01.000
+whenever so this is the basic component of
+any linked list. Now let's let's view
+
+00:07:01.000 --> 00:07:08.000
+or imagine how the link the class linked
+list or any linked list can look like. So
+
+00:07:08.000 --> 00:07:13.000
+here when whenever the front is pointing
+to null the back is pointing to null and
+
+00:07:13.000 --> 00:07:19.000
+the size is equal to zero this is the view
+of an empty linked list.
+
+00:07:19.000 --> 00:07:25.000
+Okay. So like we have an empty linked
+list. I mean the default constructor
+
+00:07:25.000 --> 00:07:33.000
+will basically whenever you declare h a uh
+a certain uh I mean a certain object
+
+00:07:33.000 --> 00:07:39.000
+of type linked list. So initially the
+default constructor will create this
+
+00:07:39.000 --> 00:07:43.000
+data type where front is equal to null,
+back is equal to null and size is equal
+
+00:07:43.000 --> 00:07:49.000
+to zero. No nodes at all. Now what if the
+linked list contains only one node?
+
+00:07:49.000 --> 00:07:55.000
+Okay, in this case the size is equal to
+one because this node is holding this
+
+00:07:55.000 --> 00:08:01.000
+element. So it's one element, one node.
+Now both front and back will be pointing
+
+00:08:01.000 --> 00:08:07.000
+to this node. And of course the next of
+this node is always null. So this is the
+
+00:08:07.000 --> 00:08:13.000
+view of a linked list with a single
+element. Now we always we all know that
+
+00:08:13.000 --> 00:08:18.000
+the front is always pointing to the front
+node and the back is always
+
+00:08:18.000 --> 00:08:24.000
+pointing to the back node. So since the
+this node with a single element I mean
+
+00:08:24.000 --> 00:08:29.000
+this linked list with a single element
+contains only one node then both front
+
+00:08:29.000 --> 00:08:35.000
+and back will be pointing to this node.
+Other than that then this is the general
+
+00:08:35.000 --> 00:08:41.000
+view of the linked list where you have set
+of nodes. Now the front element is
+
+00:08:41.000 --> 00:08:47.000
+always pointing to the front node and the
+front node the next of the front
+
+00:08:47.000 --> 00:08:54.000
+node is pointing to the second node. When
+I say next is pointing to the
+
+00:08:54.000 --> 00:08:59.000
+second node, it means that the address of
+the second node
+
+00:08:59.000 --> 00:09:05.000
+is saved in the next part of the front
+node and in its turn the second node.
+
+00:09:05.000 --> 00:09:09.000
+The next of the second node is pointing to
+the third node
+
+00:09:09.000 --> 00:09:15.000
+and so on and so on until we reach the
+last node. Now the last node is always
+
+00:09:15.000 --> 00:09:22.000
+pointed to by the back pointer and back
+arrow next is always equal to null and
+
+00:09:22.000 --> 00:09:27.000
+this is how we identify the last node or
+we know that we have reached the last
+
+00:09:27.000 --> 00:09:33.000
+node because always the next of the last
+node is equal to null. So this is the
+
+00:09:33.000 --> 00:09:39.000
+general view of any linked list. Okay. Now
+before we start we need to make sure
+
+00:09:39.000 --> 00:09:47.000
+that we understand that linked list in
+general is a sequential data type and
+
+00:09:47.000 --> 00:09:53.000
+it's not like an array. In array array is
+also a sequential data type but it in
+
+00:09:53.000 --> 00:09:58.000
+the array supports direct access. By
+default there's a subscript comes with
+
+00:09:58.000 --> 00:10:03.000
+with the array that allows us to directly
+access any element in the
+
+00:10:03.000 --> 00:10:08.000
+array. If I want the first element or the
+element at location
+
+00:10:08.000 --> 00:10:13.000
+zero then I simply just for example say a
+of zero. If I want the element at
+
+00:10:13.000 --> 00:10:19.000
+location two I simply say a of two. Now
+this is not the case in linked list. In
+
+00:10:19.000 --> 00:10:24.000
+linked list we have nodes and
+
+00:10:24.000 --> 00:10:29.000
+without and each node is pointing to the
+next node using the pointer next. We do
+
+00:10:29.000 --> 00:10:35.000
+not have any subscript at all. Now how do
+you know the locations of each node?
+
+00:10:35.000 --> 00:10:40.000
+Now inorder to reach node number three for
+example then you have to start from
+
+00:10:40.000 --> 00:10:45.000
+the head node or the front node and visit
+all the nodes before node three.
+
+00:10:45.000 --> 00:10:50.000
+Then you have to go to the node zero, node
+one, node two and then reach node
+
+00:10:50.000 --> 00:10:56.000
+three. Okay. So it's by default
+sequentially. Now what if I want to
+
+00:10:56.000 --> 00:11:02.000
+visit each element of the linked list?
+Okay. The best way to visit each element
+
+00:11:02.000 --> 00:11:07.000
+of the linked list is always to come up
+with a temporary pointer. Let's call it
+
+00:11:07.000 --> 00:11:13.000
+temp or current. Now, initially current is
+equal to head or front to the head
+
+00:11:13.000 --> 00:11:21.000
+node or front uh node is pointing to the
+front node and then inorder to move we
+
+00:11:21.000 --> 00:11:26.000
+can process anything we want here. Maybe
+you want to extract the data here or
+
+00:11:26.000 --> 00:11:32.000
+maybe you want to print out the data. Now
+we can process current. If I say
+
+00:11:32.000 --> 00:11:38.000
+current arrow data, it means that I can
+access the data here. Now inorder to
+
+00:11:38.000 --> 00:11:42.000
+move the current to the next node, I
+simply say current equal current arrow
+
+00:11:42.000 --> 00:11:47.000
+next. When I say current equal current
+arrow next, it's like jumping from one
+
+00:11:47.000 --> 00:11:54.000
+node to another. So this is the way from
+now on that we can traverse each node of
+
+00:11:54.000 --> 00:12:02.000
+the linked list. I mean we cannot just say
+a linked list like a list of zero or of
+
+00:12:03.000 --> 00:12:09.000
+one or of two or whatever. There is no
+direct access. inorder to visit node at
+
+00:12:09.000 --> 00:12:17.000
+location two we have to start from front
+then the next node at location one then
+
+00:12:17.000 --> 00:12:22.000
+we can visit the node at location two and
+so on.
+
+00:12:22.000 --> 00:12:26.000
+Now, now let's start with uh I mean the
+basic
+
+00:12:26.000 --> 00:12:31.000
+data members as I said earlier. So it's
+going to be a template class okay of
+
+00:12:31.000 --> 00:12:37.000
+generic data type. The class name is
+linked list. Now the private data part
+
+00:12:37.000 --> 00:12:43.000
+we have the node as I said earlier the
+node is a nested class that it's it's
+
+00:12:43.000 --> 00:12:48.000
+going to be a lightweight class that
+contains only data and next the default
+
+00:12:48.000 --> 00:12:54.000
+constructor of the node is simply it's
+going to uh
+
+00:12:54.000 --> 00:13:00.000
+whenever you create whenever you say new
+node of any value it's simply going to
+
+00:13:00.000 --> 00:13:07.000
+take the value it has two two fields uh
+data and Next next so it will assign
+
+00:13:07.000 --> 00:13:12.000
+value to the data part and next to the
+next part. Now if you do not provide
+
+00:13:12.000 --> 00:13:20.000
+next next is by default equal to null.
+Okay. Now in addition to this node we
+
+00:13:20.000 --> 00:13:28.000
+need front pointer back pointer and size.
+Okay. Now as I mentioned earlier
+
+00:13:30.000 --> 00:13:36.000
+this linked list is by default it's it's a
+sequential list. Okay there is no way
+
+00:13:36.000 --> 00:13:41.000
+to reach directly access any node at a
+certain
+
+00:13:41.000 --> 00:13:48.000
+location. So inorder to what if I want to
+be able to reach any node at any
+
+00:13:48.000 --> 00:13:53.000
+certain location we can simply build a
+function. Let's call this function node
+
+00:13:53.000 --> 00:14:00.000
+at and I provide it with a certain index.
+For example, if I said node at
+
+00:14:00.000 --> 00:14:05.000
+two, it must return a reference to node at
+
+00:14:05.000 --> 00:14:12.000
+location two. Assuming that the front node
+is always at location zero, then
+
+00:14:12.000 --> 00:14:17.000
+the next node is at location one. And the
+node after the node at location one,
+
+00:14:17.000 --> 00:14:23.000
+it's going to be at location two. Now how
+do we generate a function
+
+00:14:23.000 --> 00:14:28.000
+that will actually return a reference to a
+node at a certain location?
+
+00:14:28.000 --> 00:14:33.000
+So in this case we have a function called
+node at and this function accepts
+
+00:14:33.000 --> 00:14:41.000
+index of type integer and it will return a
+reference to the node at this index.
+
+00:14:42.000 --> 00:14:46.000
+Now inorder to do that we're going to come
+up with a temporary pointer. Let's
+
+00:14:46.000 --> 00:14:51.000
+call it current. And current is initially
+equal to front.
+
+00:14:51.000 --> 00:14:56.000
+And then we're going to make current move
+
+00:14:56.000 --> 00:15:02.000
+index times. So if I say return I if I
+said
+
+00:15:02.000 --> 00:15:08.000
+node at two then I need the current
+pointer which is initially equal to
+
+00:15:08.000 --> 00:15:15.000
+front to hop two hops. When I say hop or
+jump, it means that
+
+00:15:15.000 --> 00:15:20.000
+I'm going to make the current pointer say
+current equal current next current
+
+00:15:20.000 --> 00:15:24.000
+equal current arrow next twice. So simply
+we're going to start from current
+
+00:15:24.000 --> 00:15:31.000
+equal front which is simply the initial
+location of current. Then starting from
+
+00:15:31.000 --> 00:15:38.000
+zero okay until uh I is equal to zero
+until I is less
+
+00:15:38.000 --> 00:15:44.000
+than index I ++ current equal current are
+next meaning that I'm going to make
+
+00:15:44.000 --> 00:15:50.000
+the current move index number of movement
+inorder to reach the node that
+
+00:15:50.000 --> 00:15:57.000
+I that is at this certain location. Now
+what is the complexity of this function?
+
+00:15:57.000 --> 00:16:02.000
+I mean in the worst case I'm going to say
+node at size. Okay. So in this case
+
+00:16:02.000 --> 00:16:10.000
+I'm going to make the current node jump
+size amount of times or I mean node at
+
+00:16:10.000 --> 00:16:15.000
+um let's say size minus one. So it's going
+to move size minus one uh size
+
+00:16:15.000 --> 00:16:20.000
+amount of times or size minus one amount
+of time if it was initially at location
+
+00:16:20.000 --> 00:16:25.000
+zero. in the best case I mean we're going
+to
+
+00:16:25.000 --> 00:16:32.000
+uh consider just the worst case so the
+complexity of this function is O of one
+
+00:16:32.000 --> 00:16:36.000
+now let's go through I mean in every class
+
+00:16:36.000 --> 00:16:42.000
+you have to achieve the big three which is
+the destructor the constructor and uh
+
+00:16:42.000 --> 00:16:47.000
+I mean the copy constructor and the copy
+assignment operator now let's start with
+
+00:16:47.000 --> 00:16:53.000
+the destructor okay so the basic idea of
+the destructor is to destroy ract or
+
+00:16:53.000 --> 00:17:00.000
+delete this linked list. Put this linked
+list back to its initial
+
+00:17:00.000 --> 00:17:07.000
+uh form which is front equal null, back
+equal null and size equal to zero. Now
+
+00:17:07.000 --> 00:17:10.000
+let's assume that we have this linked list
+
+00:17:10.000 --> 00:17:17.000
+which where there there exist like four
+nodes front is pointing to the first
+
+00:17:17.000 --> 00:17:22.000
+node back is pointing to the uh last node
+and I want to destruct this linkage
+
+00:17:22.000 --> 00:17:27.000
+list. Now the
+
+00:17:27.000 --> 00:17:32.000
+the best way or I mean the most efficient
+way if you want to optimize
+
+00:17:32.000 --> 00:17:39.000
+the usage of the heap memory or the memory
+is to go to each node one by one
+
+00:17:39.000 --> 00:17:44.000
+and delete this node. I mean you might say
+okay simply just
+
+00:17:44.000 --> 00:17:49.000
+make front equal to null back equal to
+null and put the size equal to zero. I
+
+00:17:49.000 --> 00:17:55.000
+mean this is correct. But the problem here
+is that if I say
+
+00:17:55.000 --> 00:18:00.000
+front equal null, back equal null, size
+equal zero, then I'm going to keep this
+
+00:18:00.000 --> 00:18:08.000
+linked list here or floating occupying the
+memory space and no one is
+
+00:18:09.000 --> 00:18:14.000
+I mean no one can claim this space. So
+it's like
+
+00:18:14.000 --> 00:18:20.000
+uh uh we are not optimizing or we are not
+using them uh the memory in an
+
+00:18:20.000 --> 00:18:27.000
+efficient way. So the correct way is to go
+to each node one by one and destruct
+
+00:18:27.000 --> 00:18:33.000
+or delete this node. Okay. And when I say
+delete this node one by one, I mean
+
+00:18:33.000 --> 00:18:39.000
+send this node or the space that was
+occupied uh by this node. Send it to the
+
+00:18:39.000 --> 00:18:45.000
+free space. Sign it as a free not not
+allocated. It
+
+00:18:45.000 --> 00:18:50.000
+was previously allocated. Now it is
+deallocated now. So inorder to do that
+
+00:18:50.000 --> 00:18:55.000
+the best way is to visit each node one by
+one and delete this node. So
+
+00:18:55.000 --> 00:18:59.000
+basically we're going to make an iteration
+
+00:18:59.000 --> 00:19:07.000
+and keep deleting the first node. Now
+we're going to start by deleting the
+
+00:19:08.000 --> 00:19:12.000
+node that contains nine. Then delete the
+node that contains three. Then delete
+
+00:19:12.000 --> 00:19:16.000
+the node that contains five. Then delete
+the last node which is the node that
+
+00:19:16.000 --> 00:19:21.000
+contains se seven. And after that put
+front and back to null and size to zero.
+
+00:19:21.000 --> 00:19:28.000
+Now inorder to delete the first node I
+need to make sure that as you can see
+
+00:19:28.000 --> 00:19:33.000
+the first node which is pointed to the by
+the front the next of this node is
+
+00:19:33.000 --> 00:19:40.000
+holding the address of the next node. If I
+just remove this first node directly
+
+00:19:40.000 --> 00:19:46.000
+then I'm going to lose the uh the
+remaining of the linked list. So I need to
+
+00:19:46.000 --> 00:19:52.000
+destruct or delete this node, but I want
+to be able to get hold of the rest of
+
+00:19:52.000 --> 00:19:57.000
+the linked list. That's why we need a
+helping pointer. We need a helping
+
+00:19:57.000 --> 00:20:02.000
+pointer. Let's call it next. Okay. So what
+we're going to do is declare a
+
+00:20:02.000 --> 00:20:07.000
+pointer which we're going to call next.
+And this pointer is always pointing to
+
+00:20:07.000 --> 00:20:13.000
+front arrow next. So what we're going to
+do is we're going to delete front.
+
+00:20:13.000 --> 00:20:17.000
+As if you look at the second image, we're
+going to delete front. After
+
+00:20:17.000 --> 00:20:24.000
+deleting front, it means that this space
+is now free space. Then make front equal
+
+00:20:24.000 --> 00:20:30.000
+next. And repeat this operation. Make next
+equal to front arrow. Next, delete
+
+00:20:30.000 --> 00:20:37.000
+front. Then make front point to next. Then
+make next equal front arrow. Next,
+
+00:20:37.000 --> 00:20:45.000
+delete front and make uh front equal to
+next and so on. So, basically clear,
+
+00:20:46.000 --> 00:20:50.000
+we're going to do uh a loop. Why do we
+need a loop? Because I want to repeat
+
+00:20:50.000 --> 00:20:58.000
+the process of deleting the nodes one by
+one. Okay, how many times the size
+
+00:20:58.000 --> 00:21:02.000
+number of element like this node contains
+four element then I need to
+
+00:21:02.000 --> 00:21:07.000
+repeat the operation of delete four times.
+Okay, so the front pointer is
+
+00:21:07.000 --> 00:21:12.000
+basically now pointing to a node. I'm I'm
+going to repeat the deletion process
+
+00:21:12.000 --> 00:21:17.000
+until front is equal to null. Which means
+I'm going to repeat until no more
+
+00:21:17.000 --> 00:21:25.000
+nodes uh no more node exist in this linked
+list. So simply inside of this loop I'm
+
+00:21:25.000 --> 00:21:30.000
+going to generate a pointer. Let's call it
+next. And next is always pointing to
+
+00:21:30.000 --> 00:21:36.000
+front arrow next. Why do we need next?
+Next is a helping pointer. It will hold
+
+00:21:36.000 --> 00:21:40.000
+the remaining of the linked list. We don't
+want to lose the the remaining of the
+
+00:21:40.000 --> 00:21:46.000
+linked list. So I'm going to say next
+equal front arrow next delete front by
+
+00:21:46.000 --> 00:21:52.000
+deleting front. Then I'm going to lose
+this node. And when I lose this node,
+
+00:21:52.000 --> 00:21:58.000
+I'm going to lose the address of the next
+node. But luckily I already created
+
+00:21:58.000 --> 00:22:02.000
+a pointer called next. And next is
+pointing
+
+00:22:02.000 --> 00:22:10.000
+to this node which contains minus3. So um
+which in turn like here it's holding
+
+00:22:10.000 --> 00:22:15.000
+the remaining of the linked list. So
+delete front and then front equal next.
+
+00:22:15.000 --> 00:22:21.000
+Then we're going to repeat this process.
+So basically three steps in each
+
+00:22:21.000 --> 00:22:27.000
+iteration. Next equal front next delete
+front. then
+
+00:22:27.000 --> 00:22:33.000
+front equal next and so on until front is
+equal to null. When front is equal to
+
+00:22:33.000 --> 00:22:38.000
+null, it means that we have deleted all
+the notes in the linked list and front is
+
+00:22:38.000 --> 00:22:43.000
+now equal to null. Then I'm going to put
+back to null by saying back is equal to
+
+00:22:43.000 --> 00:22:51.000
+null and size is equal to. So basically we
+have destructed this linked list by
+
+00:22:51.000 --> 00:22:56.000
+deleting each node one by one. And
+basically it's like repeating the
+
+00:22:56.000 --> 00:23:02.000
+process of delete front. If you remember
+delete front, we are repeating the
+
+00:23:02.000 --> 00:23:08.000
+process of delete front n amount of times
+or size amount of times. So the
+
+00:23:08.000 --> 00:23:13.000
+complexity of the clear function is big o
+of n. Now let's go to the copy
+
+00:23:13.000 --> 00:23:20.000
+constructor. The copy constructor is I
+mean if you remember the default
+
+00:23:20.000 --> 00:23:26.000
+constructor of any linked list is whenever
+you say okay of type linked list I'm
+
+00:23:26.000 --> 00:23:32.000
+going to create let's say that list one is
+a linked list of type integer. So the
+
+00:23:32.000 --> 00:23:37.000
+default this will trigger the default
+constructor which will create this
+
+00:23:37.000 --> 00:23:43.000
+object which is called list one and list
+one the front is equal to null the back
+
+00:23:43.000 --> 00:23:47.000
+is equal to null and the size is equal to
+zero and it doesn't have any nodes
+
+00:23:47.000 --> 00:23:55.000
+yet. Now we can also create uh a linked
+list and make it as a copy of another
+
+00:23:56.000 --> 00:24:02.000
+already created linked list. Now let's say
+that I'm going to create linked list. I'm
+
+00:24:02.000 --> 00:24:09.000
+going to call it list two and it's of type
+linked list of integer and it is
+
+00:24:09.000 --> 00:24:15.000
+going to be a copy of list one. So list
+one is already created and initialized
+
+00:24:15.000 --> 00:24:20.000
+and it might contains node like for
+example here let's assume that list one
+
+00:24:20.000 --> 00:24:25.000
+is basically this linked list that
+contains four nodes. So here I'm going
+
+00:24:25.000 --> 00:24:33.000
+to create list two which is I want it to
+be a replica of list one. So this line
+
+00:24:34.000 --> 00:24:39.000
+will trigger the copy constructor. Now the
+copy constructor will perform deep
+
+00:24:39.000 --> 00:24:44.000
+copy. It will what it's gonna do is it
+will
+
+00:24:44.000 --> 00:24:52.000
+build list two by inserting the nodes of
+list one to list two one by
+
+00:24:53.000 --> 00:25:01.000
+one. So inorder to visit or iterate
+through list one we're going to come up
+
+00:25:01.000 --> 00:25:04.000
+with a temporary pointer. Let's call it
+current.
+
+00:25:04.000 --> 00:25:11.000
+Now current is initially equal to front.
+So when current when current is equal to
+
+00:25:11.000 --> 00:25:16.000
+front then current arrow data is nine. So
+we have the data. So what we're going
+
+00:25:16.000 --> 00:25:22.000
+to do is we're going to create a node of
+type
+
+00:25:22.000 --> 00:25:28.000
+uh uh I mean we're going to create yeah a
+new node and we're going to initialize
+
+00:25:28.000 --> 00:25:35.000
+this node or insert the value n at this
+node and then we're going to insert it
+
+00:25:35.000 --> 00:25:40.000
+into list one. sorry into list two. Then
+we're going to
+
+00:25:40.000 --> 00:25:45.000
+repeat this process. Then the current
+pointer will move to the next node of
+
+00:25:45.000 --> 00:25:51.000
+the other which is contains three. Now
+current arrow data is three. So what
+
+00:25:51.000 --> 00:25:57.000
+we're going to do is we're going to create
+a new node. Fill it fill the data
+
+00:25:57.000 --> 00:26:05.000
+with three and then insert this new node
+to the end of list two. Then current is
+
+00:26:05.000 --> 00:26:10.000
+equal to current arrow. next meaning that
+current is now pointing to
+
+00:26:10.000 --> 00:26:18.000
+this node that contains five. It's we're
+going to extract the value five and then
+
+00:26:18.000 --> 00:26:24.000
+we will create a new node and the value of
+this new node is equal
+
+00:26:24.000 --> 00:26:31.000
+to five. Then insert this new node to the
+end of list two and so on. So this
+
+00:26:31.000 --> 00:26:39.000
+is basically the deep copy that the copy
+constructor will perform. So uh for so
+
+00:26:39.000 --> 00:26:45.000
+for the copy constructor assume that this
+is the other which is
+
+00:26:45.000 --> 00:26:52.000
+list one. So initially what uh the copy
+constructor will do it will create list
+
+00:26:52.000 --> 00:26:57.000
+two with front equal null back equal null
+and size equal zero. So this this
+
+00:26:57.000 --> 00:27:03.000
+is the initial initial view of list two.
+But I want list two to be a copy of list
+
+00:27:03.000 --> 00:27:09.000
+one. So what I'm going to do is for
+current equal other front. So I'm going
+
+00:27:09.000 --> 00:27:14.000
+to create a new pointer which is called
+current. And initially it's pointing to
+
+00:27:14.000 --> 00:27:22.000
+the front of the other linked list which
+is list one. Okay. Now what I'm going to
+
+00:27:22.000 --> 00:27:30.000
+do is push back current arrow data. Push
+back is a function that is simply insert
+
+00:27:30.000 --> 00:27:37.000
+this newly created node okay to the end of
+the list linked list two. So bushback
+
+00:27:37.000 --> 00:27:43.000
+will create a new node insert current
+arrow data which is basically nine into
+
+00:27:43.000 --> 00:27:50.000
+this new node and add it to the end of
+list two. Now the next step is I'm going
+
+00:27:50.000 --> 00:27:57.000
+to say okay current equal current array
+next. So current will be at node number
+
+00:27:57.000 --> 00:28:02.000
+uh or the next node. Then I'm going to say
+push back current
+
+00:28:02.000 --> 00:28:09.000
+arrow data. Push back means insert at the
+end current arrow data. So current
+
+00:28:09.000 --> 00:28:14.000
+arrow data is three. The operating I mean
+the function push back will create
+
+00:28:14.000 --> 00:28:20.000
+a new node. add three to the value of this
+new node and then insert this new
+
+00:28:20.000 --> 00:28:28.000
+node at the end of list two. The same
+thing will be done to uh node number
+
+00:28:28.000 --> 00:28:32.000
+three here. Current is now pointing to
+this node because I said current equal
+
+00:28:32.000 --> 00:28:37.000
+current arrow next and since we have not
+reached the null
+
+00:28:37.000 --> 00:28:42.000
+pointer push back current arrow data so
+basically it's going to call push back
+
+00:28:42.000 --> 00:28:49.000
+of five. Now the bushfac function will
+create a new node put five in this uh as
+
+00:28:49.000 --> 00:28:56.000
+a value of this new node and add this node
+to the end of list two. The same
+
+00:28:56.000 --> 00:29:02.000
+will happen to when current is equal to
+current arrow next. Okay, we're going to
+
+00:29:02.000 --> 00:29:07.000
+say push back current arrow data. So it
+means push back seven. Push back will
+
+00:29:07.000 --> 00:29:12.000
+create a new node. It will add seven to
+the value and it will insert this node
+
+00:29:12.000 --> 00:29:17.000
+to the end of list two. Then current equal
+current or next here current will
+
+00:29:17.000 --> 00:29:23.000
+be pointing to null then we're going to
+stop. So basically what we have done is
+
+00:29:23.000 --> 00:29:29.000
+the copy constructor will make an
+iteration will perform a deep copy and
+
+00:29:29.000 --> 00:29:34.000
+inorder to perform a deep copy it will
+make an iteration that will traverse
+
+00:29:34.000 --> 00:29:39.000
+each node starting from the first node
+until the last node it will traverse
+
+00:29:39.000 --> 00:29:46.000
+each node and perform copy of this node or
+basically
+
+00:29:46.000 --> 00:29:53.000
+it will insert the data of the other node
+into
+
+00:29:53.000 --> 00:29:59.000
+uh uh I mean yeah it will insert
+
+00:29:59.000 --> 00:30:07.000
+uh a new node that contains the data of
+the other node at the end of this node.
+
+00:30:07.000 --> 00:30:13.000
+Okay I mean of this linked list. Okay so
+basically this is the copy
+
+00:30:13.000 --> 00:30:18.000
+constructor. What is the complexity of the
+copy constructor? big O of N where N
+
+00:30:18.000 --> 00:30:26.000
+is the size of the linked list. Now at the
+end we will have both this linked list and
+
+00:30:26.000 --> 00:30:32.000
+the other linked list are equal by
+performing deep copy.
+
+00:30:32.000 --> 00:30:36.000
+Now let's move to the copy assignment
+
+00:30:36.000 --> 00:30:42.000
+operator. Now the copy assignment operator
+is basically somehow similar to
+
+00:30:42.000 --> 00:30:48.000
+the copy constructor except now what if in
+the future I said list
+
+00:30:48.000 --> 00:30:54.000
+two is equal to list one or list one is
+equal to list two. Now both list one and
+
+00:30:54.000 --> 00:30:58.000
+list two are already created and
+initialized and they contains they
+
+00:30:58.000 --> 00:31:04.000
+contain their own data. So if I say list
+two is equal to list one, it will
+
+00:31:04.000 --> 00:31:10.000
+trigger the copy assignment operator which
+is basically overloading the equal
+
+00:31:10.000 --> 00:31:18.000
+uh sign. Now inorder to perform this
+operation, the copy assignment operator
+
+00:31:18.000 --> 00:31:24.000
+will go through basically two steps. The
+first step I mean let's
+
+00:31:24.000 --> 00:31:29.000
+assume that I want list two to be equal to
+list one. The first step is that I'm
+
+00:31:29.000 --> 00:31:36.000
+going to go ahead and perform clear on
+list two. I mean put list two back to
+
+00:31:36.000 --> 00:31:43.000
+its initial form where front equal null,
+back equal null and size equal to zero.
+
+00:31:43.000 --> 00:31:50.000
+Okay. Now list two might have like several
+nodes. So we're going to clear
+
+00:31:50.000 --> 00:31:55.000
+the space occupied by list two and put it
+back to its initial form. Why is
+
+00:31:55.000 --> 00:32:02.000
+that? because now I'm ready to accept all
+the values from list one. Now in
+
+00:32:02.000 --> 00:32:07.000
+order to accept all the values from list
+one and make list two is equivalent to
+
+00:32:07.000 --> 00:32:13.000
+list one, first we're going to do clear
+and then we're going to go to every node
+
+00:32:13.000 --> 00:32:20.000
+of list one by one and add this node to
+the end of list two.
+
+00:32:20.000 --> 00:32:28.000
+Now before this process we need to make
+sure that this does not equal other. I
+
+00:32:28.000 --> 00:32:33.000
+mean what if I said list two equal to list
+two or list one is equal to list
+
+00:32:33.000 --> 00:32:39.000
+one. We need to avoid self assignment
+because the procedure of the copy
+
+00:32:39.000 --> 00:32:47.000
+constructor is first clear the space uh
+which is held by the left side uh
+
+00:32:47.000 --> 00:32:55.000
+variable and then start copying the
+elements from the right one to the left.
+
+00:32:55.000 --> 00:33:00.000
+Now imagine that I said list two is equal
+to list two. In this case, it's
+
+00:33:00.000 --> 00:33:05.000
+going to clear list two and when it starts
+to copy the elements from list
+
+00:33:05.000 --> 00:33:11.000
+two to itself, it's going to like lost the
+data. So to avoid data loss, what we
+
+00:33:11.000 --> 00:33:19.000
+need to do is first ask this question. If
+this is not equal to other, then
+
+00:33:19.000 --> 00:33:24.000
+we're going to go ahead and perform the
+clearing and the copying process.
+
+00:33:24.000 --> 00:33:29.000
+If this is equal to other, we're not going
+to do anything. will just return
+
+00:33:29.000 --> 00:33:34.000
+this. So this is to avoid self assignment.
+
+00:33:34.000 --> 00:33:40.000
+Now so if list if uh it happens that list
+two is equal to list two here the
+
+00:33:40.000 --> 00:33:44.000
+cob constructor will not perform anything
+at all or list one is equal to
+
+00:33:44.000 --> 00:33:48.000
+list one. It will not do anything at all.
+Now if I say list two is equal to
+
+00:33:48.000 --> 00:33:54.000
+list one it means that I'm going to clear
+the space held by
+
+00:33:54.000 --> 00:33:58.000
+list two because this is the one that's
+going to be affected.
+
+00:33:58.000 --> 00:34:05.000
+Okay. Now, list one is considered as the
+other. Okay. Now, I'm going to go
+
+00:34:05.000 --> 00:34:10.000
+through each node of list one starting
+from the first node until the last node
+
+00:34:10.000 --> 00:34:16.000
+and insert a copy of this node to list
+one. Okay.
+
+00:34:16.000 --> 00:34:23.000
+So, and we're going to do that similar to
+the uh copy constructor by the help
+
+00:34:23.000 --> 00:34:27.000
+of a pointer. Let's call it current.
+current start from the front of the
+
+00:34:27.000 --> 00:34:34.000
+other from other dotfront move all the way
+until uh the null okay
+
+00:34:34.000 --> 00:34:41.000
+until the end of the other and then the
+step is current equal current next and
+
+00:34:41.000 --> 00:34:46.000
+the process is push back current arrow
+data meaning that I'm going to take copy
+
+00:34:46.000 --> 00:34:52.000
+of this node and insert it to the end of
+the list how do I take copy of this node
+
+00:34:52.000 --> 00:34:59.000
+I'm going to extract the data of the other
+okay of the other node and
+
+00:34:59.000 --> 00:35:07.000
+then create a new node. Insert the data in
+this new node and insert
+
+00:35:07.000 --> 00:35:12.000
+this new node to the end of the linked
+list. Push back here here means insert
+
+00:35:12.000 --> 00:35:19.000
+end. What is the complexity of uh the uh
+copy assignment operator or overloading
+
+00:35:19.000 --> 00:35:26.000
+the uh assignments operator? It's equal to
+O of N where N is the size of the
+
+00:35:26.000 --> 00:35:30.000
+linked list. Why is that? Because we are
+using the clear function and the clear
+
+00:35:30.000 --> 00:35:37.000
+function is the complexity of the cre is
+equal to to the size of list two.
+
+00:35:37.000 --> 00:35:45.000
+Then we need uh an iteration uh and this
+iteration is equivalent to
+
+00:35:45.000 --> 00:35:50.000
+the size of list one because we're going
+to visit each node of list one and
+
+00:35:50.000 --> 00:35:58.000
+insert it to the end of list two. Now in
+addition to the so uh we are done
+
+00:35:59.000 --> 00:36:06.000
+with the destructor copy constructor and
+copy assignment operator. Now we might
+
+00:36:06.000 --> 00:36:14.000
+have uh a a certain function like size. So
+size simply it will access the data
+
+00:36:14.000 --> 00:36:19.000
+member which is equal size and return the
+value of the size which I mean the
+
+00:36:19.000 --> 00:36:24.000
+value of size is uh equivalent to the
+number of elements or the number of
+
+00:36:24.000 --> 00:36:29.000
+nodes in the linked list. Empty is a
+boolean function that will access the
+
+00:36:29.000 --> 00:36:36.000
+size and it will return true if size is
+equivalent to zero. And both operations
+
+00:36:36.000 --> 00:36:42.000
+cost O of one because it's simply going to
+access the data member size. There's
+
+00:36:42.000 --> 00:36:48.000
+no iterations, no function calls at all.
+Now let's go
+
+00:36:48.000 --> 00:36:53.000
+back to the basic functions. As I said
+earlier
+
+00:36:53.000 --> 00:36:58.000
+in the previous part of linked list we
+have uh we went through the algorithms
+
+00:36:58.000 --> 00:37:03.000
+the steps of inserting whether insert at
+first at last in between. Now we're
+
+00:37:03.000 --> 00:37:09.000
+going to deal I mean we're going to see
+how the function is performed using C++.
+
+00:37:09.000 --> 00:37:17.000
+So we're going to do push back which is
+basically insert a new element at the
+
+00:37:17.000 --> 00:37:23.000
+end of the linked list. Okay, let's start
+by push back. Now, whenever you have
+
+00:37:23.000 --> 00:37:27.000
+insert the basic operation that you're
+going to
+
+00:37:27.000 --> 00:37:32.000
+start with is to come up with a new node.
+Okay, we're going to use the
+
+00:37:32.000 --> 00:37:40.000
+operator new and new means I need to
+allocate a new space for of size node.
+
+00:37:40.000 --> 00:37:46.000
+Okay, and I'm going to put send the value.
+So here push back and uh it takes
+
+00:37:46.000 --> 00:37:52.000
+a value as a parameter and the value is of
+type let's say let's assume that our
+
+00:37:52.000 --> 00:37:57.000
+linked list the contents of the linked list is
+of type uh integers then the value is
+
+00:37:57.000 --> 00:38:03.000
+going to be of type integer. First I'm
+going to say new node of this value. So
+
+00:38:03.000 --> 00:38:09.000
+basically the operating the storage
+allocator or the system will create
+
+00:38:09.000 --> 00:38:14.000
+a space of size node and it will insert
+the value in the data
+
+00:38:14.000 --> 00:38:19.000
+part and because I did not provide the
+next part by default the next of this
+
+00:38:19.000 --> 00:38:25.000
+node is going to be null and the address
+of this new node will be saved inside
+
+00:38:25.000 --> 00:38:32.000
+the pointer which is called nn. So
+basically this is what happened. n
+
+00:38:32.000 --> 00:38:37.000
+contains the address of this new node. Now
+we need to attach this new node to
+
+00:38:37.000 --> 00:38:45.000
+the end of the linked list. Okay. Now what
+if if you look at this figure the the
+
+00:38:45.000 --> 00:38:51.000
+figure under the the algorithm or the
+function. What if the linked list was
+
+00:38:51.000 --> 00:38:56.000
+already empty linked list? Okay. If the
+linked list is empty meaning that the
+
+00:38:56.000 --> 00:39:00.000
+front is equal to null, the back is equal
+to null and the size is equal to
+
+00:39:00.000 --> 00:39:06.000
+zero. Simply front equal back equal new
+node. Meaning that this new node I'm
+
+00:39:06.000 --> 00:39:12.000
+going to make the back point to this new
+node and the front also point to this
+
+00:39:12.000 --> 00:39:20.000
+new node. So front equal back equal new
+node and at the end size plus so the
+
+00:39:20.000 --> 00:39:24.000
+size will be one. Now what if it is not
+empty? Then we're going to go to the
+
+00:39:24.000 --> 00:39:30.000
+else part. Now we have our new node with
+value and
+
+00:39:30.000 --> 00:39:35.000
+next is equal to null. We need to attach
+it to the end of our linked list. So
+
+00:39:35.000 --> 00:39:40.000
+simply whenever we need to attach the new
+node to the end of linked list, we
+
+00:39:40.000 --> 00:39:44.000
+only deal with the back pointer. So simply
+by saying back aron next equal
+
+00:39:44.000 --> 00:39:49.000
+new node. So back aron next usually uh
+points to null. Now I'm going to make it
+
+00:39:49.000 --> 00:39:57.000
+point to this new node. And I have to make
+the back pointer jump and point to
+
+00:39:57.000 --> 00:40:03.000
+this new newly inserted node because the
+back pointer must always point to the
+
+00:40:03.000 --> 00:40:10.000
+last node by saying back equal n. And of
+course we have to increment the
+
+00:40:10.000 --> 00:40:18.000
+size by one. Now let's go to push front.
+Now push front means
+
+00:40:20.000 --> 00:40:26.000
+I want to insert a certain value at the
+beginning of the
+
+00:40:26.000 --> 00:40:32.000
+linked list. So it as push back it will
+take a value as a parameter and it will
+
+00:40:32.000 --> 00:40:37.000
+simply does not return anything. It will
+affect directly the linked list. Now
+
+00:40:37.000 --> 00:40:42.000
+because it's an insert operation the basic
+step is to generate or create a
+
+00:40:42.000 --> 00:40:47.000
+new node. So first I'm going to create the
+storage allocator will create a new
+
+00:40:47.000 --> 00:40:53.000
+node with the value and the next of this
+new node I want it to be the front. So
+
+00:40:53.000 --> 00:41:00.000
+we have this new node where the address of
+this new node is in is saved in the
+
+00:41:00.000 --> 00:41:05.000
+pointer n the value is whatever value I
+have
+
+00:41:05.000 --> 00:41:13.000
+inserted and the next is equal to front.
+Now inorder to make sure that the front
+
+00:41:13.000 --> 00:41:19.000
+pointer always point to the front node, I
+just need to say okay front equal new
+
+00:41:19.000 --> 00:41:26.000
+node. So I'm going to make the front point
+to the new node. Now what if
+
+00:41:26.000 --> 00:41:32.000
+this linked list was already empty linked
+list? So basically I already generated
+
+00:41:32.000 --> 00:41:38.000
+this new node and I make the front
+pointing to this point to this node.
+
+00:41:38.000 --> 00:41:45.000
+Now if it is empty I simply I'm going to
+simply say okay back equal new node. So
+
+00:41:45.000 --> 00:41:49.000
+make the back pointer point to this new
+node. So as you can see whenever you
+
+00:41:49.000 --> 00:41:55.000
+want to insert any node or any value at
+the end of the linked list you only deal
+
+00:41:55.000 --> 00:42:02.000
+with the back pointer unless this linked
+list was already empty. In
+
+00:42:02.000 --> 00:42:09.000
+this case then you you have to make front
+equal back equal new node. And
+
+00:42:09.000 --> 00:42:15.000
+whenever you want to insert a new node at
+the beginning of the linked list, you
+
+00:42:15.000 --> 00:42:21.000
+only deal with the front pointer unless
+this linked list was already empty. In
+
+00:42:21.000 --> 00:42:26.000
+this case, you're going to make front
+equal null and equal I mean you're going
+
+00:42:26.000 --> 00:42:32.000
+to make um front equal new node and back
+equal new node as well. And of course
+
+00:42:32.000 --> 00:42:38.000
+the size is plus+. Now let's go to a
+function which is called pop back. It
+
+00:42:38.000 --> 00:42:43.000
+means I want to delete the last node. Now
+
+00:42:43.000 --> 00:42:51.000
+deleting the last node is a bit not easy
+or tricky. Why is that? Because now in
+
+00:42:51.000 --> 00:42:56.000
+order to delete the last node, it means I
+want to delete the node that where the
+
+00:42:56.000 --> 00:43:03.000
+back pointer is pointing to. Now I need to
+delete this node. But I don't want to
+
+00:43:03.000 --> 00:43:08.000
+lose the back pointer. I want after
+deleting this node to make the back
+
+00:43:08.000 --> 00:43:15.000
+pointer point to the node directly before
+or previous previous to the
+
+00:43:15.000 --> 00:43:20.000
+deleted node. Now we know that in singly
+linked list we always move back forward.
+
+00:43:20.000 --> 00:43:25.000
+We cannot move backward. I mean there is
+no way I can say back equal back out of
+
+00:43:25.000 --> 00:43:33.000
+preface. I cannot jump backward. I only
+can jump forward. So inorder to be able
+
+00:43:33.000 --> 00:43:39.000
+to delete The last node we need to have a
+pointer
+
+00:43:39.000 --> 00:43:46.000
+that is pointing to the node directly
+previous to the back node. I mean in
+
+00:43:46.000 --> 00:43:50.000
+general if you want to remove any node you
+have to have a pointer that is
+
+00:43:50.000 --> 00:43:57.000
+pointing directly previous to the deleted
+node. And in this case we need
+
+00:43:57.000 --> 00:44:01.000
+to delete the last node. So we have to
+have a pointer pointing to the node
+
+00:44:01.000 --> 00:44:08.000
+directly before the vac. How are we going
+to do that? By making an
+
+00:44:08.000 --> 00:44:12.000
+iteration. Come up with a temporary
+pointer. Let's call it temp. And make an
+
+00:44:12.000 --> 00:44:17.000
+iteration. Temp is initially equal front.
+Then we're going to make the temp
+
+00:44:17.000 --> 00:44:23.000
+jump from node to node until temp. Arrow.
+Next is equal to back. Then we're
+
+00:44:23.000 --> 00:44:30.000
+going to stop inorder to make sure that we
+know the address of the node that is
+
+00:44:30.000 --> 00:44:35.000
+directly previous to the back node. Why
+this is important? Because after I
+
+00:44:35.000 --> 00:44:42.000
+delete the back node or the last node, I
+need the back pointer to move to move
+
+00:44:42.000 --> 00:44:48.000
+backward and point to the node that is
+pointed to by temp.
+
+00:44:48.000 --> 00:44:54.000
+Now, so in general, the first step of pop
+pop
+
+00:44:54.000 --> 00:44:59.000
+certainly means remove or delete. Pop back
+means I want to remove the last
+
+00:44:59.000 --> 00:45:05.000
+node. Now the first step or the first
+thing before removing any node is to
+
+00:45:05.000 --> 00:45:11.000
+make sure that the node is I mean the
+linked list is not empty
+
+00:45:11.000 --> 00:45:14.000
+because we we cannot remove from an empty
+linked list. So first we're going to
+
+00:45:14.000 --> 00:45:19.000
+say if empty I mean if the linked list is
+empty then
+
+00:45:19.000 --> 00:45:26.000
+directly I'm going to throw an underflow
+exception or error and say it's an empty
+
+00:45:26.000 --> 00:45:30.000
+list and then jump out of the the whole
+function.
+
+00:45:30.000 --> 00:45:36.000
+else is the does the linked list has only
+one
+
+00:45:36.000 --> 00:45:41.000
+node? I mean look at the first figure.
+This is the view of a linked list with
+
+00:45:41.000 --> 00:45:46.000
+only one node. If the linked list has only
+one node, then we do not have to do an
+
+00:45:46.000 --> 00:45:50.000
+iteration. We do not have to keep
+anything. We're going to remove this
+
+00:45:50.000 --> 00:45:58.000
+node or delete this node and make front
+and back equal to null. So simply if
+
+00:45:58.000 --> 00:46:04.000
+front equal to back which means that I
+mean the only case when front is equal
+
+00:46:04.000 --> 00:46:09.000
+to back is when the linked list contains
+only one node then delete
+
+00:46:09.000 --> 00:46:13.000
+front. So we're going to delete front. We
+can say delete front or delete back
+
+00:46:13.000 --> 00:46:19.000
+and then we're going to say front equal
+back equal null pointer and at the end
+
+00:46:19.000 --> 00:46:25.000
+size minus minus which is going to be
+zero. Now else
+
+00:46:25.000 --> 00:46:31.000
+meaning that linked list is not empty.
+Front is not equal to back. We're we're
+
+00:46:31.000 --> 00:46:37.000
+going to do else. Else meaning that we
+have a linked list which contains list of
+
+00:46:37.000 --> 00:46:43.000
+elements and we need to remove the last
+element. So inorder to do that we're
+
+00:46:43.000 --> 00:46:46.000
+going to come up with a temporary pointer.
+Let's call it temp. The initial
+
+00:46:46.000 --> 00:46:52.000
+value of temp is equal to front. And then
+we're going to make temp jump
+
+00:46:52.000 --> 00:46:57.000
+from node to node by saying temp equal
+temp arrow next.
+
+00:46:57.000 --> 00:47:03.000
+And we're going to stop this iteration
+when temp arrow next is equal to back.
+
+00:47:03.000 --> 00:47:08.000
+So we're going to make temp jump from node
+to node by saying temp equal temp
+
+00:47:08.000 --> 00:47:14.000
+arrow next. Temp equal temp arrow next
+until temp arrow next is equal to back.
+
+00:47:14.000 --> 00:47:18.000
+Then we are sure making sure that temp is
+pointing directly to the node
+
+00:47:18.000 --> 00:47:25.000
+previous to the back node. And then here I
+can safely say delete back which will
+
+00:47:25.000 --> 00:47:30.000
+delete this node. And I want to make sure
+that the back pointer goes back and
+
+00:47:30.000 --> 00:47:35.000
+point to the last node by saying back
+equal temp. And I want to make sure that
+
+00:47:35.000 --> 00:47:41.000
+back arrow next is equal to null and size
+minus minus. What is the complexity
+
+00:47:41.000 --> 00:47:47.000
+of this uh operation? The complexity is O
+of N. Why do we need why is it O of N
+
+00:47:47.000 --> 00:47:52.000
+where N is the size of the linked list?
+Because in before performing the actual
+
+00:47:52.000 --> 00:47:59.000
+delete operation, we have to make an
+iteration that iterates through
+
+00:47:59.000 --> 00:48:04.000
+every nodes of the linked list inorder to
+reach the node directly before the last
+
+00:48:04.000 --> 00:48:09.000
+node. Now pop front means I want to remove
+the
+
+00:48:09.000 --> 00:48:16.000
+front node. Okay? Or the front element. I
+mean when I say front element,
+
+00:48:16.000 --> 00:48:20.000
+if I want to remove the front element, I
+have to remove the node that is holding
+
+00:48:20.000 --> 00:48:27.000
+this front element. Okay. So as I uh as I
+say always whenever you want to remove
+
+00:48:27.000 --> 00:48:33.000
+the first step is to inquire about the
+linked list whether it is empty or not. If
+
+00:48:33.000 --> 00:48:38.000
+it is empty then we're going to throw an
+exception
+
+00:48:38.000 --> 00:48:42.000
+empty list. else if it is not empty we're
+going to go through the steps of
+
+00:48:42.000 --> 00:48:48.000
+removal. So whenever I want to insert we
+do not check about uh we do not uh throw
+
+00:48:48.000 --> 00:48:55.000
+an exception for emptiness. Okay. But if
+you want to make remove or delete we
+
+00:48:55.000 --> 00:49:00.000
+have to check if it is empty or not. Now
+the process of removing the first node
+
+00:49:00.000 --> 00:49:05.000
+is simple and easy. We have to come up
+with a temporary pointer. Now we need to
+
+00:49:05.000 --> 00:49:11.000
+remove the front node. So if we want to
+remove the front node now as you can see
+
+00:49:11.000 --> 00:49:16.000
+the next of the front node is holding the
+remaining of the linked list. I want
+
+00:49:16.000 --> 00:49:22.000
+to make sure that I can remove the front
+node without losing the rest of the rink
+
+00:49:22.000 --> 00:49:27.000
+list. Okay. So I'm going to come up with a
+temporary pointer which is equal to
+
+00:49:27.000 --> 00:49:33.000
+front. Okay. Because this temporary
+pointer will help remove this node. Then
+
+00:49:33.000 --> 00:49:36.000
+I'm going to say front equal front arrow.
+Next making the front point to
+
+00:49:36.000 --> 00:49:43.000
+the next node. Now it is safe to remove
+this node by saying
+
+00:49:43.000 --> 00:49:49.000
+delete temp. Okay. Now before deleting
+this node
+
+00:49:49.000 --> 00:49:55.000
+if what if I'm trying to delete the first
+node of a linked list that contains
+
+00:49:55.000 --> 00:50:03.000
+only one node. Okay. Then the steps are
+correct only that. Okay. Since I'm
+
+00:50:03.000 --> 00:50:08.000
+deleting uh the front node, I already said
+front equal front error next. So
+
+00:50:08.000 --> 00:50:14.000
+front is now equal to null. I need also to
+make the back equal to null. Okay.
+
+00:50:14.000 --> 00:50:20.000
+And then I can uh always delete temp. And
+of course size minus minus. What is
+
+00:50:20.000 --> 00:50:26.000
+the complexity of this uh procedure? Big O
+of one because there is no iteration.
+
+00:50:26.000 --> 00:50:33.000
+the from the front pointer was like a uh
+we know that we need to remove the front
+
+00:50:33.000 --> 00:50:41.000
+node. So removing the front node will not
+cost uh uh other than uh I mean O of
+
+00:50:41.000 --> 00:50:48.000
+one. Now what if I ask you to insert at a
+specific location? For example, insert
+
+00:50:48.000 --> 00:50:53.000
+at two. It means I want to insert a new
+node and I want this new node to be at
+
+00:50:53.000 --> 00:50:59.000
+location two. Now if you remember in
+vectors or in arrays if I say insert at
+
+00:50:59.000 --> 00:51:07.000
+two what's the process is to go to this
+location shift all the elements forward
+
+00:51:07.000 --> 00:51:12.000
+to make room for uh for this newly
+inserted element and then insert this
+
+00:51:12.000 --> 00:51:17.000
+element at location two for example. Now
+in the linked list we do not have to do
+
+00:51:17.000 --> 00:51:25.000
+any shifting. We just need to reach this
+location. Okay. Now
+
+00:51:26.000 --> 00:51:33.000
+uh as I said mentioned earlier uh in
+linked list it's by default sequentially
+
+00:51:33.000 --> 00:51:39.000
+it does not provide direct access. So if I
+ask you to move to node number two you
+
+00:51:39.000 --> 00:51:45.000
+have to go inorder to reach node number
+two you have to go to number node number
+
+00:51:45.000 --> 00:51:51.000
+zero then node number one then reach node
+number two. So what we're going to
+
+00:51:51.000 --> 00:51:59.000
+do here for the insert part is first we
+need to know what is the location. Then
+
+00:51:59.000 --> 00:52:05.000
+we need to move I mean perform an
+iteration
+
+00:52:05.000 --> 00:52:12.000
+move to the node previous to the to this
+location then perform the insertion. So
+
+00:52:12.000 --> 00:52:19.000
+let's go through the function one by one.
+Now insert at will accept a value
+
+00:52:19.000 --> 00:52:25.000
+and the index. It means I want you at this
+location to insert this value. So
+
+00:52:25.000 --> 00:52:29.000
+first what I'm going to do is I'm going to
+ask I'm going to check for the index.
+
+00:52:29.000 --> 00:52:35.000
+The index should be between zero and size.
+If it is less than zero or if it
+
+00:52:35.000 --> 00:52:41.000
+is greater than size then I'm going to
+throw an out of range exception. Other
+
+00:52:41.000 --> 00:52:47.000
+than that we're going to go ahead and
+continue. Now before moving to any
+
+00:52:47.000 --> 00:52:51.000
+iterations we're going to ask if index is
+equal to
+
+00:52:51.000 --> 00:52:57.000
+zero it's it's like when the index is
+equal to zero it's equivalent to insert
+
+00:52:57.000 --> 00:53:05.000
+first. So just go ahead and call the
+function push front. Now if index is
+
+00:53:05.000 --> 00:53:10.000
+equal to size then it's equivalent to
+insert last. Then just call the function
+
+00:53:10.000 --> 00:53:18.000
+push back. Now what if the index is not
+zero and the index is not uh size
+
+00:53:19.000 --> 00:53:25.000
+then it's any number in between. So the
+procedure is what we're going to do is
+
+00:53:25.000 --> 00:53:30.000
+we're going to come up with a pointer
+let's call it previous and previous is
+
+00:53:30.000 --> 00:53:36.000
+equal to node at index minus one. Do you
+remember the function that we've been
+
+00:53:36.000 --> 00:53:42.000
+through which is called node at that we've
+discussed earlier? So node at we
+
+00:53:42.000 --> 00:53:48.000
+said that it's a private function. It's
+only accessible through the uh the
+
+00:53:48.000 --> 00:53:56.000
+functions of the linked list and simply
+node at if I provide it with an index it
+
+00:53:56.000 --> 00:54:02.000
+will make an iteration and move return the
+reference to the node at this
+
+00:54:02.000 --> 00:54:08.000
+location. So simply if I want to insert at
+
+00:54:08.000 --> 00:54:15.000
+I need inorder to insert any new node I
+need to have a pointer that is pointing
+
+00:54:15.000 --> 00:54:20.000
+to the previous location of this new node.
+If you want to in general unless
+
+00:54:20.000 --> 00:54:25.000
+this node is the first or the last. If you
+want to insert a new node you have
+
+00:54:25.000 --> 00:54:29.000
+to have a pointer pointing to the previous
+of this node. If you want to
+
+00:54:29.000 --> 00:54:33.000
+also remove any node, you have to have a
+pointer that is pointing to the previous
+
+00:54:33.000 --> 00:54:39.000
+node. Okay. So in this case, I need to
+let's say that I want to insert let's
+
+00:54:39.000 --> 00:54:45.000
+say I want to insert at two. Meaning that
+like B is at location zero, C at
+
+00:54:45.000 --> 00:54:50.000
+location one, D at location two, and A is
+at location three. Insert at two. It
+
+00:54:50.000 --> 00:54:56.000
+means that I want to insert any value and
+I want it to be after C. So it can
+
+00:54:56.000 --> 00:55:04.000
+be at two. So the process is uh previous
+is equal to node at index minus one. So
+
+00:55:04.000 --> 00:55:11.000
+I'm going to make previous point to the
+node at index one which is previous to
+
+00:55:11.000 --> 00:55:18.000
+the location that I want. And the uh then
+simply the process of insertion is
+
+00:55:18.000 --> 00:55:25.000
+that I'm going to create a new node. Here
+it says new node with the value
+
+00:55:25.000 --> 00:55:30.000
+that is provided and the next of this new
+node is equal to previous arrow
+
+00:55:30.000 --> 00:55:34.000
+next. Now
+
+00:55:34.000 --> 00:55:41.000
+so the next uh process is or the next
+instruction is make previous arrow next
+
+00:55:41.000 --> 00:55:46.000
+equal to new node. So it's like this
+statement. It's like two statement in
+
+00:55:46.000 --> 00:55:52.000
+one statement. We're going to create a new
+node with the value and the next is
+
+00:55:52.000 --> 00:55:56.000
+pointing to the previous arrow next and
+then make previous arrow next equal to a
+
+00:55:56.000 --> 00:56:01.000
+new note. What is the complexity of insert
+at? The complexity of insert at
+
+00:56:01.000 --> 00:56:08.000
+is big O in general is big O of N. Why is
+this big O of N? Is it due to the
+
+00:56:08.000 --> 00:56:14.000
+shifting like in the array? No, it's not
+due to shifting. There is no shifting at
+
+00:56:14.000 --> 00:56:21.000
+all. It's because we insert ads. It means
+that I want to go to a certain
+
+00:56:21.000 --> 00:56:27.000
+location and linked list does not provide
+direct access to any location. We have
+
+00:56:27.000 --> 00:56:35.000
+to uh I mean visit all the nodes previous
+to this location
+
+00:56:35.000 --> 00:56:39.000
+and we have this helping function node at
+and the complexity of node at is
+
+00:56:39.000 --> 00:56:46.000
+equal to big O of N. So the complexity of
+uh I mean insert at the complexity of
+
+00:56:46.000 --> 00:56:53.000
+insert at is O of N. And why is that?
+Because we have to iterate through all
+
+00:56:53.000 --> 00:56:58.000
+the elements previous to the location
+provided. I mean what if the location
+
+00:56:58.000 --> 00:57:02.000
+provided is at size minus one or size
+minus3
+
+00:57:02.000 --> 00:57:10.000
+at the worst case. So we have to visit all
+the nodes previous to this location.
+
+00:57:10.000 --> 00:57:18.000
+That's why it cost O of N. I mean if you
+remember in array in array we have to do
+
+00:57:18.000 --> 00:57:23.000
+shifting but here we do not have to do
+shifting. The insertion process by
+
+00:57:23.000 --> 00:57:30.000
+itself does not cost any uh does not cost
+more than O of one. But since you
+
+00:57:30.000 --> 00:57:36.000
+want to insert at a specific location then
+this moving to this specific
+
+00:57:36.000 --> 00:57:42.000
+location will uh make uh this procedure
+cost often. Now the other uh procedures
+
+00:57:42.000 --> 00:57:48.000
+are we have other procedures like at
+suppose that I want to provide you with
+
+00:57:48.000 --> 00:57:53.000
+a function called at like in the vector
+that uh if you provide me with an index
+
+00:57:53.000 --> 00:58:00.000
+I'm going to uh return the data uh at that
+index. So simply first we're going
+
+00:58:00.000 --> 00:58:05.000
+to throw an exception in case that the
+index is out of range. Other than that
+
+00:58:05.000 --> 00:58:12.000
+I'm going to return at I'm going to return
+node at index arrow data. It
+
+00:58:12.000 --> 00:58:17.000
+means I mean node at will return a
+reference or return a pointer that
+
+00:58:17.000 --> 00:58:25.000
+points to the node at this index. Arrow
+data will return this data. Okay. So at
+
+00:58:25.000 --> 00:58:33.000
+simply at will return the data of the
+provided index. Now front the operation
+
+00:58:33.000 --> 00:58:38.000
+front after making sure that the linked
+list is not empty other than that we're
+
+00:58:38.000 --> 00:58:43.000
+going to throw an exception it will simply
+return front arrow data and the
+
+00:58:43.000 --> 00:58:48.000
+operation back will simply return back
+arrow data. Now all of these operations
+
+00:58:48.000 --> 00:58:53.000
+first make sure that uh will throw an
+exception for front and
+
+00:58:53.000 --> 00:58:58.000
+back. It will throw an exception if the
+linked list is empty. For the at it
+
+00:58:58.000 --> 00:59:05.000
+will throw an exception of type out of
+range if uh this the provided index is
+
+00:59:05.000 --> 00:59:12.000
+uh out of range. Uh the complexity of
+these operations is O of one. Now what
+
+00:59:12.000 --> 00:59:17.000
+if we want to search for a certain element
+in the linked list? Now the
+
+00:59:17.000 --> 00:59:23.000
+searching process always require of and
+why is that? Because if we have to
+
+00:59:23.000 --> 00:59:28.000
+perform sequential search linked list is
+not like an array. It does not have
+
+00:59:28.000 --> 00:59:33.000
+index. So the only way to search is to
+perform
+
+00:59:33.000 --> 00:59:38.000
+sequential search. Okay. So we have a
+function called contains. So I provide
+
+00:59:38.000 --> 00:59:44.000
+it with a certain element and it will
+search for this element inside of the
+
+00:59:44.000 --> 00:59:47.000
+linked list. If it is found it will return
+true. Other than that it will
+
+00:59:47.000 --> 00:59:53.000
+return false. What is the process? The
+process is coming up with a pointer that
+
+00:59:53.000 --> 00:59:59.000
+is let's call it current for example. And
+current is initially equal to front.
+
+00:59:59.000 --> 01:00:02.000
+So we're going to start from the beginning
+of the linked list and we're
+
+01:00:02.000 --> 01:00:09.000
+going to move all the way until in the
+worst case the current is equal to null.
+
+01:00:09.000 --> 01:00:14.000
+Each time we're going to say if current
+arrow data is equal to element then
+
+01:00:14.000 --> 01:00:19.000
+return true. Other than that we're going
+to keep searching. When do we have to
+
+01:00:19.000 --> 01:00:25.000
+stop? We have to stop at two points.
+either if current is equal to null which
+
+01:00:25.000 --> 01:00:29.000
+means that I have already been through all
+the element in the list and I've
+
+01:00:29.000 --> 01:00:35.000
+reached the learn point or if a match is
+found then I'm going to return true. So
+
+01:00:35.000 --> 01:00:39.000
+this is an example. Let's say that I'm
+looking for seven. So current will jump
+
+01:00:39.000 --> 01:00:45.000
+from node to node and ask for a match and
+then finally reach the null value
+
+01:00:45.000 --> 01:00:49.000
+without finding a match then it will
+return false. And if we are looking for
+
+01:00:49.000 --> 01:00:56.000
+39 current will start from uh the front
+node and it will perform
+
+01:00:56.000 --> 01:01:01.000
+two jumps. It will like start from the
+front node
+
+01:01:01.000 --> 01:01:08.000
+and uh it will inquire uh is current data
+equal element. So the
+
+01:01:08.000 --> 01:01:16.000
+first comparison is uh I mean after uh two
+comparisons okay 29 is not equal to
+
+01:01:16.000 --> 01:01:24.000
+39 - 73 is not equal to 39 then finally 39
+is equal to 39 it will uh return true
+
+01:01:28.000 --> 01:01:33.000
+um okay the complexity is in the worst
+case of an because it's basically a
+
+01:01:33.000 --> 01:01:39.000
+linear search now these are I mean this is
+the complete
+
+01:01:39.000 --> 01:01:47.000
+uh code for the linked list uh data type
+along with uh certain uh I mean with a
+
+01:01:48.000 --> 01:01:56.000
+demonstration or a demo to check for uh
+the operations on the linked list.
+
+01:01:56.000 --> 01:02:03.000
+Uh next time I mean we're going to start
+studying variation of linked lists. So so
+
+01:02:03.000 --> 01:02:07.000
+far we have studied the linked list in
+general. Now we're going to study
+
+01:02:07.000 --> 01:02:11.000
+special linked list variation of linked
+list. We're going to start with stack
+
+01:02:11.000 --> 01:02:19.000
+then Q then circular Q then double linked
+list. So uh we're done today. So um hope
+
+01:02:19.000 --> 01:02:24.725
+you uh enjoy our lecture and have a good
+one. Bye everyone.

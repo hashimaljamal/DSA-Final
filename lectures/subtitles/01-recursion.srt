@@ -1,0 +1,2152 @@
+1
+00:00:08,000 --> 00:00:14,000
+Hello, my name is Dr. Ameera Jaradat. Uh,
+this is data structure and algorithms.
+
+2
+00:00:14,000 --> 00:00:18,000
+Today's topic is going to be recursion.
+So, let's start.
+
+3
+00:00:18,000 --> 00:00:24,000
+What is recursion? Recursion is a problem
+solving approach that solves a
+
+4
+00:00:24,000 --> 00:00:30,000
+problem by solving a smaller version of
+the exact same problem first.
+
+5
+00:00:30,000 --> 00:00:36,000
+Now it's a technique where the function
+calls itself
+
+6
+00:00:36,000 --> 00:00:41,000
+and when the function calls itself it's
+called recursive function.
+
+7
+00:00:41,000 --> 00:00:48,000
+Basically recursion splits the problem
+into one or more simpler version of the
+
+8
+00:00:48,000 --> 00:00:54,000
+same problem. And a bit a better way to
+understand this concept is by taking an
+
+9
+00:00:54,000 --> 00:01:01,000
+example. Let's look at this example. Now
+in this case we are trying to find
+
+10
+00:01:01,000 --> 00:01:06,000
+uh to solve the factorial problem. Now
+what is the factorial? The factorial is
+
+11
+00:01:06,000 --> 00:01:12,000
+a mathematical problem where the
+definition is uh simply the factorial of
+
+12
+00:01:12,000 --> 00:01:20,000
+1 is equal to 1 and the factorial of any
+number which is greater than one is n *
+
+13
+00:01:20,000 --> 00:01:28,000
+nus1 * nus 2 and so on until we reach 1.
+So simply for example if I want to find
+
+14
+00:01:28,000 --> 00:01:36,000
+the factorial of five it is 5 * 4 * 3 * 2
+* 1 or another in another way we can
+
+15
+00:01:37,000 --> 00:01:45,000
+say that the factorial of four is the is
+five sorry the factorial of five is 5 *
+
+16
+00:01:45,000 --> 00:01:52,000
+the factorial of four and the factorial of
+four is 4 * the factorial of three
+
+17
+00:01:52,000 --> 00:01:57,000
+and the factorial of three is 3 * the
+factorial of two the factorial of two is
+
+18
+00:01:57,000 --> 00:02:05,000
+2 * the factorial of one and finally the
+factorial of one will return one. Now a
+
+19
+00:02:06,000 --> 00:02:11,000
+simpler version or a simpler way to solve
+this problem is using simple
+
+20
+00:02:11,000 --> 00:02:18,000
+iterative approach. Okay. So for example
+this is a function called fact and it
+
+21
+00:02:18,000 --> 00:02:24,000
+takes n as a parameter. uh simply it's
+going to uh declare a
+
+22
+00:02:24,000 --> 00:02:30,000
+local variable called result and there's
+going to be an iteration from i equal to
+
+23
+00:02:30,000 --> 00:02:37,000
+two until n i ++ each time we're going to
+multiply the result by the iterator
+
+24
+00:02:37,000 --> 00:02:41,000
+i. So in the main code and then finally
+
+25
+00:02:41,000 --> 00:02:45,000
+return the result in the main program
+we're going to say for example see out
+
+26
+00:02:45,000 --> 00:02:50,000
+factorial of five. So let's trace
+factorial of five and see how does it
+
+27
+00:02:50,000 --> 00:02:54,000
+work. And again this is an a simple
+iterative
+
+28
+00:02:54,000 --> 00:03:00,000
+approach. H now let's say that uh as I
+said we
+
+29
+00:03:00,000 --> 00:03:05,000
+need to find factorial of five. So
+basically the result is simply uh
+
+30
+00:03:05,000 --> 00:03:11,000
+initialized to one. Now the iterator
+starts from two until n. So when when i
+
+31
+00:03:11,000 --> 00:03:17,000
+is equal to two the result will be result
+which is 1 multiplied by 2 which
+
+32
+00:03:17,000 --> 00:03:24,000
+is the value of the iterator. When i is
+equal to 3, the result will be
+
+33
+00:03:24,000 --> 00:03:32,000
+1 * 2 ultiplied by the the new value of
+the iterator which is 3. when I is equal
+
+34
+00:03:32,000 --> 00:03:40,000
+to 4 then the result will be 1 * 2 * 3 *
+the new iterator which is 4 and finally
+
+35
+00:03:41,000 --> 00:03:49,000
+when i is equal to n then the result will
+be 1 * 2 * 3 * 4 and finally
+
+36
+00:03:50,000 --> 00:03:58,000
+multiplied by 5. So the final value of the
+result will be 120. Okay, which is
+
+37
+00:03:58,000 --> 00:04:04,000
+so basically this algorithm correct
+algorithm or this function is produce a
+
+38
+00:04:04,000 --> 00:04:09,000
+correct value. Let's say that I want to
+find the factorial of one. So simply int
+
+39
+00:04:09,000 --> 00:04:14,000
+results equal one and this loop is not
+going to be executed and then we're
+
+40
+00:04:14,000 --> 00:04:18,000
+going to return one which is the result.
+If you want to find the factorial of
+
+41
+00:04:18,000 --> 00:04:22,000
+two, it's going to start from result
+basically is equal to one. We're going
+
+42
+00:04:22,000 --> 00:04:29,000
+to start from two until two. So this loop
+will execute only one when the
+
+43
+00:04:29,000 --> 00:04:34,000
+iterator is equal to two and the result
+the return the result will be two. So
+
+44
+00:04:34,000 --> 00:04:40,000
+basically the algorithm is correct. It
+helps uh with the correct answer. Now
+
+45
+00:04:40,000 --> 00:04:46,000
+this is a simple iterative approach. Okay.
+Now let's think of this problem
+
+46
+00:04:46,000 --> 00:04:52,000
+and try to find a recursive approach. So
+the next slide will build a recursive
+
+47
+00:04:52,000 --> 00:04:56,000
+approach or a recursive a recursive
+function. And as I said earlier, a
+
+48
+00:04:56,000 --> 00:05:03,000
+recursive function is the function that
+calls itself. So let's go back. So as
+
+49
+00:05:03,000 --> 00:05:09,000
+you can see there is a recursive pattern
+here. So simply n factorial is equal to
+
+50
+00:05:09,000 --> 00:05:15,000
+n multiplied by n minus one factorial. So
+this is the way we can make the
+
+51
+00:05:15,000 --> 00:05:21,000
+function call each time call himself. Now
+inorder to build or formalize a
+
+52
+00:05:21,000 --> 00:05:29,000
+recursive function we need to uh decide or
+we need to plan uh an important two
+
+53
+00:05:29,000 --> 00:05:34,000
+cases. Each function should have the base
+case and the recursive case. The
+
+54
+00:05:34,000 --> 00:05:40,000
+base case is the case when the function
+stops calling themselves. Okay. When the
+
+55
+00:05:40,000 --> 00:05:46,000
+function finally return a result an actual
+value not keep calling itself
+
+56
+00:05:46,000 --> 00:05:50,000
+again and again. This is the best case and
+it's very important because we have
+
+57
+00:05:50,000 --> 00:05:56,000
+to stop eventually stop and the recursive
+case is the case that include
+
+58
+00:05:56,000 --> 00:06:02,000
+the function or where the function keeps
+calling itself but with a new number or
+
+59
+00:06:02,000 --> 00:06:08,000
+with a smaller version. Okay. And usually
+when we design our recursive uh
+
+60
+00:06:08,000 --> 00:06:16,000
+function the recursive case should always
+move toward the basic case. So
+
+61
+00:06:16,000 --> 00:06:23,000
+simply as you can see this is the
+recursive function int fact of uh int n.
+
+62
+00:06:23,000 --> 00:06:31,000
+So if n is equal to one return one. So
+this is basically the base case whenever
+
+63
+00:06:31,000 --> 00:06:38,000
+you receive uh a value of one directly
+return one and stop the execution.
+
+64
+00:06:38,000 --> 00:06:43,000
+Just return one. But if you receive a
+value that is not equal to one. Now
+
+65
+00:06:43,000 --> 00:06:48,000
+assuming that uh the numbers or the input
+numbers are all uh positive
+
+66
+00:06:48,000 --> 00:06:54,000
+integer numbers. Okay. So any value which
+is greater than one return n
+
+67
+00:06:54,000 --> 00:07:00,000
+multiplied by fact of n minus one. Now
+this is the recursive case. So simply it
+
+68
+00:07:00,000 --> 00:07:06,000
+will return n whatever value we have
+received multiplied by a smaller version
+
+69
+00:07:06,000 --> 00:07:11,000
+of this number which is n minus one. So
+this is a recursive case because the
+
+70
+00:07:11,000 --> 00:07:16,000
+function calls itself the factorial
+function calls itself again but this
+
+71
+00:07:16,000 --> 00:07:23,000
+time it calls itself with n minus one and
+we're going to keep calling
+
+72
+00:07:23,000 --> 00:07:30,000
+ourself until we move to the one. Now
+let's trace this function and see how
+
+73
+00:07:30,000 --> 00:07:35,000
+this function works. Let's do a
+visualization of what will actually
+
+74
+00:07:35,000 --> 00:07:41,000
+happen inside of the memory. Okay, so
+let's say that we have a main function
+
+75
+00:07:41,000 --> 00:07:46,000
+and the main function uh see out fact of
+five. Now what will happen is that
+
+76
+00:07:46,000 --> 00:07:52,000
+whenever a function is called the
+operating system will go to the stack
+
+77
+00:07:52,000 --> 00:07:58,000
+section. Now this is a C++ program which
+is like when we execute this program it
+
+78
+00:07:58,000 --> 00:08:03,000
+is considered a process and the process
+has if you remember stack section he
+
+79
+00:08:03,000 --> 00:08:08,000
+section code section data section etc etc.
+Now the stack section is devoted
+
+80
+00:08:08,000 --> 00:08:15,000
+for the local variables local functions.
+So whenever we call a function the
+
+81
+00:08:15,000 --> 00:08:21,000
+operating system will build a memory image
+designated for this function. This
+
+82
+00:08:21,000 --> 00:08:25,000
+memory image contains the code of the
+function the local variable of the
+
+83
+00:08:25,000 --> 00:08:29,000
+function and the return the value that
+it's going to be returned by this
+
+84
+00:08:29,000 --> 00:08:34,000
+function. So when we call factorial of
+five the operating system will build
+
+85
+00:08:34,000 --> 00:08:41,000
+this memory image in the stack in the
+stack section this memory image for the
+
+86
+00:08:41,000 --> 00:08:49,000
+factorial and n is equal to 5. So the
+local variable n is equal to five. Now
+
+87
+00:08:49,000 --> 00:08:52,000
+we're going to go to the code of this
+function. The code of this function says
+
+88
+00:08:52,000 --> 00:08:56,000
+if n is equal to 1. No n is not equal to
+one. So we're not going to go to the
+
+89
+00:08:56,000 --> 00:09:01,000
+true part. We're going to go to the
+elsespire directory which says return
+
+90
+00:09:01,000 --> 00:09:07,000
+five multiplied by factorial of four. Now
+this function
+
+91
+00:09:07,000 --> 00:09:14,000
+calls itself but for n I mean it's called
+itself for n minus one and n is
+
+92
+00:09:14,000 --> 00:09:20,000
+equal to 5. So n minus one is four. What
+will happen is that the operating system
+
+93
+00:09:20,000 --> 00:09:28,000
+will build another memory image for the
+factorial function where the local
+
+94
+00:09:28,000 --> 00:09:33,000
+variable now is equal to four. This is a
+completely
+
+95
+00:09:33,000 --> 00:09:38,000
+a new memory image for the function.
+Whenever we call a function, the
+
+96
+00:09:38,000 --> 00:09:46,000
+operating system will build an image for
+this function in the stack. Okay. Now n
+
+97
+00:09:46,000 --> 00:09:51,000
+is equal to four. Is it equal to 1? No.
+Then we're going to go to the else part.
+
+98
+00:09:51,000 --> 00:09:57,000
+The else part says 4 multiplied by fact of
+4 - 1 which is three. This is a
+
+99
+00:09:57,000 --> 00:10:03,000
+function call. Then the operating system
+will call this function by building a
+
+100
+00:10:03,000 --> 00:10:07,000
+memory image for this function that
+contains the code of this function and
+
+101
+00:10:07,000 --> 00:10:12,000
+the local variables. Now n is we're going
+to call this function with the
+
+102
+00:10:12,000 --> 00:10:18,000
+value of n equal to 3. We're going to go
+to the else part which is return 3 * by
+
+103
+00:10:18,000 --> 00:10:25,000
+the factorial of 3 - 1 which is 2. Now
+factorial of two will call
+
+104
+00:10:25,000 --> 00:10:33,000
+is a call for a new function or for for a
+smaller version uh for for
+
+105
+00:10:34,000 --> 00:10:39,000
+the same uh function with a with a smaller
+problem size. So the operating
+
+106
+00:10:39,000 --> 00:10:43,000
+system whenever we call a function will
+build a memory image for designated
+
+107
+00:10:43,000 --> 00:10:47,000
+especially for this function. Now n is
+equal to two it's not one. So we're
+
+108
+00:10:47,000 --> 00:10:52,000
+going to go to the else part return 2
+multiplied by factorial of 2 minus one
+
+109
+00:10:52,000 --> 00:11:00,000
+which is 1. This will also create a new
+memory image for the factorial where the
+
+110
+00:11:00,000 --> 00:11:07,000
+local variable n is now equal to 1. Now is
+n equal to 1? Yes. then we're
+
+111
+00:11:07,000 --> 00:11:13,000
+going to return one. This is the base case
+where the function finally return
+
+112
+00:11:13,000 --> 00:11:20,000
+an actual value. Okay. Now here we're
+going to stop calling ourself and this
+
+113
+00:11:20,000 --> 00:11:26,000
+is the val uh this function which is
+factorial of one will return one.
+
+114
+00:11:26,000 --> 00:11:32,000
+Now let's see what will happen to return
+the result. Now factorial of one will
+
+115
+00:11:32,000 --> 00:11:38,000
+return one. So it will return one to the
+calling function and the calling
+
+116
+00:11:38,000 --> 00:11:42,000
+function is factorial of two. So what will
+happen is that whenever we reach
+
+117
+00:11:42,000 --> 00:11:47,000
+the end of the function or the return
+statement of the function, the operating
+
+118
+00:11:47,000 --> 00:11:51,000
+system will return whatever value is
+returned by this function and it will
+
+119
+00:11:51,000 --> 00:11:56,000
+destroy the memory image that was built
+for this function.
+
+120
+00:11:56,000 --> 00:12:01,000
+Then now we are we are back in the space
+in the memory space for factorial 2.
+
+121
+00:12:01,000 --> 00:12:08,000
+Factorial 2 is equal to 2 * whatever
+returned from factorial 1 which is 1. 2
+
+122
+00:12:08,000 --> 00:12:15,000
+* 1 is two. So now this function will
+return two. So the operating system will
+
+123
+00:12:15,000 --> 00:12:20,000
+return two to the calling function and it
+will delete the memory image for
+
+124
+00:12:20,000 --> 00:12:25,000
+factorial of two. Now we're going to go
+back to the factorial of three memory
+
+125
+00:12:25,000 --> 00:12:30,000
+space. Now here as we said the return
+value is
+
+126
+00:12:30,000 --> 00:12:38,000
+two. Now factorial of three will return 3
+* 2 which is six. So this function
+
+127
+00:12:38,000 --> 00:12:44,000
+factorial of three will return six and it
+will be typed in place of factorial
+
+128
+00:12:44,000 --> 00:12:50,000
+of three in the calling function and the
+operating system will remove the memory
+
+129
+00:12:50,000 --> 00:12:55,000
+space for factorial of three. Now we are
+in the space of factorial of four and
+
+130
+00:12:55,000 --> 00:13:01,000
+factorial of four will return four
+multiplied by 6. As soon as the function
+
+131
+00:13:01,000 --> 00:13:07,000
+return this value which is 24 the
+operating system will return this value
+
+132
+00:13:07,000 --> 00:13:12,000
+and it will destroy the image the memory
+image that was uh built on the stack for
+
+133
+00:13:12,000 --> 00:13:18,000
+factorial of four. Now we are going back
+to the calling function for factorial of
+
+134
+00:13:18,000 --> 00:13:23,000
+four which is factorial of five and
+factorial of five will return five ult*
+
+135
+00:13:23,000 --> 00:13:30,000
+by factorial of four which is 5 * whatever
+returned from factorial of 4
+
+136
+00:13:30,000 --> 00:13:38,000
+which is 24. 5 * 24 is 120. So as soon as
+the function return 120 the operating
+
+137
+00:13:39,000 --> 00:13:44,000
+system will return the value and it will
+remove the memory space. Actually these
+
+138
+00:13:44,000 --> 00:13:51,000
+numbers are supposed to be removed but
+it's like um it's a typo. Okay. So now
+
+139
+00:13:51,000 --> 00:13:58,000
+what will be placed in in in the place of
+factorial 5 is 120. And this is how
+
+140
+00:13:58,000 --> 00:14:04,000
+recursive function works. Okay. Now
+
+141
+00:14:04,000 --> 00:14:11,000
+as you can see uh we can do as you can see
+like each
+
+142
+00:14:11,000 --> 00:14:17,000
+function call will build a memory image.
+So what we can do is if if it is
+
+143
+00:14:17,000 --> 00:14:23,000
+sometimes if it is necessary we can like
+play with the base cases okay to uh
+
+144
+00:14:23,000 --> 00:14:27,000
+spare ourself a function call. For
+example, if I want to do an optimized
+
+145
+00:14:27,000 --> 00:14:32,000
+version of this function call, what I can
+say is for the base case, if you
+
+146
+00:14:32,000 --> 00:14:37,000
+receive a value which is less than or
+equal to two, then return the value
+
+147
+00:14:37,000 --> 00:14:42,000
+itself. So whenever like in the previous
+version, if n is equal to one, then
+
+148
+00:14:42,000 --> 00:14:50,000
+return one. In this version, if you can
+see uh factorial of two is always two.
+
+149
+00:14:50,000 --> 00:14:55,000
+Factorial of one is one. So what we can
+say is that if n is equal to is if n is
+
+150
+00:14:55,000 --> 00:15:00,000
+less than or equal to two then simply
+return n itself. So if you receive zero
+
+151
+00:15:00,000 --> 00:15:05,000
+it will return zero. If you receive one it
+will return one and if you receive
+
+152
+00:15:05,000 --> 00:15:12,000
+two it will return two. Other than that
+you're going to return n multiplied by
+
+153
+00:15:12,000 --> 00:15:17,000
+the factorial. So we're going to assume
+that any number which is less than or
+
+154
+00:15:17,000 --> 00:15:23,000
+equal to is considered a base case. So in
+this case we spare ourself uh a
+
+155
+00:15:23,000 --> 00:15:28,000
+function call. So instead of making five
+function calls here we're going to make
+
+156
+00:15:28,000 --> 00:15:34,000
+four function calls. Okay which will
+reduce the memory that is built on the
+
+157
+00:15:34,000 --> 00:15:40,000
+stack. Okay. Now let's go back and uh
+summarize. So the
+
+158
+00:15:40,000 --> 00:15:46,000
+anatomy of recursive function is that any
+recursive function must have two
+
+159
+00:15:46,000 --> 00:15:51,000
+foundational components. the base case and
+the recursive case. Why do we need
+
+160
+00:15:51,000 --> 00:15:56,000
+the base case? The base case contains the
+termination condition
+
+161
+00:15:56,000 --> 00:16:01,000
+that stops the function from calling
+themselves and usually it solves the
+
+162
+00:16:01,000 --> 00:16:05,000
+smallest version of the problem directly.
+It should return a value
+
+163
+00:16:05,000 --> 00:16:11,000
+directly and uh why do we need that?
+inorder to prevent stack overflow because
+
+164
+00:16:11,000 --> 00:16:16,000
+if the function keeps calling themsself
+without having a base case then the
+
+165
+00:16:16,000 --> 00:16:21,000
+operating system will keep building a
+memory image for the function and it
+
+166
+00:16:21,000 --> 00:16:26,000
+will eventually cause a stack overflow or
+infinite loop. Now the recursive case
+
+167
+00:16:26,000 --> 00:16:31,000
+this is the part where the function calls
+itself but it's going to call
+
+168
+00:16:31,000 --> 00:16:36,000
+itself with a modified a value which is
+usually a smaller
+
+169
+00:16:36,000 --> 00:16:44,000
+value. And when we uh build uh this
+recursive case we need to make sure that
+
+170
+00:16:44,000 --> 00:16:52,000
+we always make uh the function move toward
+the base case. Okay.
+
+171
+00:16:52,000 --> 00:17:00,000
+Uh so some recursive function have more
+than one base case but the the basic
+
+172
+00:17:01,000 --> 00:17:06,000
+idea I mean you can have more than one
+base case two three base cases but the
+
+173
+00:17:06,000 --> 00:17:11,000
+basic idea is we must have at least one
+base case inorder to make sure that
+
+174
+00:17:11,000 --> 00:17:17,000
+we're going to stop. So uh because the
+function a recursive function must
+
+175
+00:17:17,000 --> 00:17:23,000
+eventually terminate. So the recursive
+method as we said must have at least one
+
+176
+00:17:23,000 --> 00:17:27,000
+base case or what we call sometimes
+stopping case
+
+177
+00:17:27,000 --> 00:17:31,000
+and in the base case or the stop case we
+do not execute a recursive call. We just
+
+178
+00:17:31,000 --> 00:17:37,000
+return a value inorder to stop the
+recursion. Okay.
+
+179
+00:17:37,000 --> 00:17:42,000
+Now let's take another example. Let's say
+that I want to uh find uh some
+
+180
+00:17:42,000 --> 00:17:46,000
+series. I mean if you remember the
+mathematical series the mathematical
+
+181
+00:17:46,000 --> 00:17:52,000
+series where it's the summation of n is
+equal to 1 + 2 + 3 + 4 until we reach n.
+
+182
+00:17:52,000 --> 00:17:59,000
+So can we do a recursive function for this
+uh for this uh uh problem? Actually
+
+183
+00:17:59,000 --> 00:18:05,000
+we can do iterative approach and we can
+also do a recursive approach. Yeah. Now
+
+184
+00:18:05,000 --> 00:18:09,000
+let's do recursive approach because the
+iterative approach is similar to the
+
+185
+00:18:09,000 --> 00:18:15,000
+iterative factorial. We're going to uh
+declare a function which is called uh
+
+186
+00:18:15,000 --> 00:18:21,000
+sum. Okay. And each time uh we're going to
+do a loop for loop or while loop. And
+
+187
+00:18:21,000 --> 00:18:27,000
+we're going to each time increment the sum
+with the iterator and increase the
+
+188
+00:18:27,000 --> 00:18:32,000
+iterator all the time by one until we
+reach n. Now if we want to build a
+
+189
+00:18:32,000 --> 00:18:37,000
+recursive function, what we're going to do
+is now we're going to build the best
+
+190
+00:18:37,000 --> 00:18:41,000
+case. The best case is whenever the value
+
+191
+00:18:41,000 --> 00:18:44,000
+If you want to find the summation of one,
+the summation of one is equal
+
+192
+00:18:44,000 --> 00:18:50,000
+directly to one. Okay. So we can uh
+assuming that we are accepting only
+
+193
+00:18:50,000 --> 00:18:55,000
+positive integers. Or if you want to like
+do summation of 1 and zero, you can
+
+194
+00:18:55,000 --> 00:19:00,000
+say okay if n is less than or equal to one
+then just return n. Or you can do
+
+195
+00:19:00,000 --> 00:19:05,000
+two base cases. If n is equal to zero,
+return zero. If n is equal to 1 return
+
+196
+00:19:05,000 --> 00:19:11,000
+one. Now else what you need to do is
+return n plus
+
+197
+00:19:11,000 --> 00:19:19,000
+some series of n minus one and this will
+uh this is considered the recursive um
+
+198
+00:19:20,000 --> 00:19:27,000
+the recursive call. Okay. So let's say
+let's uh let's assume that we the main
+
+199
+00:19:27,000 --> 00:19:32,000
+function calls the sum series for the
+value of three. I want to find the
+
+200
+00:19:32,000 --> 00:19:38,000
+summation of three which is which should
+be 3 + 2 + 1. So the final result should
+
+201
+00:19:38,000 --> 00:19:44,000
+be six. Now I'm going to do a
+visualization uh in a form of three. So
+
+202
+00:19:44,000 --> 00:19:50,000
+let's say that the sum uh sum series here
+uh sum is equal to uh three. I mean
+
+203
+00:19:50,000 --> 00:19:57,000
+we want to find the sum of three. So sum
+of three uh we're going to ask
+
+204
+00:19:57,000 --> 00:20:05,000
+ourself uh if three is equal to one I mean
+the the the local variable n is
+
+205
+00:20:05,000 --> 00:20:10,000
+equal to three is it equal to 1? No. So
+we're not uh this is false. So we're
+
+206
+00:20:10,000 --> 00:20:16,000
+going to go to the else part and we're
+going to return three plus sum of 3 - 1
+
+207
+00:20:16,000 --> 00:20:22,000
+which is plus sum of two. Now here's
+another call for the sum uh sum series
+
+208
+00:20:22,000 --> 00:20:28,000
+or the summation uh for the alloc for the
+n equal to. Now n
+
+209
+00:20:28,000 --> 00:20:34,000
+is it equal to 1? Is n equal to 1? No. N
+is equal to two. So uh this is false.
+
+210
+00:20:34,000 --> 00:20:42,000
+We're going to go to the else part and
+return 2 + sum of 1. Now sum of one,
+
+211
+00:20:42,000 --> 00:20:48,000
+it's going to ask is n equal to 1? Yes, n
+is equal to 1.
+
+212
+00:20:48,000 --> 00:20:51,000
+So we have received one and the value of n
+is equal to one. So we're going to
+
+213
+00:20:51,000 --> 00:20:56,000
+return one. This is the base case. Now
+what we'll do is the operating system as
+
+214
+00:20:56,000 --> 00:21:01,000
+I said whenever we reach n it will return
+the value and destroy the memory
+
+215
+00:21:01,000 --> 00:21:08,000
+image. So it's going to return one and
+this memory image will be destroyed and
+
+216
+00:21:08,000 --> 00:21:14,000
+instead of someone it's going to place
+one. So now it uh sum of two will return
+
+217
+00:21:14,000 --> 00:21:21,000
+2 + 1. Now sum of two here will return the
+value 2 + 1 which is three and the
+
+218
+00:21:21,000 --> 00:21:27,000
+operating system will destroy also this
+place. Now sum of three will return 3 +
+
+219
+00:21:27,000 --> 00:21:35,000
+3 which is 6 and there will be six printed
+uh in uh in the coding part.
+
+220
+00:21:38,000 --> 00:21:46,000
+I mean we can do the same for uh finding
+the power x to the power n. Okay. Now
+
+221
+00:21:46,000 --> 00:21:50,000
+let's trace the this problem and see how
+can we solve this problem assuming that
+
+222
+00:21:50,000 --> 00:21:56,000
+n is always greater than or equal to zero.
+Now this is the mathematical
+
+223
+00:21:56,000 --> 00:22:02,000
+definition of x to the power n. We have x
+the base and n the exponent. Now the
+
+224
+00:22:02,000 --> 00:22:08,000
+base case is when the exponent is equal to
+zero. Whenever the exponent is equal
+
+225
+00:22:08,000 --> 00:22:16,000
+to zero then simply return one because x
+^0 is always one.
+
+226
+00:22:16,000 --> 00:22:23,000
+whatever the value of x is. Now else if
+the exponent is greater than zero then
+
+227
+00:22:23,000 --> 00:22:31,000
+simply return x * x ^ n minus one. Okay.
+Now if you if you remember in uh when
+
+228
+00:22:33,000 --> 00:22:39,000
+dealing with uh powers and exponents if
+the base
+
+229
+00:22:39,000 --> 00:22:47,000
+value is the same when it comes to
+multiplication we simply put the base to
+
+230
+00:22:47,000 --> 00:22:54,000
+the power and we uh uh do the summation of
+the powers. Okay. So x ^ n is equal
+
+231
+00:22:54,000 --> 00:23:02,000
+to x ^ 1 which is x multiplied by x ^ n
+minus one. This is the recursive code.
+
+232
+00:23:02,000 --> 00:23:08,000
+Now we have uh we can build our uh
+recursive
+
+233
+00:23:08,000 --> 00:23:13,000
+function this way. So let's call the
+function power. It will accept two uh
+
+234
+00:23:13,000 --> 00:23:21,000
+parameters the exponent x and the uh sorry
+the base x and the exponent n. So
+
+235
+00:23:21,000 --> 00:23:26,000
+what we're going to do we're going to ask
+if n is equal to zero then return
+
+236
+00:23:26,000 --> 00:23:34,000
+one else we're going to return x
+multiplied by power of x n minus one
+
+237
+00:23:34,000 --> 00:23:41,000
+okay so actually we can like optimize also
+this uh this one we can put two
+
+238
+00:23:41,000 --> 00:23:48,000
+base cases like if n is equal to zero
+return one if uh n is equal to 1 we can
+
+239
+00:23:48,000 --> 00:23:54,000
+just simply return X else we're going to
+return X multiplied by power X n minus
+
+240
+00:23:54,000 --> 00:23:59,000
+one. Okay. Now this is the recursive
+function.
+
+241
+00:23:59,000 --> 00:24:07,000
+It says like as I said we can uh do if n
+is equal to 1 then return uh
+
+242
+00:24:07,000 --> 00:24:15,000
+x else return x * power x uh n minus one.
+So uh let's say that we want to
+
+243
+00:24:15,000 --> 00:24:23,000
+find the power 2 ^ 5. So the base is two
+and exponent is five. So uh let's say
+
+244
+00:24:24,000 --> 00:24:29,000
+that we we're going to call this function.
+What will happen is that power
+
+245
+00:24:29,000 --> 00:24:35,000
+uh 25 will call 2 multiplied by power 24.
+Okay. So the operating system will
+
+246
+00:24:35,000 --> 00:24:43,000
+build a new image. This is a function
+called x and uh for the base uh which is
+
+247
+00:24:43,000 --> 00:24:49,000
+2 and the exponent is n minus one which is
+5 - 1 4. Now bar of 24 it's going to
+
+248
+00:24:49,000 --> 00:24:56,000
+check the value of n is it equal to one no
+it's not equal to one then I'm going
+
+249
+00:24:56,000 --> 00:25:04,000
+to multiply our return 2 * power 2 three
+then this function when we call this
+
+250
+00:25:04,000 --> 00:25:09,000
+function it's going to check the the uh
+the exponent which is three is it equal
+
+251
+00:25:09,000 --> 00:25:17,000
+to 1 no then return 2 * power 2 two then
+this function will Of course uh will
+
+252
+00:25:18,000 --> 00:25:23,000
+return the value 2 * power 21 and finally
+
+253
+00:25:23,000 --> 00:25:31,000
+uh power 21 is considered the base case.
+It will simply return two. Now uh having
+
+254
+00:25:32,000 --> 00:25:40,000
+this function return two. So now this will
+return two and so power 22 will
+
+255
+00:25:40,000 --> 00:25:45,000
+return 2 * 2 which is four. Now
+
+256
+00:25:45,000 --> 00:25:53,000
+uh power 2 three will return 2 * 4 which
+is 8 and power
+
+257
+00:25:55,000 --> 00:26:03,000
+uh so 8 will be in place of power 2 three.
+Now power 2 4 will return 2 *
+
+258
+00:26:04,000 --> 00:26:11,000
+8 and now power 25 will return 2 * power
+
+259
+00:26:11,000 --> 00:26:19,000
+24 which is 16. So 2 * 16 is consider is
+equal to 32 and then the uh it will
+
+260
+00:26:20,000 --> 00:26:24,000
+return 32. Now let's talk a little bit
+about the
+
+261
+00:26:24,000 --> 00:26:29,000
+efficiency of the recursive method. As you
+can see the recursive method is
+
+262
+00:26:29,000 --> 00:26:34,000
+usually slower than the iterative method.
+Why is that? Because of the
+
+263
+00:26:34,000 --> 00:26:40,000
+overhead of the colon return. If you
+remember when we do iterative approach
+
+264
+00:26:40,000 --> 00:26:45,000
+what we need is like for example if we go
+back to the factorial if you can see
+
+265
+00:26:45,000 --> 00:26:52,000
+in the factorial function we only require
+like two here uh we require only
+
+266
+00:26:52,000 --> 00:26:57,000
+two variables one is called results and uh
+result and one is called I and we
+
+267
+00:26:57,000 --> 00:27:03,000
+keep overwriting values over results and I
+and it's only one function call so the
+
+268
+00:27:03,000 --> 00:27:08,000
+memory stack will have one function call
+which is called factorial and this will
+
+269
+00:27:08,000 --> 00:27:16,000
+return a value. So it's simpler. Okay. And
+there is no overhead of like the
+
+270
+00:27:16,000 --> 00:27:23,000
+calling and the returning the value. But
+when it comes to uh recursion, there is
+
+271
+00:27:23,000 --> 00:27:28,000
+an overhead of the call and return. That's
+why recursive approach is usually
+
+272
+00:27:28,000 --> 00:27:35,000
+less efficient or slower than iterative
+approach. Okay. So if you are
+
+273
+00:27:35,000 --> 00:27:42,000
+considering efficiency and there is a way
+to solve your problem
+
+274
+00:27:42,000 --> 00:27:47,000
+in iterative approach, it's better to use
+iterative approach. Okay. But if you
+
+275
+00:27:47,000 --> 00:27:53,000
+don't care about the efficiency and if
+this method is only can be can be solved
+
+276
+00:27:53,000 --> 00:27:56,000
+by recursive approach, so you're going to
+use recursive approach. So it's
+
+277
+00:27:56,000 --> 00:28:01,000
+basically a new or a different problem
+solving technique. You can use either
+
+278
+00:28:01,000 --> 00:28:06,000
+iterative or recursive. Let's take for
+example the Fibonacci
+
+279
+00:28:06,000 --> 00:28:11,000
+series or the Fibonacci number. Now let's
+record the Fibonacci number. How
+
+280
+00:28:11,000 --> 00:28:16,000
+can we find the Fibonacci number? Usually
+the Fibonacci number or the
+
+281
+00:28:16,000 --> 00:28:23,000
+Fibonacci series is built by Fibonacci
+numbers and the Fibonacci of zero like
+
+282
+00:28:23,000 --> 00:28:29,000
+this is our base case or this is our uh
+ground truth. Fibonacci of zero is
+
+283
+00:28:29,000 --> 00:28:35,000
+always zero. Fibonacci of one is always
+one and Fibonacci of any other number
+
+284
+00:28:35,000 --> 00:28:41,000
+that is greater than one will equal to the
+Fibonacci of the last two numbers.
+
+285
+00:28:41,000 --> 00:28:46,000
+For example, Fibonacci of two equal
+Fibonacci of 1 plus Fibonacci of 0 which
+
+286
+00:28:46,000 --> 00:28:53,000
+is 1. Fibonacci of three equals to
+Fibonacci of 2 plus Fibonacci of 1 which
+
+287
+00:28:53,000 --> 00:29:01,000
+is 1 + 1 = 2. Fibonacci of four equals to
+Fibonacci of 3 plus Fibonacci of 2. 1
+
+288
+00:29:01,000 --> 00:29:08,000
++ 2 is equal to 3. Fibonacci of 5 equals
+Fibonacci of four plus Fibonacci of
+
+289
+00:29:08,000 --> 00:29:14,000
+three which is 2 + 3 5. So it means that
+inorder to Fibonac to find the
+
+290
+00:29:14,000 --> 00:29:20,000
+Fibonacci of a certain number, you have to
+find the Fibonacci of the last two
+
+291
+00:29:20,000 --> 00:29:25,000
+numbers that are directly uh ahead of this
+number.
+
+292
+00:29:25,000 --> 00:29:32,000
+Now we can build a very simple recursive
+function this way. Let's call this
+
+293
+00:29:32,000 --> 00:29:38,000
+function Fibonacci of int n. So we're
+going to accept a value n. Now if n is
+
+294
+00:29:38,000 --> 00:29:44,000
+gre less than or equal to 1 then simply
+return n which means that if you
+
+295
+00:29:44,000 --> 00:29:48,000
+assuming that we are accepting positive
+integer number. So if you are if n is
+
+296
+00:29:48,000 --> 00:29:54,000
+equal to zero then return zero. If n is
+equal to one just return one. If n is
+
+297
+00:29:54,000 --> 00:30:01,000
+greater than one then simply return
+Fibonacci of n minus one plus of n minus
+
+298
+00:30:01,000 --> 00:30:08,000
+2. Now let's visualize or trace the
+execution of this code. And I'm going to
+
+299
+00:30:08,000 --> 00:30:14,000
+because of the heavy number of function
+call each I'm going to use tree
+
+300
+00:30:14,000 --> 00:30:20,000
+visualization using tree and each node in
+this tree represent a complete
+
+301
+00:30:20,000 --> 00:30:26,000
+function call along with its uh local
+variables and return calls. So let's say
+
+302
+00:30:26,000 --> 00:30:30,000
+that I want to find the Fibonacci of five.
+inorder to find the Fibonacci of
+
+303
+00:30:30,000 --> 00:30:36,000
+five, as you can see, each function, this
+is a recursive function. And each
+
+304
+00:30:36,000 --> 00:30:42,000
+function calls itself twice. Once for
+Fibonacci of n minus one, and
+
+305
+00:30:42,000 --> 00:30:47,000
+then it's going to call itself again for
+Fibonacci of n minus 2. So let's say I
+
+306
+00:30:47,000 --> 00:30:53,000
+want to find the Fibonacci of smaller
+number like five uh five.
+
+307
+00:30:53,000 --> 00:30:58,000
+So Fibonacci of five, it will call
+Fibonacci of four plus Fibonacci of
+
+308
+00:30:58,000 --> 00:31:04,000
+three. Now assuming that we're going to go
+and call Fibonacci of four first.
+
+309
+00:31:04,000 --> 00:31:11,000
+Fibonacci of four will call Fibonacci of
+three plus Fibonacci of two. Now
+
+310
+00:31:11,000 --> 00:31:16,000
+remember each function call the operating
+system will build an image for
+
+311
+00:31:16,000 --> 00:31:22,000
+this function call and it's going to save
+the return address. So each
+
+312
+00:31:22,000 --> 00:31:27,000
+function will know the calling function.
+Okay. So we're going to call Fibonacci
+
+313
+00:31:27,000 --> 00:31:31,000
+of three and then we're going to call
+Fibonacci of two. And these two function
+
+314
+00:31:31,000 --> 00:31:36,000
+when they return a value we can find
+Fibonacci of four. Now Fibonacci of
+
+315
+00:31:36,000 --> 00:31:43,000
+three is equal to Fibonacci of two plus
+Fibonacci of one. Fibonacci of two is
+
+316
+00:31:43,000 --> 00:31:47,000
+equal to Fibonacci of 1 plus Fibonacci of
+zero. Now Fibonacci of one will
+
+317
+00:31:47,000 --> 00:31:52,000
+return directly one. Fibonacci of zero
+will return zero. So now Fibonacci of
+
+318
+00:31:52,000 --> 00:31:58,000
+two is equal to 1 + 0 which is 1. Now we
+are ready to find Fibonacci of three
+
+319
+00:31:58,000 --> 00:32:03,000
+which is one plus the Fibonacci of one.
+This is a base case one. So it's going
+
+320
+00:32:03,000 --> 00:32:11,000
+to cause uh it equals to two. Now since we
+find Fibonacci of three here, we're
+
+321
+00:32:11,000 --> 00:32:16,000
+going to go and find again Fibonacci of
+two because this function which is
+
+322
+00:32:16,000 --> 00:32:20,000
+Fibonacci of four calls Fibonacci of three
+and when it's done it's going to
+
+323
+00:32:20,000 --> 00:32:24,000
+call Fibonacci of two. Fibonacci of two
+will call Fibonacci of one plus
+
+324
+00:32:24,000 --> 00:32:31,000
+Fibonacci of zero and the the Fibonacci of
+one will return one. Fibonacci of
+
+325
+00:32:31,000 --> 00:32:35,000
+zero will return zero. these two function
+will return and then
+
+326
+00:32:35,000 --> 00:32:43,000
+Fibonacci of two will will be equal to 1 +
+0 which is one. Now Fibonacci of four
+
+327
+00:32:43,000 --> 00:32:51,000
+is now uh 2 + 1 which is three. And the
+same way we're going to find Fibonacci
+
+328
+00:32:51,000 --> 00:32:57,000
+of three. Now inorder to find uh Fibonacci
+of five, now we're done from
+
+329
+00:32:57,000 --> 00:33:03,000
+this call. We have built all these uh I
+mean we have called all these
+
+330
+00:33:03,000 --> 00:33:06,000
+function and then we have returned the
+value and destroyed this function. And
+
+331
+00:33:06,000 --> 00:33:12,000
+now Fibonacci of four will return three.
+Now this function is not done
+
+332
+00:33:12,000 --> 00:33:18,000
+yet. It will call again Fibonacci of 5 - 2
+which is Fibonacci of three and then
+
+333
+00:33:18,000 --> 00:33:24,000
+it goes over and over again. Now assume
+that we want to find Fibonacci of six.
+
+334
+00:33:24,000 --> 00:33:29,000
+What will happen? Fibonacci of six equals
+to Fibonacci of five plus
+
+335
+00:33:29,000 --> 00:33:37,000
+Fibonacci of four. So simply if we add one
+number okay I don't want to find
+
+336
+00:33:37,000 --> 00:33:42,000
+Fibonacci of five. I want to find
+Fibonacci of six. I have to go and do
+
+337
+00:33:42,000 --> 00:33:48,000
+all these calls inorder to find Fibonacci
+of five and then build another
+
+338
+00:33:48,000 --> 00:33:53,000
+tree on this side to find Fibonacci of
+four.
+
+339
+00:33:53,000 --> 00:33:58,000
+then I can find Fibonacci of six. So as
+you can see there are what we can see
+
+340
+00:33:58,000 --> 00:34:06,000
+here uh the running time is like uh to
+compute uh any Fibonacci of a value n is
+
+341
+00:34:07,000 --> 00:34:14,000
+exponential like each time if I increase
+one number or one digit I have to like
+
+342
+00:34:14,000 --> 00:34:21,000
+uh increase the size of the tree the
+calling tree by the double also if you
+
+343
+00:34:21,000 --> 00:34:26,000
+can see there are a huge number of
+identical uh calls like how many times
+
+344
+00:34:26,000 --> 00:34:33,000
+did I call Fibonacci of five sorry
+Fibonacci of one or Fibonacci of two. So
+
+345
+00:34:33,000 --> 00:34:39,000
+the base the base or the the idea is that
+as we said earlier a recursive
+
+346
+00:34:39,000 --> 00:34:45,000
+approach it's good for the programmer
+because it provides a clean clear
+
+347
+00:34:45,000 --> 00:34:51,000
+version of the code and usually the the
+code is very similar to the definition
+
+348
+00:34:51,000 --> 00:34:54,000
+the mathematical definition of the
+function.
+
+349
+00:34:54,000 --> 00:35:02,000
+On the other hand, it's complex to the
+system because of the huge number of uh
+
+350
+00:35:02,000 --> 00:35:09,000
+function calls uh memory return value and
+so on. But if you are not worried
+
+351
+00:35:09,000 --> 00:35:15,000
+about your memory or your computer uh I
+mean of your system, you can always use
+
+352
+00:35:15,000 --> 00:35:21,000
+recursive approach. Now can we do find
+Fibonacci using iterative approach? Yes,
+
+353
+00:35:21,000 --> 00:35:27,000
+we can find it using iterative approach
+and actually there are a lot of
+
+354
+00:35:27,000 --> 00:35:32,000
+different way of finding Fibonacci using
+iterative approach. I chose this one.
+
+355
+00:35:32,000 --> 00:35:37,000
+Now this one is very simple approach. It
+requires the use of one-dimensional
+
+356
+00:35:37,000 --> 00:35:42,000
+table and by saying one-dimensional table
+it means an array.
+
+357
+00:35:42,000 --> 00:35:46,000
+Now if you remember here in the recursive
+approach there are a huge
+
+358
+00:35:46,000 --> 00:35:53,000
+number of identical function calls like
+Fibonacci of two we have to
+
+359
+00:35:53,000 --> 00:36:01,000
+find it three times. Okay. And as I said
+each node means building a memory space
+
+360
+00:36:01,000 --> 00:36:08,000
+building a memory image for finding this
+value. Okay. Fibonacci of one 1 2 3 4 5
+
+361
+00:36:08,000 --> 00:36:14,000
+and so on. So uh the idea of using an
+array on one
+
+362
+00:36:14,000 --> 00:36:18,000
+dimensional array or a table is that
+whenever you find Fibonacci of a certain
+
+363
+00:36:18,000 --> 00:36:26,000
+number go ahead and save inorder to uh
+spare yourself from recalculate the uh
+
+364
+00:36:28,000 --> 00:36:33,000
+Fibonacci of the same number over and over
+again. So what we're going to do is
+
+365
+00:36:33,000 --> 00:36:37,000
+we're going to do a simple iterative
+approach. We're going to build a table
+
+366
+00:36:37,000 --> 00:36:43,000
+or a one-dimensional array and the size of
+the table usually uh
+
+367
+00:36:43,000 --> 00:36:47,000
+equals to the number that you want to find
+the Fibonacci. If I ask you to find
+
+368
+00:36:47,000 --> 00:36:52,000
+Fibonacci of n of five, then you're going
+to stop at five. If I want to I
+
+369
+00:36:52,000 --> 00:36:57,000
+want you to find Fibonacci of n, you're
+going to stop at n. And let's assume
+
+370
+00:36:57,000 --> 00:37:02,000
+that the index here is the number that
+we're going to find the Fibonacci for.
+
+371
+00:37:02,000 --> 00:37:09,000
+And the data inside of the table is the
+actual Fibonacci value of this index. So
+
+372
+00:37:09,000 --> 00:37:14,000
+simply we have to uh prepare ourself. The
+base case is Fibonacci of zero is
+
+373
+00:37:14,000 --> 00:37:18,000
+always zero. Fibonacci of one is one. So
+at the beginning we're going to say in
+
+374
+00:37:18,000 --> 00:37:23,000
+this function first we're going to define
+our table or our array which is
+
+375
+00:37:23,000 --> 00:37:29,000
+one dimensional array of the size n and
+then Fibonacci of zero. Now here it's
+
+376
+00:37:29,000 --> 00:37:33,000
+not a function call. It's the actual value
+that we're going to save in the
+
+377
+00:37:33,000 --> 00:37:37,000
+index 0 is equal to zero. And the value
+that we're going to save in the index
+
+378
+00:37:37,000 --> 00:37:44,000
+one is one. Now later if you want to
+Fibonacci of any number which is greater
+
+379
+00:37:44,000 --> 00:37:51,000
+than two, we're going to do iteration that
+starts from 2 until n. And each
+
+380
+00:37:51,000 --> 00:37:58,000
+time Fibonacci of i is equal to Fibonacci
+of i - 1 + i - 2. In this way
+
+381
+00:37:58,000 --> 00:38:03,000
+whenever we find Fibonacci of a certain
+number we directly save it inside of
+
+382
+00:38:03,000 --> 00:38:09,000
+this table. Okay. So this table is act
+like a memory inorder to make the
+
+383
+00:38:09,000 --> 00:38:14,000
+function memorize and we don't have to re-
+evaluate the
+
+384
+00:38:14,000 --> 00:38:19,000
+Fibonacci over and over again like in the
+recursive approach. So Fibonacci of
+
+385
+00:38:19,000 --> 00:38:23,000
+two is equal to Fibonacci of 1 plus
+Fibonacci of 0 which is 1. Fibonacci of
+
+386
+00:38:23,000 --> 00:38:28,000
+three f of three is equal to Fibonacci of
+two plus Fibonacci of one which is
+
+387
+00:38:28,000 --> 00:38:36,000
+two. So here in this case inorder to to
+find Fibonacci of certain number n okay
+
+388
+00:38:36,000 --> 00:38:42,000
+we have to find the Fibonacci of n minus1
+plus Fibonacci of n minus 2. So
+
+389
+00:38:42,000 --> 00:38:48,000
+we're building this table like uh from
+zero until five which is
+
+390
+00:38:48,000 --> 00:38:56,000
+like bottom up. Okay. inorder to find the
+Fibonacci of a certain number. Now
+
+391
+00:38:56,000 --> 00:39:01,000
+what's with this? I mean uh this is a
+simple iterative approach.
+
+392
+00:39:01,000 --> 00:39:09,000
+uh it requires a space which is the size
+of the uh one-dimensional table space
+
+393
+00:39:09,000 --> 00:39:15,000
+which is equal n because we need an array
+of size n and for the time it only
+
+394
+00:39:15,000 --> 00:39:22,000
+require like uh the number of iteration
+which is uh n minus one iterations or we
+
+395
+00:39:22,000 --> 00:39:27,000
+can simply it requires n and we're going
+to uh inshallah speak about uh the
+
+396
+00:39:27,000 --> 00:39:32,000
+complexity and how to calculate the
+complexity in the next chapter.
+
+397
+00:39:32,000 --> 00:39:38,000
+And actually I I brought this example.
+This is an introduction to what we call
+
+398
+00:39:38,000 --> 00:39:43,000
+dynamic programming. So in dynamic
+programming
+
+399
+00:39:43,000 --> 00:39:49,000
+it means planning. And one key important
+issue or one key important thing about
+
+400
+00:39:49,000 --> 00:39:55,000
+dynamic programming is that dynamic
+programming always prefer to use tables.
+
+401
+00:39:55,000 --> 00:39:59,000
+tables. It means array either on one
+dimensional array or two-dimensional
+
+402
+00:39:59,000 --> 00:40:06,000
+array inorder to save the solution. So we
+won't have to re-evaluate or
+
+403
+00:40:06,000 --> 00:40:13,000
+recalculate the solution all over and over
+again. Okay. So as we say why do we
+
+404
+00:40:13,000 --> 00:40:18,000
+need to learn recursion? Well, it's a
+different way of thinking of a problem.
+
+405
+00:40:18,000 --> 00:40:25,000
+uh on the other hand it can solve some
+kind of problems better than iteration
+
+406
+00:40:25,000 --> 00:40:31,000
+and inshallah we're going to see some
+problems in the future that the uh the
+
+407
+00:40:31,000 --> 00:40:35,000
+recursive approach can solve better than
+iteration
+
+408
+00:40:35,000 --> 00:40:42,000
+and it leads to elegant uh simplified
+short codes clear more readable code
+
+409
+00:40:42,000 --> 00:40:48,000
+and finally many some other languages or
+many languages especially Especially the
+
+410
+00:40:48,000 --> 00:40:54,000
+functional languages such as scheme or ML
+they always use recursive approach.
+
+411
+00:40:54,000 --> 00:41:00,000
+So it's good thing to to learn iterative
+approach and recursive approach and then
+
+412
+00:41:00,000 --> 00:41:05,000
+when you are when you need to build your
+own solution it's up to you. Okay it's
+
+413
+00:41:05,000 --> 00:41:11,000
+up to you. It depends on whether you're
+looking for the simplified the clear
+
+414
+00:41:11,000 --> 00:41:17,000
+approach. Okay. Or you are much worried
+about the system uh the memory. So you
+
+415
+00:41:17,000 --> 00:41:24,000
+don't want to uh make uh make the problem
+more complicated I mean toward
+
+416
+00:41:24,000 --> 00:41:29,000
+the system because all recursive function
+always provide
+
+417
+00:41:29,000 --> 00:41:36,000
+uh clear more readable code. So for the
+programmer or uh for the end user it's
+
+418
+00:41:36,000 --> 00:41:44,000
+clear code it's elegant code okay but and
+easy to understand but when it
+
+419
+00:41:44,000 --> 00:41:49,000
+comes to the system it will it's
+complicated to the system okay but if
+
+420
+00:41:49,000 --> 00:41:54,000
+your system is uh if you have uh efficient
+system if you have superco
+
+421
+00:41:54,000 --> 00:42:00,000
+computer or you your system is very fast
+you you don't worry about uh like
+
+422
+00:42:00,000 --> 00:42:05,000
+complicating uh or uh increase the
+complication on the system. So the
+
+423
+00:42:05,000 --> 00:42:10,000
+bottom line is when do you choose
+iterative approach when you choose
+
+424
+00:42:10,000 --> 00:42:16,000
+recursive approach uh it depends on the
+algorithm design
+
+425
+00:42:16,000 --> 00:42:21,000
+whatever you prefer and there is always
+trade-off between readability and
+
+426
+00:42:21,000 --> 00:42:25,000
+efficiency. If you are worried about the
+efficiency,
+
+427
+00:42:25,000 --> 00:42:33,000
+okay, then use iterative approach. Okay.
+If you are worried about making your
+
+428
+00:42:33,000 --> 00:42:40,000
+code more readable, uh then go with the
+recursive approach. Sometimes you are
+
+429
+00:42:40,000 --> 00:42:45,000
+stuck with recursion because some problems
+are only only solvable using
+
+430
+00:42:45,000 --> 00:42:50,000
+recursion. So it depends it depends on the
+algorithm design as we mentioned
+
+431
+00:42:50,000 --> 00:42:58,000
+earlier. So this is it. Uh and uh I hope
+you enjoy. Uh I'll see you inshallah in
+
+432
+00:42:58,000 --> 00:43:02,800
+the next uh lecture.

@@ -1,0 +1,2390 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.000
+Okay. Hello and welcome to uh data
+structure and algorithms.
+
+00:00:06.000 --> 00:00:11.000
+This is uh Dr. Ameera Jaradat and today
+we're going to discuss an interesting
+
+00:00:11.000 --> 00:00:15.000
+data structure which is uh called heap
+data structure.
+
+00:00:15.000 --> 00:00:21.000
+Uh just a quick reminder that we are still
+in oper course learning outcome
+
+00:00:21.000 --> 00:00:27.000
+number two which deals with uh the b uh
+the basic data structure. Uh today we're
+
+00:00:27.000 --> 00:00:33.000
+going to discuss uh a heap which is part
+of priority queue.
+
+00:00:33.000 --> 00:00:37.000
+Uh outline of our talk. First we're going
+to uh discuss the properties of
+
+00:00:37.000 --> 00:00:42.000
+heap in general and the basic operations
+on heap. Of course we have like many
+
+00:00:42.000 --> 00:00:46.000
+operations that we can perform on heap
+like insert, remove, a heap, sort, make
+
+00:00:46.000 --> 00:00:52.000
+heap. uh but we're going to discuss two
+basic operations which is insert and
+
+00:00:52.000 --> 00:00:58.000
+remove in addition to another helping
+functions that we're going to help us in
+
+00:00:58.000 --> 00:01:04.000
+the insert and remove process. So priority
+queue definition
+
+00:01:04.000 --> 00:01:09.000
+basically a data structure a priority queue is
+a data structure where each element
+
+00:01:09.000 --> 00:01:16.000
+is associated with a priority and we have
+an items with higher priority
+
+00:01:16.000 --> 00:01:23.000
+and these items are removed or served
+before lower priority.
+
+00:01:23.000 --> 00:01:29.000
+I mean it's basically like the ordinary
+queue first in first out. Now in the
+
+00:01:29.000 --> 00:01:36.000
+priority queue, not necessarily first in
+first out. It's basically a queue with
+
+00:01:36.000 --> 00:01:42.000
+like a certain element that has a higher
+priority that this element can be like
+
+00:01:42.000 --> 00:01:46.000
+deleted or served before any other
+elements.
+
+00:01:46.000 --> 00:01:51.000
+Not necessarily in the order of first in
+first out. It might have uh it might has
+
+00:01:51.000 --> 00:01:57.000
+another property that makes it uh have a
+higher priority.
+
+00:01:57.000 --> 00:02:02.000
+So that's why we call this data structure
+prior priority queue. Now an
+
+00:02:02.000 --> 00:02:09.000
+example of priority queue is binary heap.
+So a binary heap it's a classical method
+
+00:02:09.000 --> 00:02:16.000
+that is used to uh implement priority queue.
+We're just going to call it heap uh in
+
+00:02:16.000 --> 00:02:23.000
+general inorder to refer to binary heap.
+Now a heap or a binary heap it's
+
+00:02:23.000 --> 00:02:30.000
+basically an array that implements a
+complete binary tree. So basically this
+
+00:02:30.000 --> 00:02:36.000
+array represent a heap. Okay. Because it's
+an array
+
+00:02:36.000 --> 00:02:41.000
+that has array data structure but the
+content of this array represent a
+
+00:02:41.000 --> 00:02:49.000
+complete binary tree. Okay. Now let's go
+back really quickly and uh
+
+00:02:50.000 --> 00:02:55.000
+remind ourself with what does it mean to
+be a complete binary tree. Now we know
+
+00:02:55.000 --> 00:03:00.000
+that a binary tree can be perfect. Okay.
+Uh and when I say perfect, it means that
+
+00:03:00.000 --> 00:03:06.000
+every level is a full level including the
+last level. And every node is a full
+
+00:03:06.000 --> 00:03:11.000
+node except the last level or except the
+leaves. And the leaves they should be on
+
+00:03:11.000 --> 00:03:16.000
+one level which is the last level. And
+perfect binary tree has the maximum
+
+00:03:16.000 --> 00:03:22.000
+number of nodes and the lowest height. And
+each level is
+
+00:03:22.000 --> 00:03:26.000
+considered a full level. The number of
+nodes at each level is two to the power
+
+00:03:26.000 --> 00:03:34.000
+level number. And the total number of
+nodes is the summation of 2 ^ k from k=
+
+00:03:34.000 --> 00:03:42.000
+0 until h which equals to 2 ^ h + 1 all
+minus one. And the height of any perfect
+
+00:03:42.000 --> 00:03:48.000
+binary tree is log n + 1 all minus one.
+Now a complete binary tree is a binary
+
+00:03:48.000 --> 00:03:55.000
+tree where every level is a full level
+except possibly the last level. Which
+
+00:03:55.000 --> 00:04:01.000
+means that if the tree is a perfect then
+it can be also a complete because the
+
+00:04:01.000 --> 00:04:07.000
+complete binary tree tries really hard to
+become perfect. So every level is a
+
+00:04:07.000 --> 00:04:15.000
+full level except the last level. Okay,
+which makes the leaf nodes uh they exist
+
+00:04:15.000 --> 00:04:21.000
+in the last level and in the level before
+the last level. Okay. Now the
+
+00:04:21.000 --> 00:04:26.000
+second uh condition for this uh tree to be
+a complete binary tree is that the
+
+00:04:26.000 --> 00:04:31.000
+last level is filled strictly left to
+right.
+
+00:04:31.000 --> 00:04:37.000
+Okay. Meaning that uh the minimum okay for
+example given a
+
+00:04:37.000 --> 00:04:45.000
+a binary tree with height that is equal to
+three. Now level number uh three okay
+
+00:04:46.000 --> 00:04:53.000
+at least it can have one node. Okay, which
+makes the total number of nodes uh
+
+00:04:53.000 --> 00:05:01.000
+eight or at most it can have um this level
+can have 2 to the^ 3 nodes or
+
+00:05:02.000 --> 00:05:09.000
+eight nodes which makes the total number
+of nodes uh 15. So the number of nodes
+
+00:05:09.000 --> 00:05:15.000
+lies between 2 ^ and this is the case when
+the last level
+
+00:05:15.000 --> 00:05:23.000
+have has only one node only and it can be
+as large as 2 ^ h + one or minus one.
+
+00:05:24.000 --> 00:05:29.000
+This is when the last level is completely
+full which make it like equal
+
+00:05:29.000 --> 00:05:34.000
+to the perfect binary tree. Now the height
+of the complete binary tree is
+
+00:05:34.000 --> 00:05:41.000
+log in the floor of login. So if I told
+you that uh a binary tree has for
+
+00:05:41.000 --> 00:05:48.000
+example let's say for example a binary
+tree has um 12 nodes. Okay. So log 12 is
+
+00:05:48.000 --> 00:05:55.000
+like 3 point something. We're going to
+lose the point and keep the three. Okay.
+
+00:05:55.000 --> 00:06:01.000
+Now so so far we have reminded ourself
+with what is mean to be a complete
+
+00:06:01.000 --> 00:06:07.000
+binary tree. Now if you remember one of
+the we can represent any tree using
+
+00:06:07.000 --> 00:06:12.000
+either linkage representation or array
+representation. Let's focus on array
+
+00:06:12.000 --> 00:06:17.000
+representation because our heap is
+basically an array. So as you can see if
+
+00:06:17.000 --> 00:06:23.000
+you look at this binary tree and this
+array representation
+
+00:06:23.000 --> 00:06:27.000
+what can you notice root node is always at
+location a of
+
+00:06:27.000 --> 00:06:34.000
+zero. Okay so as you can see 100 is at
+location a of zero. Any node at location
+
+00:06:34.000 --> 00:06:42.000
+I in general the left is at 2 to the^ uh 2
+* i + 1 and the right is at 2 uh i +
+
+00:06:42.000 --> 00:06:49.000
+2. For example, uh node 17. It's at
+location three. So the left uh should be
+
+00:06:49.000 --> 00:06:55.000
+at location uh uh seven and the right
+should be at location 8 which is 2 * 3 6
+
+00:06:55.000 --> 00:07:03.000
++ 2 8. So 2 and 7 should be at location 7
+and 8. 2 and 7 at location 7 and 8.
+
+00:07:03.000 --> 00:07:09.000
+Now any node at any location its parent
+let's say that the location is I. its
+
+00:07:09.000 --> 00:07:16.000
+parent is at the location i -1 / 2 and
+taking the floor of this number. Okay.
+
+00:07:16.000 --> 00:07:22.000
+So for example uh 3 17 is at location
+three 3 - 1 is 2
+
+00:07:22.000 --> 00:07:28.000
+divided by 2 1. So whether it is a left
+child or a right child that's why we
+
+00:07:28.000 --> 00:07:36.000
+take the floor of the division uh by two
+it gives us one. Now in general the heap
+
+00:07:37.000 --> 00:07:42.000
+size is less than or equal the the length
+of the array. So assuming that we
+
+00:07:42.000 --> 00:07:47.000
+are declaring an array of let's say 20
+elements. The heap size is always like
+
+00:07:47.000 --> 00:07:53.000
+less than or equal this array. Okay. For
+example, if I told you that we have an
+
+00:07:53.000 --> 00:08:00.000
+array of height that is equal to three. If
+the array is at if the height of the
+
+00:08:00.000 --> 00:08:05.000
+array is equal to 3 then the maximum
+possible number of element will be 2 ^ 3
+
+00:08:05.000 --> 00:08:10.000
++ 1 all minus one which is 15. So what
+you're going to do because you don't
+
+00:08:10.000 --> 00:08:13.000
+know you know that it has height that is
+equal to three but you don't know the
+
+00:08:13.000 --> 00:08:18.000
+exact number of node. So you're going to
+go ahead and reserve the maximum number
+
+00:08:18.000 --> 00:08:25.000
+of node which is 15. So you're going to uh
+reserve an array of 15 location.
+
+00:08:25.000 --> 00:08:33.000
+Okay. But you can fill it uh I mean uh the
+number of elements uh can be either
+
+00:08:33.000 --> 00:08:41.000
+eight. Okay. And it can grow until it
+becomes 15. Okay. Now
+
+00:08:41.000 --> 00:08:48.000
+also another uh another uh property of in
+general any binary tree especially
+
+00:08:48.000 --> 00:08:55.000
+the complete binary tree like if you look
+at the uh the nodes at the location
+
+00:08:55.000 --> 00:09:01.000
+n divided by two down to n. For example
+here the number of nodes in this tree is
+
+00:09:01.000 --> 00:09:07.000
+uh nine nodes. It's from uh loc at
+location from zero until 8. So we have
+
+00:09:07.000 --> 00:09:15.000
+nine nodes. So 9 / 2 is 4 uh 4.5 but we're
+going to take the floor of that.
+
+00:09:15.000 --> 00:09:21.000
+So it's four from location four until the
+end or the list of the array or the
+
+00:09:21.000 --> 00:09:26.000
+rest of the element they are all leaves.
+So if I provide you with just the array
+
+00:09:26.000 --> 00:09:30.000
+you can distinguish the leaves from the
+non leaves. Okay. If I do not provide
+
+00:09:30.000 --> 00:09:34.000
+you with the with the drawing of the uh of
+the tree just provide you with the
+
+00:09:34.000 --> 00:09:39.000
+array and I ask you to identify the leaves
+and the non- leaves either you
+
+00:09:39.000 --> 00:09:45.000
+can draw the array which is basically
+using this formula root at zero then any
+
+00:09:45.000 --> 00:09:51.000
+node at uh left at 2 I + 1 or right at 2 I
+or you can simply say that I know that
+
+00:09:51.000 --> 00:09:59.000
+from n divided by two up to n they are all
+leaves. So from location four until
+
+00:10:01.000 --> 00:10:06.000
+location uh so this is location four which
+contains three until
+
+00:10:06.000 --> 00:10:14.000
+uh location 8 they are all leaves and from
+4 - 1 which is three from the
+
+00:10:14.000 --> 00:10:22.000
+location three down to zero they are all
+uh I mean here I should put down to zero
+
+00:10:23.000 --> 00:10:29.000
+because it's not down to one because like
+uh we're using uh Yeah to zero.
+
+00:10:29.000 --> 00:10:34.000
+They are all internal nodes. So we can
+distinguish the internal nodes from the
+
+00:10:34.000 --> 00:10:40.000
+external nodes. Now let's go back to the
+hip. Okay, these are just revision of
+
+00:10:40.000 --> 00:10:44.000
+what is mean what does it mean to be a
+complete binary tree and if we represent
+
+00:10:44.000 --> 00:10:47.000
+this complete binary tree using array
+representation,
+
+00:10:47.000 --> 00:10:53.000
+what are the general properties? Okay. Now
+let's go back to the heap. Now for
+
+00:10:53.000 --> 00:11:00.000
+any array. Okay. Now from now on uh the
+heap is basically an array but it
+
+00:11:00.000 --> 00:11:05.000
+represent a complete binary tree. So
+usually when you deal with heap and when
+
+00:11:05.000 --> 00:11:10.000
+you study the heap it's better to draw the
+tree. It makes studying the heap
+
+00:11:10.000 --> 00:11:18.000
+easier. Now for this tree to be a heap
+tree or for this array to be to be a
+
+00:11:18.000 --> 00:11:24.000
+heap uh to be a heap it it must have two
+properties structural property and
+
+00:11:24.000 --> 00:11:29.000
+ordering property. Now for the structural
+property it must be a
+
+00:11:29.000 --> 00:11:35.000
+complete binary tree. Okay. Can it be a
+perfect I mean the complete also it can
+
+00:11:35.000 --> 00:11:39.000
+be a perfect binary tree. I mean the
+perfect binary tree is the best case of
+
+00:11:39.000 --> 00:11:45.000
+the complete binary tree. So at least it
+must be a complete binary tree.
+
+00:11:45.000 --> 00:11:51.000
+So this is for the structural property.
+Now for the ordering property. Okay. Now
+
+00:11:51.000 --> 00:11:56.000
+it depends on the key elements between the
+relationship between the key element
+
+00:11:56.000 --> 00:12:01.000
+of the parent and the key element of the
+children. We have two types of heap. We
+
+00:12:01.000 --> 00:12:09.000
+have max heap and minimum heap. Okay. Now
+for the max heap any node x the
+
+00:12:09.000 --> 00:12:15.000
+parent of x should be larger than uh I
+mean let's assume that this heap
+
+00:12:15.000 --> 00:12:23.000
+contains key uh contain keys and the key
+of any node x the parent of this node
+
+00:12:23.000 --> 00:12:28.000
+should be lar larger than this key. This
+is for the max heap for the minimum
+
+00:12:28.000 --> 00:12:35.000
+heap. If a node has a key that is equal to
+x, the parent of x should be smaller
+
+00:12:35.000 --> 00:12:42.000
+than x. We're going to repeat that again.
+So inorder to be a heap, we must
+
+00:12:42.000 --> 00:12:47.000
+uh any tree inorder to be a heap, it must
+accomplish two properties.
+
+00:12:47.000 --> 00:12:51.000
+Structural property and ordering property.
+For the structural property,
+
+00:12:51.000 --> 00:12:58.000
+it has to be a complete for the ordering
+property. Okay? So for
+
+00:12:58.000 --> 00:13:02.000
+example, if you take a look at this uh the
+ordering probability, it depends
+
+00:13:02.000 --> 00:13:06.000
+whether it is a max heap or minimum heap.
+For example, let's take a look at
+
+00:13:06.000 --> 00:13:11.000
+this tree. Okay, I mean from the beginning
+without checking the ordering,
+
+00:13:11.000 --> 00:13:16.000
+this is not a complete then definitely
+this is not a hip. Okay, not a complete,
+
+00:13:16.000 --> 00:13:22.000
+not a hip. Now let's look at this tree.
+First it's a complete then we're going
+
+00:13:22.000 --> 00:13:30.000
+to go to the next condition which is the
+ordering property. Now let's say I want
+
+00:13:30.000 --> 00:13:36.000
+to check if it is a max hip or not. As you
+can see six now for any node the
+
+00:13:36.000 --> 00:13:40.000
+parent should be larger than its children.
+So six is larger than five and
+
+00:13:40.000 --> 00:13:45.000
+it's larger than three. Five is larger
+than two and five is larger than four.
+
+00:13:45.000 --> 00:13:52.000
+Three is larger than one. So this is a
+complete the ordering h is checked and
+
+00:13:52.000 --> 00:14:00.000
+it's a max heap. Okay. Now let's go back
+again and uh review. So the heap pro uh
+
+00:14:00.000 --> 00:14:05.000
+I mean we have two types of heap. We have
+max heap and minimum heap. Assuming
+
+00:14:05.000 --> 00:14:11.000
+that the tree is a complete binary tree
+after uh checking whether it's a
+
+00:14:11.000 --> 00:14:15.000
+complete or not and we found out that it's
+a complete binary tree. Now in for
+
+00:14:15.000 --> 00:14:21.000
+the min the maximum heap any node should
+be larger than any of its children and
+
+00:14:21.000 --> 00:14:26.000
+for minimum heap any node should be
+smaller than its children. So here this
+
+00:14:26.000 --> 00:14:31.000
+is a maximum heap. 8 is larger than seven.
+8 is larger than four. Seven has
+
+00:14:31.000 --> 00:14:35.000
+two children five and two. Seven is larger
+than five and seven is larger
+
+00:14:35.000 --> 00:14:40.000
+than two. For the minimum heap it's the
+opposite. So three is larger than seven.
+
+00:14:40.000 --> 00:14:48.000
+3 is larger than four. 7 is larger than 9.
+27 is larger than 22. Now based on
+
+00:14:48.000 --> 00:14:55.000
+the definition of uh the heap that we have
+just discussed in the max heap you
+
+00:14:55.000 --> 00:15:02.000
+can see that I mean from the definition
+that the root element is the maximum
+
+00:15:02.000 --> 00:15:07.000
+element of the heap. Okay for the minimum
+heap the root element is the
+
+00:15:07.000 --> 00:15:13.000
+minimum element of the heap. Okay. Now if
+we implement this heap using array
+
+00:15:13.000 --> 00:15:18.000
+implementation then the node at location
+zero is always
+
+00:15:18.000 --> 00:15:26.000
+the maximum element if it is a max heap
+and the node at location one it's the
+
+00:15:26.000 --> 00:15:31.000
+minimum if it is a minimum heap. Okay. So
+again
+
+00:15:31.000 --> 00:15:37.000
+uh any heap let's assume that we are
+dealing with max heap uh it must has two
+
+00:15:37.000 --> 00:15:40.000
+properties structural property and
+ordering property. The structural
+
+00:15:40.000 --> 00:15:45.000
+property is that it must be a complete if
+it is not complete don't check the
+
+00:15:45.000 --> 00:15:51.000
+ordering. Now if it is a complete then go
+ahead and check the ordering. For the
+
+00:15:51.000 --> 00:15:57.000
+ordering any node or the key of any node
+must be larger than the key of any of
+
+00:15:57.000 --> 00:16:03.000
+its children. Okay. And this uh slide is a
+repetition. It
+
+00:16:03.000 --> 00:16:09.000
+tells you that always like this is the
+heap which is basically an array. But
+
+00:16:09.000 --> 00:16:15.000
+this array is not ordinary array. It
+represents a complete binary tree. Okay.
+
+00:16:15.000 --> 00:16:23.000
+And as you can see like from uh we have
+nine nodes. So from node number four
+
+00:16:23.000 --> 00:16:29.000
+up until 8 or down to eight it's like all
+the nodes are leaf nodes and from
+
+00:16:29.000 --> 00:16:34.000
+node three uh down to zero all the needs
+are nodes
+
+00:16:34.000 --> 00:16:41.000
+are internal nodes and the the good thing
+about complete binary tree is that
+
+00:16:41.000 --> 00:16:46.000
+you can easily transform or draw the tree
+because like you start from the
+
+00:16:46.000 --> 00:16:52.000
+root uh and go to each level left to
+right, left to right. This so this is
+
+00:16:52.000 --> 00:17:00.000
+node number 0 1 2 3 4 5 6 7 8 and so on.
+So it's easier to transform this tree
+
+00:17:00.000 --> 00:17:07.000
+into an array or the opposite from the
+array into tree. Okay. Now this this is
+
+00:17:07.000 --> 00:17:13.000
+the same that we have discussed and also
+this is another view of the minimum heap
+
+00:17:13.000 --> 00:17:18.000
+which is basically a complete binary tree
+in the structural point of view
+
+00:17:18.000 --> 00:17:22.000
+it's a complete binary tree from the
+ordering point of view any node should
+
+00:17:22.000 --> 00:17:28.000
+be less than uh its kids or its children.
+So as you can see in the
+
+00:17:28.000 --> 00:17:33.000
+minimum heap the root node is the smallest
+node. Okay. So I mean if I ask
+
+00:17:33.000 --> 00:17:39.000
+you to write a function that uh check the
+minimum element so the complexity
+
+00:17:39.000 --> 00:17:43.000
+will be O of one because simply you will
+return A of zero if it is a minimum
+
+00:17:43.000 --> 00:17:49.000
+heap. If it is a maximum heap the same
+thing uh if I ask you to return the
+
+00:17:49.000 --> 00:17:55.000
+maximum element. Okay, for the maximum
+heap, the maximum element just return a
+
+00:17:55.000 --> 00:18:02.000
+or zero or h of zero and it will find the
+the the maximum heap in O of one and
+
+00:18:02.000 --> 00:18:08.000
+the minimum element in the minimum heap in
+O of one. Okay. Now since we
+
+00:18:08.000 --> 00:18:13.000
+understand what is it to be a heap, the
+basic properties of the heap. Now let's
+
+00:18:13.000 --> 00:18:19.000
+uh why it is important to study heap and
+uh I mean in the future inshallah you're
+
+00:18:19.000 --> 00:18:24.000
+going to find that uh a lot of uh
+implementation a a lot of data structure
+
+00:18:24.000 --> 00:18:29.000
+are implemented using a heap because it's
+an efficient data structure. It's
+
+00:18:29.000 --> 00:18:34.000
+an advanced data structure. It's better
+than the ordinary array because you're
+
+00:18:34.000 --> 00:18:40.000
+going to see that most of the operations
+are like for example the basic
+
+00:18:40.000 --> 00:18:46.000
+operations in any array are insert and
+remove and usually in the array the the
+
+00:18:46.000 --> 00:18:51.000
+cost of insertion or deletion in the worst
+case is O of N because the
+
+00:18:51.000 --> 00:18:57.000
+insertion involves shifting element as
+well as deletion. Okay, not in the case
+
+00:18:57.000 --> 00:19:04.000
+of heap. In the case of heap the insert
+costs or
+
+00:19:04.000 --> 00:19:09.000
+the complexity is O of log N the delete O
+of log N
+
+00:19:09.000 --> 00:19:15.000
+I mean inorder to avoid confusion we're
+going to focus on max heap okay and if
+
+00:19:15.000 --> 00:19:20.000
+you understand the basic operation of the
+max heap it's should be like easier
+
+00:19:20.000 --> 00:19:24.000
+for you to transform everything to a
+minimum heap because it's like finding
+
+00:19:24.000 --> 00:19:28.000
+maximum and minimum the only difference is
+that you are searching for element
+
+00:19:28.000 --> 00:19:33.000
+that is less in the minimum and for the
+maximum you are searching for element
+
+00:19:33.000 --> 00:19:37.000
+that is larger. So we're going to focus
+from now on on max heap and we're going
+
+00:19:37.000 --> 00:19:41.000
+to study the operations that are related
+to max heap and they are completely
+
+00:19:41.000 --> 00:19:47.000
+identical to minimum heap except for
+switching greater than into less than
+
+00:19:47.000 --> 00:19:54.000
+greater than or equal into less than or
+equal. Okay. Now before I start uh uh I
+
+00:19:54.000 --> 00:20:01.000
+mean something I uh forgot to tell you is
+that for the ordering property okay
+
+00:20:01.000 --> 00:20:07.000
+any elements any node should be greater
+than or equal I mean in the heap
+
+00:20:07.000 --> 00:20:12.000
+repetition is allowed here like we can
+have eight as
+
+00:20:12.000 --> 00:20:19.000
+a child of eight. So any element can be
+greater any nodes parent node should be
+
+00:20:19.000 --> 00:20:24.000
+greater than or equal any of its children.
+Okay. Because inorder to
+
+00:20:24.000 --> 00:20:29.000
+distinguish between heap and binary search
+tree in binary search tree
+
+00:20:29.000 --> 00:20:35.000
+we have key elements and the key of the
+left is always less than the root and
+
+00:20:35.000 --> 00:20:40.000
+the key of the right is greater than. We
+cannot have equity and we are
+
+00:20:40.000 --> 00:20:44.000
+distinguished between the left of the node
+and the right of the node. Here in
+
+00:20:44.000 --> 00:20:49.000
+the m in the heap whether it is a max or
+minimum let's assume that we're dealing
+
+00:20:49.000 --> 00:20:54.000
+with max heap. Now we are dealing between
+the node and its children. The
+
+00:20:54.000 --> 00:21:00.000
+parent and the children whether they are
+left and or right. The node the key of
+
+00:21:00.000 --> 00:21:06.000
+any node should be greater than or equal
+to any of its children. Also another
+
+00:21:06.000 --> 00:21:12.000
+different uh difference uh between uh
+binary search tree and heap is that in
+
+00:21:12.000 --> 00:21:17.000
+binary search tree the tree in terms of
+structure it just need to be a binary
+
+00:21:17.000 --> 00:21:25.000
+tree. It can be any type of binary tree
+complete uh perfect uh anything. But in
+
+00:21:25.000 --> 00:21:30.000
+heap it should be complete binary tree
+because basically why it should be
+
+00:21:30.000 --> 00:21:35.000
+complete binary tree because basically
+heap is an array and in array we cannot
+
+00:21:35.000 --> 00:21:42.000
+allow any empty slots. So it has to be
+complete binary tree. Okay that is
+
+00:21:42.000 --> 00:21:50.000
+represent uh in that represent uh uh yeah
+it has to be uh yeah representing a
+
+00:21:50.000 --> 00:21:57.000
+complete binary tree. Now let's go and
+study the basic uh operations of heap.
+
+00:21:57.000 --> 00:22:03.000
+Now we have insert, delete, get max which
+will just return the maximum
+
+00:22:03.000 --> 00:22:09.000
+element. Extract max which will return and
+remove the maximum element. Insert x
+
+00:22:09.000 --> 00:22:14.000
+it will insert x uh into the heap. And
+here I'm not going to provide you with
+
+00:22:14.000 --> 00:22:20.000
+the location because the algorithm will
+decide where to put x. Delete. And I'm
+
+00:22:20.000 --> 00:22:26.000
+going to provide it with a location here.
+Uh delete I. It means remove the
+
+00:22:26.000 --> 00:22:32.000
+element at location I. Okay. Now before
+starting with these operations which are
+
+00:22:32.000 --> 00:22:37.000
+the insert and the delete, we must
+understand very important helping
+
+00:22:37.000 --> 00:22:42.000
+function. They are called shift up and
+shift down. Shift up and shift down.
+
+00:22:42.000 --> 00:22:46.000
+It's like utility functions or helping
+function. The purpose of shift up and
+
+00:22:46.000 --> 00:22:53.000
+shift down is to maintain or restore the
+max heap property. So from now on we are
+
+00:22:53.000 --> 00:22:59.000
+speaking uh we are talking explaining max
+heap and first before start
+
+00:22:59.000 --> 00:23:06.000
+discussing inserts or delete we're going
+to discuss two basic important functions
+
+00:23:06.000 --> 00:23:10.000
+uh they are helping function they are
+called shift up and shift down and they
+
+00:23:10.000 --> 00:23:16.000
+are specialized to maintain the heap
+property which is like what is the he
+
+00:23:16.000 --> 00:23:20.000
+property is that the parent should be
+larger than or equal any of its
+
+00:23:20.000 --> 00:23:28.000
+children. Now, inorder to build our max
+heap, so simply I mean uh we're going to
+
+00:23:29.000 --> 00:23:34.000
+declare a vector at I mean you can declare
+either an array or a vector. The
+
+00:23:34.000 --> 00:23:40.000
+vector is basically a dynamic array. Okay.
+And initially the max heap is
+
+00:23:40.000 --> 00:23:48.000
+empty vector and the basic um basically uh
+we have like private uh uh functions
+
+00:23:49.000 --> 00:23:55.000
+like uh or methods like parent of i is ius
+1 divided by 2 left of i if I need
+
+00:23:55.000 --> 00:24:03.000
+the left element is 2 * i + 1 right of i
+is 2 * i + 2 uh in addition to the basic
+
+00:24:03.000 --> 00:24:08.000
+operation that we're going to speak about
+later and And as you can see shift
+
+00:24:08.000 --> 00:24:13.000
+up and shift down are basically in the
+private section because they are like
+
+00:24:13.000 --> 00:24:17.000
+helping functions utility function. They
+are important to maintain the heap
+
+00:24:17.000 --> 00:24:22.000
+property. Let's start with the shift up.
+So now we understand the basic idea of
+
+00:24:22.000 --> 00:24:30.000
+heap and we understand the property of
+heap which which is that any node or any
+
+00:24:30.000 --> 00:24:34.000
+uh the key of any parent should be larger
+than or equal the key of any of
+
+00:24:34.000 --> 00:24:40.000
+its children. So if we look at this he uh
+this tree here
+
+00:24:40.000 --> 00:24:45.000
+usually I will provide you with the array
+and I will ask you does this array
+
+00:24:45.000 --> 00:24:51.000
+represent a heap. Now if I were you if the
+I mean we're going to discuss uh
+
+00:24:51.000 --> 00:24:54.000
+ordering property and structural property
+but first we're going to study
+
+00:24:54.000 --> 00:25:01.000
+the structural property. Now since there
+is no empty slots okay and all elements
+
+00:25:01.000 --> 00:25:06.000
+are contiguous probably it's uh a complete
+binary tree. So we're going to
+
+00:25:06.000 --> 00:25:11.000
+draw this complete binary tree and after
+drawing this complete binary tree. So
+
+00:25:11.000 --> 00:25:15.000
+usually when dealing with hip it's better
+to do the drawing. It will help a
+
+00:25:15.000 --> 00:25:19.000
+lot. I mean you can easily find the left
+and
+
+00:25:19.000 --> 00:25:26.000
+the right instead of going to the formula
+2 I + 1 and 2 I + 2. Now 20
+
+00:25:26.000 --> 00:25:31.000
+greater than 70 and it's greater than 9.
+17 greater than 10 greater than 11. It
+
+00:25:31.000 --> 00:25:36.000
+seems that it's I mean 10 is greater than
+3 and it's greater than seven. So
+
+00:25:36.000 --> 00:25:44.000
+after checking all the element it is a a
+max heap. Now what if accidentally a
+
+00:25:44.000 --> 00:25:50.000
+violation happens on the on the max heap?
+For example like if I say h of 9
+
+00:25:50.000 --> 00:25:56.000
+is equal to 25. Now this is h of 9. Okay.
+This heap is called h is equal to
+
+00:25:56.000 --> 00:26:03.000
+25. Now in the tree h of 9 is equal to 25.
+There is a violation on the he
+
+00:26:03.000 --> 00:26:08.000
+property at the location 9 which means
+that the
+
+00:26:08.000 --> 00:26:14.000
+violation means that this node is larger
+than its parent. Okay. I mean usually if
+
+00:26:14.000 --> 00:26:21.000
+you if you look at the max heap assuming
+that like let's assume that the tree has
+
+00:26:21.000 --> 00:26:26.000
+hierarchical structure and let's assume
+that the root node is uh I mean the top
+
+00:26:26.000 --> 00:26:32.000
+uh the node at the top mountain or the the
+highest level node. Okay, I know
+
+00:26:32.000 --> 00:26:36.000
+that we when we present the root it's at
+location zero but we're going to call it
+
+00:26:36.000 --> 00:26:41.000
+the highest priority. So usually if you if
+you want to go up you go up toward
+
+00:26:41.000 --> 00:26:47.000
+the root. Now usually the the elements I
+mean the
+
+00:26:47.000 --> 00:26:55.000
+high high values usually at the uh top
+levels okay and the lowest values are
+
+00:26:55.000 --> 00:27:02.000
+always at the bottom level. Here you can
+see 25 and 25 is uh a large number at a
+
+00:27:02.000 --> 00:27:08.000
+bottom level. So there is a violation at
+the heap property. We must perform shift
+
+00:27:08.000 --> 00:27:13.000
+up. So what we're going to do is we're
+going to call shift up and the violation
+
+00:27:13.000 --> 00:27:17.000
+is at location uh nine. So I hear I made a
+mistake. The violation is actually at
+
+00:27:17.000 --> 00:27:24.000
+location 9, not location 10. Yeah.
+
+00:27:24.000 --> 00:27:30.000
+Now what we're going to do in shift up
+simply we're going to walk through the
+
+00:27:30.000 --> 00:27:38.000
+unique path that will take nine from the
+uh from uh its location up until we
+
+00:27:39.000 --> 00:27:45.000
+reach the root. We're going to compare
+each node with its parent. If there is a
+
+00:27:45.000 --> 00:27:51.000
+violation, meaning the parent is less than
+the node, we're going to swap. And
+
+00:27:51.000 --> 00:27:56.000
+this swab process is called shifting. And
+it's like we are shifting up. So
+
+00:27:56.000 --> 00:28:01.000
+what we're going to do is we're going to
+compare between 25 and
+
+00:28:01.000 --> 00:28:09.000
+11. Is 11 uh less than 25? The answer is
+yes. So please shift up 25. Shift up
+
+00:28:10.000 --> 00:28:18.000
+means that swap make 11 in in the place of
+25 and 25 in the place of 11. Okay.
+
+00:28:18.000 --> 00:28:24.000
+Now we're going to continue. go I mean our
+uh our journey will start from the
+
+00:28:24.000 --> 00:28:29.000
+location of the violation. We're going to
+go up all the way until the root
+
+00:28:29.000 --> 00:28:35.000
+element if it is necessary. So here uh
+after shifting 25 is now at location
+
+00:28:35.000 --> 00:28:41.000
+four. Then we're going to compare uh 25
+with its parent. Now it's at location
+
+00:28:41.000 --> 00:28:47.000
+four. Its parent is at location one. Uh is
+there a violation? Is 25 larger than
+
+00:28:47.000 --> 00:28:53.000
+17? The answer is yes. So we're going to
+shift up 25. And here shift up means
+
+00:28:53.000 --> 00:28:59.000
+swap. So we're going to take 25, put it
+instead of 17 and 17 instead of 25. Now
+
+00:28:59.000 --> 00:29:04.000
+we're going to continue with the journey.
+Now 25 is at location one. Is
+
+00:29:04.000 --> 00:29:09.000
+25 larger than 20? The answer is yes. So
+we're going to
+
+00:29:09.000 --> 00:29:16.000
+swap between 25 and 20. And at the end of
+this shifting up operation, the heap
+
+00:29:16.000 --> 00:29:21.000
+is fixed. So as you can see that's why we
+call it shift up because we have
+
+00:29:21.000 --> 00:29:29.000
+shifted 25 until it reached its rightful
+place. Okay. Now after we I mean simply
+
+00:29:30.000 --> 00:29:35.000
+what you're going to do is you're going to
+do your work on the on the tree but
+
+00:29:35.000 --> 00:29:40.000
+you have to reflect everything on the
+array. So finally the array especially
+
+00:29:40.000 --> 00:29:48.000
+the location 9 4 1 and zero has to be uh
+uh reassigned with its new value. So
+
+00:29:50.000 --> 00:29:55.000
+basically shift up is basically a
+violation at the heap property and this
+
+00:29:55.000 --> 00:30:02.000
+violation is basically having large value
+at lowest level or at the lowest
+
+00:30:02.000 --> 00:30:07.000
+level like the leaves. So what we're going
+to do is we're going to walk
+
+00:30:07.000 --> 00:30:13.000
+through this unique path that takes this
+node from its place up to the root.
+
+00:30:13.000 --> 00:30:20.000
+Okay? And we keep shift shifting and by
+shifting I mean swabbing the the value
+
+00:30:20.000 --> 00:30:26.000
+with its parent until it reaches the
+location where it's in its rightful
+
+00:30:26.000 --> 00:30:31.000
+location where it's like less than its
+parent. Okay. What if the the the value
+
+00:30:31.000 --> 00:30:38.000
+that we need to shift is like less than
+20. Let's say that we have 18. So 18
+
+00:30:38.000 --> 00:30:43.000
+will be shifted into location four. Then
+18 will be shifted into location one.
+
+00:30:43.000 --> 00:30:51.000
+And then 18 stays at location one. Okay.
+So the worst case is that we're going to
+
+00:30:51.000 --> 00:30:58.000
+start from leaf and walk all the way until
+the root. The best case is that if
+
+00:30:58.000 --> 00:31:04.000
+we don't have to do any shifting. For
+example, if um if the new value a of h
+
+00:31:04.000 --> 00:31:11.000
+was uh like um equal to let's say seven or
+eight. So we're going to call the
+
+00:31:11.000 --> 00:31:16.000
+shift up function just in case case to
+make sure that there is no violation and
+
+00:31:16.000 --> 00:31:23.000
+shift up will compare 8 to 11. It will
+find that no need. So no shift will
+
+00:31:23.000 --> 00:31:28.000
+occur, no swabbing will happen. Zero shift
+operations. Now as you can see we
+
+00:31:28.000 --> 00:31:33.000
+are comparing between node and its parent.
+So we are comparing level to
+
+00:31:33.000 --> 00:31:39.000
+level and we are moving this uh element
+from level to a level from level to a
+
+00:31:39.000 --> 00:31:45.000
+level. That's why the complexity is log n
+because in the worst case it's equal
+
+00:31:45.000 --> 00:31:51.000
+to the height of the uh binary tree. Okay.
+
+00:31:51.000 --> 00:31:57.000
+Now this basically this is the I mean the
+actual C++ shift up. So shift up at
+
+00:31:57.000 --> 00:32:03.000
+I it means that there is a violation in
+the H property at location I. So while I
+
+00:32:03.000 --> 00:32:08.000
+is greater than zero it means that we we
+have not reached the root yet. And A of
+
+00:32:08.000 --> 00:32:14.000
+I is greater than the parent of A of I. So
+we always compare I to its parent
+
+00:32:14.000 --> 00:32:20.000
+which is at location I minus 1 divided by
+two. If this condition true is that
+
+00:32:20.000 --> 00:32:26.000
+we did not reach the the root yet and the
+node is greater than its parent then
+
+00:32:26.000 --> 00:32:31.000
+swap between the root the node and the
+parent and repeat this operation. I is
+
+00:32:31.000 --> 00:32:35.000
+equal parent to I. It means that we're
+going to repeat this operation over and
+
+00:32:35.000 --> 00:32:40.000
+over. So let's assume that uh we have
+
+00:32:40.000 --> 00:32:41.000
+>> yes
+
+00:32:41.000 --> 00:32:43.000
+>> I have a question.
+
+00:32:43.000 --> 00:32:49.000
+>> Yes. Um in the exam for this specific
+questions when it comes to the heap will
+
+00:32:49.000 --> 00:32:53.000
+we be asked to answer in the way that you
+were just solving the slide before
+
+00:32:53.000 --> 00:32:58.000
+it will encode. No, I mean the code is
+pretty much easy as you can see it's
+
+00:32:58.000 --> 00:33:03.000
+three lines. But if I ask you for example
+the I mean I'm going to
+
+00:33:03.000 --> 00:33:07.000
+inshallah provide you with the type of
+question like in the questions I'm going
+
+00:33:07.000 --> 00:33:12.000
+to provide you with an array not a tree
+and I'm going to say okay this array
+
+00:33:12.000 --> 00:33:18.000
+represents a binary heap or a max heap. Uh
+let's assume that uh h of 7 for
+
+00:33:18.000 --> 00:33:26.000
+example is equal to 30 instead of three.
+Now perform the necessary operation to
+
+00:33:26.000 --> 00:33:30.000
+uh maintain the heap property. So what
+you're going to do, you're going to draw
+
+00:33:30.000 --> 00:33:35.000
+first. You cannot do that. I mean it's not
+easy to work using the array. So
+
+00:33:35.000 --> 00:33:39.000
+what you're going to do is that you're
+going to draw the tree
+
+00:33:39.000 --> 00:33:45.000
+fix the heap property and then uh make the
+adjustment. And if I were you, I mean
+
+00:33:45.000 --> 00:33:52.000
+here the adjustment are at location 9 4 1
+and zero. So it's basically the same
+
+00:33:52.000 --> 00:33:59.000
+uh array but you have to go to location 9
+for 1 and zero and fix them after the
+
+00:33:59.000 --> 00:34:01.000
+drawing. Okay. So let's say
+
+00:34:01.000 --> 00:34:02.000
+>> thank you.
+
+00:34:02.000 --> 00:34:08.000
+>> Mhm. So let's say that we have this tree and
+there is a violation at location 8.
+
+00:34:08.000 --> 00:34:14.000
+So let's say that h of 8 is equal to 15.
+So if h of 8 is equal to 15, it means
+
+00:34:14.000 --> 00:34:17.000
+that there is a violation on the heap
+property. So what we're going to do is
+
+00:34:17.000 --> 00:34:22.000
+we're going to shift up 15 uh and shift up
+we're going to compare
+
+00:34:22.000 --> 00:34:30.000
+each uh node with its parent directly. So
+the direct parent of 15 is 8. Uh is
+
+00:34:31.000 --> 00:34:35.000
+it is 15 larger than eight? The answer is
+yes. So we're going to shift up uh
+
+00:34:35.000 --> 00:34:43.000
+15. Then is 15 larger than um 14? Yes. So
+we're going to shift up 14. And
+
+00:34:44.000 --> 00:34:50.000
+finally, is 15 larger than 16? The answer
+is no. So, how many shift
+
+00:34:50.000 --> 00:34:54.000
+operation did we make? Only two shift
+operations. I mean, I'm going to fix
+
+00:34:54.000 --> 00:35:00.000
+that. I should like put them like uh the
+first here. So, basically, let me go
+
+00:35:00.000 --> 00:35:08.000
+back. Yeah. Yeah. Yeah. So, this is the
+original.
+
+00:35:08.000 --> 00:35:16.000
+Now, this is the first shift. This is the
+second shift. And this is I mean at
+
+00:35:16.000 --> 00:35:20.000
+last I mean we don't have to reach the
+root because the hip is fixed. So I mean
+
+00:35:20.000 --> 00:35:27.000
+not necessarily it's in the worst case log
+n but it can be uh as zero as low as
+
+00:35:27.000 --> 00:35:33.000
+zero shift operations. Let's say that uh h
+of 8 is equal to three. Then I mean
+
+00:35:33.000 --> 00:35:37.000
+I'm going to go and check if there is a
+violation. There is no violation. So the
+
+00:35:37.000 --> 00:35:42.000
+how many shift operations? Zero shift
+operations. I mean we can call shift
+
+00:35:42.000 --> 00:35:47.000
+function but it will perform no shift
+operations or it can be like one
+
+00:35:47.000 --> 00:35:55.000
+shifting or uh two shift or three shift at
+most log and shifts. Now so this is
+
+00:35:55.000 --> 00:35:59.000
+shift up. So basically shift up is pretty
+much easy.
+
+00:35:59.000 --> 00:36:04.000
+Uh I mean we're going to walk through the
+unique path that will take this node
+
+00:36:04.000 --> 00:36:08.000
+from its location up to the root and each
+time we're going to compare the
+
+00:36:08.000 --> 00:36:12.000
+node with its parent. And I mean the node
+whether it is a left child or a
+
+00:36:12.000 --> 00:36:17.000
+right child. The parent is one parent. So
+there is no confusion here. Now shift
+
+00:36:17.000 --> 00:36:23.000
+down is the opposite. It's like having a
+key value. Now we are dealing with max
+
+00:36:23.000 --> 00:36:31.000
+here having a key value that is very low
+and it exists in uh upper levels like
+
+00:36:32.000 --> 00:36:38.000
+for example let's say that at location
+zero we have two instead of 20. I mean
+
+00:36:38.000 --> 00:36:43.000
+usually in the max heap the high value
+elements are at the top levels and the
+
+00:36:43.000 --> 00:36:48.000
+lower value elements are at the bottom
+levels. So the violation on his property
+
+00:36:48.000 --> 00:36:54.000
+that requires us to perform shift down is
+having a smaller value or low value
+
+00:36:54.000 --> 00:37:00.000
+element at a higher levels. Yeah. So here
+what we're going to do is it's
+
+00:37:00.000 --> 00:37:04.000
+similar to shift down. We're going to but
+in the opposite way. We're going to
+
+00:37:04.000 --> 00:37:10.000
+take this element and shift it walk in the
+unique path until we reach the last
+
+00:37:10.000 --> 00:37:18.000
+the leaf element uh and shift it down. But
+the only uh switch here is that I
+
+00:37:19.000 --> 00:37:25.000
+mean if you are standing at any note you
+have left or right. So which path you're
+
+00:37:25.000 --> 00:37:29.000
+going to take? Is it the left path or the
+right path? Now what you're going to
+
+00:37:29.000 --> 00:37:37.000
+do is first you're going to uh compare or
+find which uh child is the maximum
+
+00:37:37.000 --> 00:37:42.000
+child and then compare your value to the
+maximum child. Always compare to the
+
+00:37:42.000 --> 00:37:46.000
+maximum child whether it is left or right.
+So let's walk through the shift
+
+00:37:46.000 --> 00:37:51.000
+down here. This is a maximum heap and the
+heap property is maintained. Let's
+
+00:37:51.000 --> 00:37:56.000
+assume that h of one is equal to three. So
+we have violation on the heap property
+
+00:37:56.000 --> 00:38:02.000
+at location one. I mean it was 17 and
+everything was fine. Now h of one is now
+
+00:38:02.000 --> 00:38:10.000
+equal to three. So what we're going to do
+is first I mean three has two
+
+00:38:10.000 --> 00:38:14.000
+children. We're going to decide which one
+is the largest. I mean the right is
+
+00:38:14.000 --> 00:38:19.000
+the largest. So the comparison will be
+between the node and its right child. So
+
+00:38:19.000 --> 00:38:24.000
+compare three and 11. Do we need to shift
+down? The answer is yes. So we're
+
+00:38:24.000 --> 00:38:29.000
+going to shift down three. This is the
+first shift. So 11 will be uh in
+
+00:38:29.000 --> 00:38:34.000
+location one and three will be in location
+four. Then here we it has only
+
+00:38:34.000 --> 00:38:38.000
+one child. So we're going to convert it
+with this one child. Is three less than
+
+00:38:38.000 --> 00:38:43.000
+five? The answer is yes. So we're going to
+shift down three. So basically in
+
+00:38:43.000 --> 00:38:48.000
+order to shift down we're going to move
+
+00:38:48.000 --> 00:38:54.000
+okay uh right then left and he is fixed
+and
+
+00:38:54.000 --> 00:38:59.000
+uh I mean the location that were affected
+by uh the change is location 1
+
+00:38:59.000 --> 00:39:05.000
+4 and 9. Okay. So this is the result of
+shift down. So shift down is pretty much
+
+00:39:05.000 --> 00:39:12.000
+like shift up. But here we're going to
+swap the element and send it to uh the
+
+00:39:12.000 --> 00:39:18.000
+bottom levels. Uh the key trick here is
+that when you're going down, you have
+
+00:39:18.000 --> 00:39:25.000
+two paths either you go left or right. So
+uh
+
+00:39:25.000 --> 00:39:30.000
+I mean you have to first before deciding
+whether you go left or right, find which
+
+00:39:30.000 --> 00:39:36.000
+uh one is larger. go with the largest.
+Okay. And compare uh this node with the
+
+00:39:36.000 --> 00:39:41.000
+largest. So basically let's say that I
+want to shift down. Let's go I mean
+
+00:39:41.000 --> 00:39:45.000
+let's discuss this one and then go to the
+code. Now let's say that we have
+
+00:39:45.000 --> 00:39:49.000
+violation at on the heap property at
+location zero. So we're going to shift
+
+00:39:49.000 --> 00:39:54.000
+down the element at location zero. First
+we're going to compare which uh child is
+
+00:39:54.000 --> 00:40:01.000
+larger the lift child. So we're going to
+compare 14 four to 14. Four is less. So
+
+00:40:01.000 --> 00:40:07.000
+we're going to shift down four. Then four
+uh four has two children 2 and 8.
+
+00:40:07.000 --> 00:40:13.000
+We're going to compare four to eight. Then
+basic uh basically four is less
+
+00:40:13.000 --> 00:40:16.000
+than eight. So we're going to shift down
+four. And this is the result after
+
+00:40:16.000 --> 00:40:22.000
+shifting uh down four. So basically how I
+mean the type of question is like
+
+00:40:22.000 --> 00:40:26.000
+perform the shift or how many shift
+operations does it take to maintain the
+
+00:40:26.000 --> 00:40:30.000
+hair property. Here in this case two shift
+operations.
+
+00:40:30.000 --> 00:40:36.000
+we have like we I mean the one swap is
+considered a shift operation. So we we
+
+00:40:36.000 --> 00:40:43.000
+swap 14 with four and we swap eight with
+four. Now this I mean this is the the
+
+00:40:43.000 --> 00:40:48.000
+code. So shift down I'm going to provide
+you with the location that uh where
+
+00:40:48.000 --> 00:40:53.000
+there is a violation on the heap property.
+So while true uh what you're
+
+00:40:53.000 --> 00:40:59.000
+going to do is first find the largest I
+mean L is equal to left of I R is equal
+
+00:40:59.000 --> 00:41:04.000
+to right of I just for simplicity inorder
+to deal with L and R. And let's
+
+00:41:04.000 --> 00:41:09.000
+assume that the largest is equal to I. Now
+I have to decide which one is
+
+00:41:09.000 --> 00:41:16.000
+largest. Now I have node at location I and
+L is location left and R is location
+
+00:41:16.000 --> 00:41:22.000
+right. Okay. Now I is basically I mean the
+uh I mean
+
+00:41:22.000 --> 00:41:28.000
+sorry L is the node at lift of the value
+of the node at lift of I mean not the
+
+00:41:28.000 --> 00:41:33.000
+location it will return um no it's
+basically return the location L is left
+
+00:41:33.000 --> 00:41:40.000
+of I and uh R is right of I
+
+00:41:40.000 --> 00:41:47.000
+and largest is equal to I assuming that I
+am the largest now if L is less than N
+
+00:41:47.000 --> 00:41:55.000
+and a of l is greater than a of largest.
+Okay, then largest equal l. If r is less
+
+00:41:57.000 --> 00:42:02.000
+than n and a of r is greater than a of
+largest, then largest equal r. I mean
+
+00:42:02.000 --> 00:42:07.000
+these two statements will decide which one
+is the maximum. Is it the left or
+
+00:42:07.000 --> 00:42:14.000
+the right? Okay. And also I mean why did
+we uh uh first check if it is less than
+
+00:42:14.000 --> 00:42:21.000
+n because in case we reach a location like
+seven we need to make sure that
+
+00:42:21.000 --> 00:42:26.000
+uh it has both left and right and uh
+usually
+
+00:42:26.000 --> 00:42:31.000
+like the left is 2 i + 1 and the right is
+2 i + 2. But you need to make sure
+
+00:42:31.000 --> 00:42:38.000
+that 2 i + 1 or 2 i + 2 must be less than
+n inorder to know that you did not
+
+00:42:38.000 --> 00:42:44.000
+reach the limit. So first make sure that
+you are within the acceptable range of
+
+00:42:44.000 --> 00:42:49.000
+uh the left and the right are both less
+than the size of the array. And here
+
+00:42:49.000 --> 00:42:54.000
+it's going to extract which one is largest
+whether is it it is the left or
+
+00:42:54.000 --> 00:43:00.000
+the right. Okay. Now if largest equal I I
+mean if we did
+
+00:43:00.000 --> 00:43:07.000
+not find a value that is larger than I I
+mean let's assume that instead of four
+
+00:43:07.000 --> 00:43:12.000
+we have 24 and we are assuming that 24 I
+mean at
+
+00:43:12.000 --> 00:43:18.000
+this location is the largest. So we're
+going to compare 24 to the left and 24
+
+00:43:18.000 --> 00:43:23.000
+to the right. Okay. And we found that uh
+the node at location 24 is basically the
+
+00:43:23.000 --> 00:43:28.000
+largest. So we're going to keep it. So if
+largest is equal to I then break you
+
+00:43:28.000 --> 00:43:32.000
+don't have to do any shifting. Okay I mean
+this is one way of figuring out the
+
+00:43:32.000 --> 00:43:38.000
+largest. You can figure it out using
+different way but this is one way. Now
+
+00:43:38.000 --> 00:43:42.000
+in case we find the largest whether it is
+the left or the right we're going to
+
+00:43:42.000 --> 00:43:49.000
+swap ai with the largest and then keep
+doing that. Okay. Now I is the largest
+
+00:43:49.000 --> 00:43:54.000
+and we're going to keep doing that. find
+the left and the right and decide which
+
+00:43:54.000 --> 00:44:00.000
+one is the largest inorder to move down.
+Okay, this is another example of
+
+00:44:00.000 --> 00:44:05.000
+shift down. Let's say that we need to
+shift down a of one. I mean this is I
+
+00:44:05.000 --> 00:44:10.000
+mean the he the name of the array is a and
+we need to shift down uh location
+
+00:44:10.000 --> 00:44:16.000
+one. So as you can see here we have four.
+So inorder to shift down four we
+
+00:44:16.000 --> 00:44:20.000
+need to compare it with the largest which
+is 14.
+
+00:44:20.000 --> 00:44:27.000
+uh then four will be at location uh at
+this location we need to compare
+
+00:44:27.000 --> 00:44:34.000
+it with uh the largest which is eight and
+we will do shift down I mean the
+
+00:44:34.000 --> 00:44:40.000
+fation is still and then here we have
+reached the last I mean we cannot move
+
+00:44:40.000 --> 00:44:45.000
+any uh longer than that I mean after that
+we're going to do break why is that
+
+00:44:45.000 --> 00:44:50.000
+because I mean the left and the right of
+uh the node at this location will be
+
+00:44:50.000 --> 00:44:55.000
+larger than n. So we're not going to move
+more. Okay. So how many shift
+
+00:44:55.000 --> 00:45:00.000
+operations we performed? Two shift
+operations. And this is I mean the final
+
+00:45:00.000 --> 00:45:04.000
+form of the heap after uh the adjustment.
+
+00:45:04.000 --> 00:45:09.000
+Now so far we have discussed two basic
+function which is called utility
+
+00:45:09.000 --> 00:45:13.000
+functions or helping functions for the
+heap. And the basic idea of these
+
+00:45:13.000 --> 00:45:21.000
+functions uh is um to maintain the heap
+properties either by shifting elements
+
+00:45:21.000 --> 00:45:29.000
+with lower uh lowest value down uh or
+shifting element with highest value up
+
+00:45:29.000 --> 00:45:34.000
+toward the root. Okay. Now let's study the
+two basic operations which are
+
+00:45:34.000 --> 00:45:41.000
+insert and remove. Let's start with
+insert. Insert is pretty much easy. What
+
+00:45:41.000 --> 00:45:46.000
+we're going to do it's basically three
+three steps. Step number one
+
+00:45:46.000 --> 00:45:51.000
+because we are inserting a new element. So
+we need to increase the hip size by
+
+00:45:51.000 --> 00:45:55.000
+one. So let's say that the hip size is
+nine. Now it's going to be 10. If it is
+
+00:45:55.000 --> 00:46:01.000
+10, it's going to be 11 and so on. Now
+after increasing the hip size by one,
+
+00:46:01.000 --> 00:46:05.000
+we're going to assign the new value. So
+you are giving me a new key element, a
+
+00:46:05.000 --> 00:46:13.000
+new x. We're going to assign uh then h of
+uh this new location that we have
+
+00:46:13.000 --> 00:46:19.000
+opened uh we're going to assign x to it or
+the key element to it. Now after
+
+00:46:19.000 --> 00:46:25.000
+performing this operation uh then after
+inserting a new element
+
+00:46:25.000 --> 00:46:29.000
+there should be a violation uh on the heap
+property at this specific
+
+00:46:29.000 --> 00:46:35.000
+location which is location n + one. So
+basically the hip is of size n. So we're
+
+00:46:35.000 --> 00:46:41.000
+going to open a new space at location n +
+one. Insert this element at this
+
+00:46:41.000 --> 00:46:45.000
+location which is in plus one. Now there
+should be a violation at this location
+
+00:46:45.000 --> 00:46:50.000
+which is in plus one. So we're going to
+call shift up. During the insert we
+
+00:46:50.000 --> 00:46:55.000
+always call shift up because when we
+insert I mean the insertion occur at the
+
+00:46:55.000 --> 00:47:00.000
+bottom levels at the leaves. So we're
+going to call shift up. I mean before uh
+
+00:47:00.000 --> 00:47:06.000
+checking the code let's go and see what
+will happen here. Let's assume that we
+
+00:47:06.000 --> 00:47:13.000
+want to insert 15. I mean before I mean
+this tree has one uh has um 10
+
+00:47:13.000 --> 00:47:19.000
+elements. They are from location zero
+until 9 and it's a heap basically. Now
+
+00:47:19.000 --> 00:47:24.000
+let's say that I want to insert a new
+value which is 15. Now the first step is
+
+00:47:24.000 --> 00:47:30.000
+to open a new space for uh this new value
+which is at location 10
+
+00:47:30.000 --> 00:47:36.000
+and insert 15 at this location. This is
+step number one. Now this location I
+
+00:47:36.000 --> 00:47:41.000
+know this location it's n + one which is
+basically 10. Now there should be a
+
+00:47:41.000 --> 00:47:46.000
+violation at this uh at the heap property
+because of this insertion. So I'm going
+
+00:47:46.000 --> 00:47:50.000
+to call shift up and here no need to call
+shift down because usually the
+
+00:47:50.000 --> 00:47:57.000
+insertion happens at uh the bottom of the
+tree or happens at the uh as the
+
+00:47:57.000 --> 00:48:02.000
+last element of the tree. So at leaf
+levels. So we don't have to call shift
+
+00:48:02.000 --> 00:48:08.000
+down just call shift up. Now if we want to
+call shift up it means that uh I mean
+
+00:48:08.000 --> 00:48:12.000
+the shift up will take care of this
+violation. So shift up will shift 15
+
+00:48:12.000 --> 00:48:18.000
+first and it will replace seven and it
+will shift it again and it will replace
+
+00:48:18.000 --> 00:48:24.000
+14. So two shift operations will occur and
+
+00:48:24.000 --> 00:48:28.000
+item is inserted. heap property is
+maintained and this is
+
+00:48:28.000 --> 00:48:34.000
+basically the insert operation. So if you
+take a look at the code basically I
+
+00:48:34.000 --> 00:48:41.000
+mean assuming that the uh knowing that the
+the he is basically an uh a vector.
+
+00:48:41.000 --> 00:48:47.000
+So first a dot push back so push back
+basically add the element at the end of
+
+00:48:47.000 --> 00:48:54.000
+the vector. Now the size of the vector
+will automatically be increased by one.
+
+00:48:54.000 --> 00:49:01.000
+Then we're going to call shift up at the
+location a of size minus one. Okay, a of
+
+00:49:01.000 --> 00:49:06.000
+size is the number of element. Minus one
+means the last element. Now shift up
+
+00:49:06.000 --> 00:49:11.000
+will take care of all the shifting
+operation. So the complexity of the
+
+00:49:11.000 --> 00:49:17.000
+insert is proportional to the complexity
+of the shift operation because insert
+
+00:49:17.000 --> 00:49:23.000
+basically perform one two operations which
+requires O of one which is insert
+
+00:49:23.000 --> 00:49:29.000
+a new element. I mean add element at the
+end like append this new element which
+
+00:49:29.000 --> 00:49:34.000
+is called store of one then call the shift
+up which will take care of
+
+00:49:34.000 --> 00:49:38.000
+maintaining the heap property and the
+complexity of shift up is log n. So the
+
+00:49:38.000 --> 00:49:44.000
+total complexity of the shift operation is
+of log n. See that's why a heap is
+
+00:49:44.000 --> 00:49:49.000
+considered an efficient data structure.
+It's better than the ordinary array or
+
+00:49:49.000 --> 00:49:55.000
+even the ordinary vector. And in the
+future if you are really interested in
+
+00:49:55.000 --> 00:50:00.000
+building uh a data structure that is
+efficient and you prefer to use vectors
+
+00:50:00.000 --> 00:50:04.000
+or array make it in a form of heap and the
+
+00:50:04.000 --> 00:50:09.000
+insertion uh will be uh no more than
+login.
+
+00:50:09.000 --> 00:50:15.000
+Now this is in term of insertion. Now how
+about deletion?
+
+00:50:15.000 --> 00:50:19.000
+Now deletion is also simple. So what we're
+going to do in the deletion
+
+00:50:19.000 --> 00:50:25.000
+process, I'm going to provide you with the
+location where to delete. Okay. So I
+
+00:50:25.000 --> 00:50:30.000
+need node at location two to be deleted or
+I need node at location three to be
+
+00:50:30.000 --> 00:50:34.000
+deleted. So what I'm going to do is I'm
+going to take the last element which is
+
+00:50:34.000 --> 00:50:42.000
+at location n minus one and put it uh
+replace uh this deleted element by the
+
+00:50:42.000 --> 00:50:48.000
+last element because I mean I want to
+maintain the heap property. Now after I
+
+00:50:48.000 --> 00:50:55.000
+perform this change I know that this
+location okay has a violation at the he
+
+00:50:55.000 --> 00:51:01.000
+property. So I'm going to call either
+shift up or shift down one of them okay
+
+00:51:01.000 --> 00:51:05.000
+inorder to maintain the heap property. So
+basically replace the element to be
+
+00:51:05.000 --> 00:51:10.000
+deleted with the last element because I
+mean the list was of size n now it's
+
+00:51:10.000 --> 00:51:15.000
+going to be n minus one. So we're going to
+take the element at location size
+
+00:51:15.000 --> 00:51:21.000
+minus one or n minus one and put it at the
+deleted to to replace the deleted
+
+00:51:21.000 --> 00:51:29.000
+element. Then I mean the size of the
+vector or the array will be decremented.
+
+00:51:29.000 --> 00:51:34.000
+Then we know that at this location where
+the replacement happened there should be
+
+00:51:34.000 --> 00:51:38.000
+a violation at the heap property. Now
+we're gonna do we're gonna maintain the
+
+00:51:38.000 --> 00:51:43.000
+heap property by calling shift up or shift
+down whichever we uh I mean uh or
+
+00:51:43.000 --> 00:51:49.000
+both. I mean we're going to call shift up
+and if uh
+
+00:51:49.000 --> 00:51:53.000
+shift up is not necessary we're going to
+call shift down again and shift down
+
+00:51:53.000 --> 00:51:58.000
+will either perform the shifting or if
+it's not necessary nothing will happen.
+
+00:51:58.000 --> 00:52:03.000
+I mean for example let's take a look at
+this uh heap. Now let's say that I want
+
+00:52:03.000 --> 00:52:08.000
+to remove uh delete zero. Okay, delete
+zero means that I want to delete the
+
+00:52:08.000 --> 00:52:12.000
+root node. So what will happen is that
+where is the
+
+00:52:12.000 --> 00:52:16.000
+last element? This is the last element in
+the tree. So we're going to take one
+
+00:52:16.000 --> 00:52:23.000
+and replace it with 16. Now after
+performing that there is a violation at
+
+00:52:23.000 --> 00:52:28.000
+the heap property. So we know that this
+violation takes place at location zero.
+
+00:52:28.000 --> 00:52:34.000
+So we're going to call shift up and shift
+down and
+
+00:52:34.000 --> 00:52:40.000
+one of them will will do the shifting or
+uh both of them will uh will not work at
+
+00:52:40.000 --> 00:52:45.000
+all. I mean if it's not I mean what if the
+element here was like large enough.
+
+00:52:45.000 --> 00:52:50.000
+So uh decrease the size of the list by
+one. So now the list instead of having
+
+00:52:50.000 --> 00:52:56.000
+like n element it's now having two uh n
+minus one element. And then we need to
+
+00:52:56.000 --> 00:53:02.000
+shift down one. inorder to shift down one,
+it's going to be uh shifted uh
+
+00:53:02.000 --> 00:53:10.000
+replace u 14 and then eight and then four.
+Why is that? Why did I follow this
+
+00:53:11.000 --> 00:53:17.000
+road? Because I'm always comparing with
+the largest child. So the largest is 14.
+
+00:53:17.000 --> 00:53:21.000
+We're going to put one in in place of 14.
+Now the largest is eight. We're
+
+00:53:21.000 --> 00:53:25.000
+going to put one in place of eight. And
+then the largest is four. We're going to
+
+00:53:25.000 --> 00:53:32.000
+put one and shift uh in place of uh four.
+And in this way we have shifted
+
+00:53:32.000 --> 00:53:39.000
+our one. We have shifted down one. So
+basically
+
+00:53:39.000 --> 00:53:43.000
+the remove is also three basic operations.
+
+00:53:43.000 --> 00:53:49.000
+uh replace the last element of the array
+or the last element of the uh the
+
+00:53:49.000 --> 00:53:57.000
+complete tree by the remove uh the deleted
+element then uh call shift up
+
+00:53:58.000 --> 00:54:03.000
+and shift down inorder to maintain the
+heap property. So here inorder to remove
+
+00:54:03.000 --> 00:54:10.000
+an item okay I mean first make sure that
+the size is I mean the i is within the
+
+00:54:10.000 --> 00:54:17.000
+range like what if the list size the he is
+of size nine and I ask you to remove
+
+00:54:17.000 --> 00:54:23.000
+element as size at location 12 then you
+have to like uh throw an exception
+
+00:54:23.000 --> 00:54:28.000
+invalid index now let's assume that I want
+to remove so
+
+00:54:28.000 --> 00:54:33.000
+uh if I want to return the remove element
+removed is equal to a of i and
+
+00:54:33.000 --> 00:54:40.000
+at the end I'm going to return removed
+then t uh of type t last is equal to a
+
+00:54:40.000 --> 00:54:46.000
+dot uh back it means that I'm going to
+remove the uh I'm going to
+
+00:54:46.000 --> 00:54:51.000
+take the last element in the vector
+because a is basically a vector and it's
+
+00:54:51.000 --> 00:54:56.000
+going to call last then a popback it means
+that I'm going
+
+00:54:56.000 --> 00:55:02.000
+to decrease the size of the vector by one
+Okay. So if I'm using just ordinary
+
+00:55:02.000 --> 00:55:08.000
+array instead of last equal a dot back
+it's going to be last equal a uh of n
+
+00:55:08.000 --> 00:55:16.000
+minus one and n= n minus one. Okay. Then
+what we're going to do is if I is less
+
+00:55:16.000 --> 00:55:21.000
+than size, yeah, I want to make sure that
+
+00:55:21.000 --> 00:55:27.000
+after the what if I ask you to delete the
+elements one at the last location,
+
+00:55:27.000 --> 00:55:31.000
+then in this case there is no need. That's
+why I'm asking after adjusting
+
+00:55:31.000 --> 00:55:37.000
+the size and everything. If I is less than
+a dot size, then what we're going
+
+00:55:37.000 --> 00:55:44.000
+to do, we're going to replace a of i by
+the last element. Okay? And then we're
+
+00:55:44.000 --> 00:55:49.000
+going to call shift up for location i and
+shift down for location i inorder
+
+00:55:49.000 --> 00:55:53.000
+to maintain the head property. Now in the
+removal, why do we call shift up and
+
+00:55:53.000 --> 00:55:59.000
+shift down? Because I cannot control uh
+which element to be removed. I mean in
+
+00:55:59.000 --> 00:56:04.000
+the insertion we always insert at the end
+and then call shift up to maintain
+
+00:56:04.000 --> 00:56:07.000
+the head property. In the deletion I mean
+I can delete the first element, the
+
+00:56:07.000 --> 00:56:11.000
+last element, the middle element. So
+that's why we call shift up and shift
+
+00:56:11.000 --> 00:56:16.000
+down. Okay. What is the complexity? The
+complexity is proportional to the
+
+00:56:16.000 --> 00:56:20.000
+complexity of shift up or shift down which
+is log n. So basically the
+
+00:56:20.000 --> 00:56:26.000
+complexity is log n. Okay. Now everything
+that we have studied on max
+
+00:56:26.000 --> 00:56:32.000
+heap can be also uh repeated to minimum
+heap. The only difference between
+
+00:56:32.000 --> 00:56:39.000
+minimum heap and max heap is that the root
+element is the minimum element and
+
+00:56:39.000 --> 00:56:47.000
+always the element u uh the parent is
+smaller than or equal
+
+00:56:47.000 --> 00:56:53.000
+than any of its children. Now if you want
+to redo uh or rewrite a data
+
+00:56:53.000 --> 00:56:58.000
+structure for minimum heap it's going to
+be similar but always you need to make
+
+00:56:58.000 --> 00:57:05.000
+sure that I is uh I mean uh when it come
+to shifting up or shifting down you need
+
+00:57:05.000 --> 00:57:12.000
+to make sure that always parent is less
+than not greater than okay
+
+00:57:12.000 --> 00:57:18.000
+uh and this is it inshallah uh next time
+we're going to continue with graph uh I
+
+00:57:18.000 --> 00:57:24.000
+If you have any questions, I'm uh ready to
+answer
+
+00:57:24.000 --> 00:57:26.784
+uh the questions.

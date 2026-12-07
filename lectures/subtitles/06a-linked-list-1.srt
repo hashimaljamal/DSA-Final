@@ -1,0 +1,2258 @@
+1
+00:00:02,000 --> 00:00:06,000
+Hello, welcome to data structure and
+algorithms. This is Dr. Ameera Jaradat and
+
+2
+00:00:06,000 --> 00:00:13,000
+today we're going to continue our talk uh
+which is from chapter 3 uh that
+
+3
+00:00:13,000 --> 00:00:18,000
+explains lists in general. Previously
+we've explained or we've been through
+
+4
+00:00:18,000 --> 00:00:25,000
+vectors and today we're going to uh we're
+going to talk about linked list and
+
+5
+00:00:25,000 --> 00:00:30,000
+specifically singly linked list. So let's
+start.
+
+6
+00:00:30,000 --> 00:00:37,000
+Now just a quick reminder um to inform you
+where we are at. So you know that uh
+
+7
+00:00:37,000 --> 00:00:44,000
+CMP 305 has course learning outcomes and
+we are currently at learning outcome
+
+8
+00:00:44,000 --> 00:00:50,000
+number two which is implementing abstract
+data type uh such as vectors,
+
+9
+00:00:50,000 --> 00:00:56,000
+lists, stacks, cues, trees, heaps,
+priority queue, hash tables and graphs.
+
+10
+00:00:56,000 --> 00:01:01,000
+We've discussed vectors before and today
+we're going to go through lists
+
+11
+00:01:01,000 --> 00:01:08,000
+specifically linked lists as I say I mean
+linked lists we have
+
+12
+00:01:08,000 --> 00:01:13,000
+variety of linked lists we can build stack
+Q circular linked list dly linked
+
+13
+00:01:13,000 --> 00:01:19,000
+list so in today's lecture we're going to
+focus on singly linked list which
+
+14
+00:01:19,000 --> 00:01:25,000
+will be an introduction to uh linked lists
+in general
+
+15
+00:01:25,000 --> 00:01:32,000
+So a linked list is a data structure that
+is made of chain of node objects.
+
+16
+00:01:32,000 --> 00:01:40,000
+Now each node is uh consider each node as
+a box or a container as you can see
+
+17
+00:01:40,000 --> 00:01:46,000
+here that contains two fields basically
+one field where the actual data is
+
+18
+00:01:46,000 --> 00:01:51,000
+stored and the other field is of type
+pointer and it's usually point to the
+
+19
+00:01:51,000 --> 00:01:58,000
+next node. Okay. So imagine linked list as
+
+20
+00:01:58,000 --> 00:02:06,000
+a chain of nodes. Okay. Each pointing to
+one another. Now
+
+21
+00:02:06,000 --> 00:02:11,000
+for the linked list we have to have a
+pointer. Usually we call it head pointer
+
+22
+00:02:11,000 --> 00:02:18,000
+or first which is basically a pointer of
+type
+
+23
+00:02:18,000 --> 00:02:24,000
+uh pointer node that points to the first
+node or to the beginning of the link
+
+24
+00:02:24,000 --> 00:02:32,000
+list. Okay. And then each node using its
+will use its next pointer to
+
+25
+00:02:32,000 --> 00:02:36,000
+point to the next node and so on until we
+reach the last node where the last
+
+26
+00:02:36,000 --> 00:02:42,000
+node will point to null. And this is like
+an indication that the linked list is
+
+27
+00:02:42,000 --> 00:02:49,000
+now I mean this is the end of the linked
+list. Okay. So we can distinguish the
+
+28
+00:02:49,000 --> 00:02:54,000
+beginning of the linked list using the hit
+pointer
+
+29
+00:02:54,000 --> 00:02:59,000
+and the last node usually the next of the
+last node
+
+30
+00:02:59,000 --> 00:03:04,000
+uh usually the next pointer of the last
+node contains null.
+
+31
+00:03:04,000 --> 00:03:12,000
+Now inorder to distinguish or uh
+differentiate between linked list and
+
+32
+00:03:12,000 --> 00:03:17,000
+array let's I mean uh use this example.
+
+33
+00:03:17,000 --> 00:03:22,000
+Now both linked list and array are a data
+structure that is used to store a
+
+34
+00:03:22,000 --> 00:03:28,000
+sequence of elements a linear sequence. So
+let's say that I want to implement
+
+35
+00:03:28,000 --> 00:03:35,000
+this linear sequence which contains 10 45
+57. If I want to use array whether it
+
+36
+00:03:35,000 --> 00:03:40,000
+is static or dynamic array. What the
+system will do is it will go to
+
+37
+00:03:40,000 --> 00:03:46,000
+the main memory and find three consecutive
+memory location. They need
+
+38
+00:03:46,000 --> 00:03:53,000
+to be continuous or consecutive. Okay.
+Each of size the size of the data type.
+
+39
+00:03:53,000 --> 00:04:00,000
+For example, in this case we have integer.
+So the system uh or the storage
+
+40
+00:04:00,000 --> 00:04:08,000
+allocator will go to the main memory and
+find a place that can hold at least
+
+41
+00:04:08,000 --> 00:04:16,000
+three consecutive memory locations each of
+size four. Now the starting address
+
+42
+00:04:16,000 --> 00:04:23,000
+of this data structure will be saved
+inside the name of the array. As if you
+
+43
+00:04:23,000 --> 00:04:28,000
+remember, usually the name of the array is
+a pointer that points to the first um
+
+44
+00:04:28,000 --> 00:04:34,000
+element of the array. And then we can save
+our data inside of
+
+45
+00:04:34,000 --> 00:04:42,000
+each uh location 10 45 57. Now looking at
+this view, you can actually see that
+
+46
+00:04:43,000 --> 00:04:51,000
+the physical view of this array is
+identical to the logical view. Okay, I
+
+47
+00:04:51,000 --> 00:04:58,000
+mean physically we have this is the way
+that data uh data is saved inside of the
+
+48
+00:04:58,000 --> 00:05:04,000
+of the array in the main memory. Three
+consecutive memory location each holds
+
+49
+00:05:04,000 --> 00:05:10,000
+an integer and the memory address need to
+be also
+
+50
+00:05:10,000 --> 00:05:15,000
+continuous like the start starting from
+the starting address. Let's say that the
+
+51
+00:05:15,000 --> 00:05:19,000
+starting address like let's assume that
+the starting address inside of the main
+
+52
+00:05:19,000 --> 00:05:27,000
+memory 100. So the next uh value which is
+45 need to be at the location 104.
+
+53
+00:05:29,000 --> 00:05:35,000
+The next at 108 and if there is a next
+element it's going to be at location 112
+
+54
+00:05:35,000 --> 00:05:42,000
+and so on. Now the only difference and me
+as a
+
+55
+00:05:42,000 --> 00:05:47,000
+programmer or as a user when I imagine the
+array this is how I imagine the
+
+56
+00:05:47,000 --> 00:05:53,000
+array. I imagine three consecutive uh
+locations
+
+57
+00:05:53,000 --> 00:05:58,000
+uh starting from the first until the last.
+The only difference and they are
+
+58
+00:05:58,000 --> 00:06:03,000
+subscripted by 012. Okay. The only
+difference between the logical view and
+
+59
+00:06:03,000 --> 00:06:09,000
+the physical view okay is the starting
+address which is basically does not make
+
+60
+00:06:09,000 --> 00:06:15,000
+any I mean uh any important difference I
+mean it does not affect the view because
+
+61
+00:06:15,000 --> 00:06:21,000
+in the main memory we cannot always find
+location that starts at exactly zero
+
+62
+00:06:21,000 --> 00:06:27,000
+okay so the starting address the only
+difference is that there's
+
+63
+00:06:27,000 --> 00:06:32,000
+the starting address in the physical view
+is the actual memory location and
+
+64
+00:06:32,000 --> 00:06:37,000
+the starting address in the logical view
+is starting from zero all the time and
+
+65
+00:06:37,000 --> 00:06:42,000
+we can do the mapping I mean the storage
+allocator can do the mapping easily
+
+66
+00:06:42,000 --> 00:06:48,000
+using a formula that will not take more
+than O of N. Now this is with regards to
+
+67
+00:06:48,000 --> 00:06:55,000
+the array and as you can see by default we
+have the subscript we can directly
+
+68
+00:06:55,000 --> 00:07:01,000
+access the first element by saying data of
+zero. If I want to access uh uh
+
+69
+00:07:01,000 --> 00:07:08,000
+element at location two, I can just say
+return data of two or print data of two.
+
+70
+00:07:08,000 --> 00:07:14,000
+Okay. Now let's imagine or let's
+understand
+
+71
+00:07:14,000 --> 00:07:20,000
+how to store the same data using linked
+list. Now inorder to store this data
+
+72
+00:07:20,000 --> 00:07:26,000
+using linked list, we have three elements.
+Now each element we have to
+
+73
+00:07:26,000 --> 00:07:31,000
+find a node for each element. Okay, it's
+like a nest. Each element need to be in
+
+74
+00:07:31,000 --> 00:07:38,000
+its nest and our nest here is the node. So
+what will happen here is that first
+
+75
+00:07:38,000 --> 00:07:46,000
+the system or the storage allocator will
+find a memory location of size node. And
+
+76
+00:07:46,000 --> 00:07:52,000
+we know that node contains is a it's a box
+or a container that contains two
+
+77
+00:07:52,000 --> 00:08:00,000
+fields data field and pointer field. So it
+will find a place for the first node
+
+78
+00:08:00,000 --> 00:08:06,000
+and it will save 10 in the first node and
+usually it will return the address I
+
+79
+00:08:06,000 --> 00:08:10,000
+mean the storage allocator will return the
+address of the first node and we
+
+80
+00:08:10,000 --> 00:08:15,000
+have to save the address in the first node
+in some pointer usually we call it
+
+81
+00:08:15,000 --> 00:08:22,000
+hit pointer because hit pointer is our
+connection to the linked list. If we lost
+
+82
+00:08:22,000 --> 00:08:27,000
+our connection to the first node, if hit
+pointer lost its connection to the first
+
+83
+00:08:27,000 --> 00:08:32,000
+node, then the whole linked list is
+completely going to be lost.
+
+84
+00:08:32,000 --> 00:08:38,000
+Now for 45, the system will fetch the main
+
+85
+00:08:38,000 --> 00:08:46,000
+memory, try to find a location that can
+hold a node, which is two fields. In the
+
+86
+00:08:46,000 --> 00:08:52,000
+data field, it will save 45. In the next
+field, it's supposed to save an address
+
+87
+00:08:52,000 --> 00:09:00,000
+of the next node and the next field of
+node number one which contains 10 okay
+
+88
+00:09:00,000 --> 00:09:07,000
+will uh will point to this node. So the uh
+the address of this node for example
+
+89
+00:09:07,000 --> 00:09:15,000
+which is 706 will be saved in no uh in
+node number one. So as you can see headp
+
+90
+00:09:15,000 --> 00:09:21,000
+pointer contains the address of the first
+node here 101. Now node number one
+
+91
+00:09:21,000 --> 00:09:29,000
+contains the address of node number two
+which means that I know that 10 then 45.
+
+92
+00:09:29,000 --> 00:09:36,000
+Now the same for node three the storage
+allocator will find a place for a node
+
+93
+00:09:36,000 --> 00:09:41,000
+and the address of this node need to be
+saved inside the next pointer of the
+
+94
+00:09:41,000 --> 00:09:46,000
+second node and because this is the last
+node the next n pointer of this last
+
+95
+00:09:46,000 --> 00:09:53,000
+node will contains will contain null and
+the data is 57. Now as you can see
+
+96
+00:09:53,000 --> 00:10:00,000
+this data structure is by default a
+sequential has a sequential view.
+
+97
+00:10:00,000 --> 00:10:07,000
+There is no indexing here. Okay. And the
+memory allocation does not necessarily
+
+98
+00:10:07,000 --> 00:10:11,000
+need to be consecutive or continuous. Like
+you can have the first node at the
+
+99
+00:10:11,000 --> 00:10:16,000
+end of the memory, the last node at the
+beginning of the memory, uh the middle
+
+100
+00:10:16,000 --> 00:10:23,000
+node somewhere in I mean whenever we find
+the system find a place for a node
+
+101
+00:10:23,000 --> 00:10:27,000
+or a free space for a node because the
+system operating system usually keeps
+
+102
+00:10:27,000 --> 00:10:34,000
+track of free space and used space. It
+goes to the the free space and find a
+
+103
+00:10:34,000 --> 00:10:39,000
+location that is large enough for this
+node and it will allocate this location
+
+104
+00:10:39,000 --> 00:10:44,000
+or use this location and return the
+address of this location.
+
+105
+00:10:44,000 --> 00:10:49,000
+So there is no indexing. It's by default
+sequential because hit
+
+106
+00:10:49,000 --> 00:10:54,000
+pointer point to the first node, the first
+node using its next pointer point
+
+107
+00:10:54,000 --> 00:10:58,000
+to the next node, the next point to the
+third node and so on and so on until the
+
+108
+00:10:58,000 --> 00:11:04,000
+last node is pointing to L. There is no
+indexing at all. So it does not support
+
+109
+00:11:04,000 --> 00:11:10,000
+direct access. If you want to go to node
+number three, you have to start to visit
+
+110
+00:11:10,000 --> 00:11:16,000
+node number one, then hop to node number
+two, then go to node number three. Okay.
+
+111
+00:11:16,000 --> 00:11:22,000
+So by default it's a sequential axis. But
+the good thing about
+
+112
+00:11:22,000 --> 00:11:29,000
+linked list is it does not uh I mean I
+have three nodes. I just need three
+
+113
+00:11:29,000 --> 00:11:35,000
+nodes. These three nodes or these three
+location does not necessarily need to be
+
+114
+00:11:35,000 --> 00:11:40,000
+consecutive or continuous. Any place in
+the memory is good. I mean any location
+
+115
+00:11:40,000 --> 00:11:46,000
+in the memory just we need to keep track
+of the first pointer that points to the
+
+116
+00:11:46,000 --> 00:11:51,000
+first node and keep track that each node
+will point to the next node.
+
+117
+00:11:51,000 --> 00:11:57,000
+That's why it is very important to hold on
+to the headpointer because if
+
+118
+00:11:57,000 --> 00:12:02,000
+you if we lose lose our connection with
+the first node the whole linked list will
+
+119
+00:12:02,000 --> 00:12:07,000
+be lost. Okay. So this is basically the
+the difference.
+
+120
+00:12:07,000 --> 00:12:13,000
+So as you can see in linked list the
+logical view is different from the the
+
+121
+00:12:13,000 --> 00:12:19,000
+physical view. I mean logically the
+programmer or the user see the linked list
+
+122
+00:12:19,000 --> 00:12:26,000
+as set of nodes like each on uh pointing
+to each other. So I see three
+
+123
+00:12:26,000 --> 00:12:31,000
+consecutive numbers. So I imagine three
+consecutive nodes but in reality
+
+124
+00:12:31,000 --> 00:12:35,000
+physically we have three nodes but they
+are not
+
+125
+00:12:35,000 --> 00:12:43,000
+necessarily consecutive. Any node can be
+anywhere. We only manage to uh make them
+
+126
+00:12:44,000 --> 00:12:49,000
+as a chain using the next pointer in each
+node. So the next pointer in each
+
+127
+00:12:49,000 --> 00:12:55,000
+node point to the next node and so on. So
+basically these are the basic
+
+128
+00:12:55,000 --> 00:13:02,000
+differences between array and linked list.
+Okay. So in array elements are stored in
+
+129
+00:13:02,000 --> 00:13:06,000
+contiguous memory allocation. In linked
+list element can be stored anywhere in
+
+130
+00:13:06,000 --> 00:13:11,000
+the main memory and they are connected
+using pointers.
+
+131
+00:13:11,000 --> 00:13:19,000
+Array supports random access or direct
+access. So you can visit any any item
+
+132
+00:13:19,000 --> 00:13:26,000
+directly without I mean without any cost
+extra cost. If you want to go to uh
+
+133
+00:13:26,000 --> 00:13:31,000
+element or access element at location
+three just say array of three. If you
+
+134
+00:13:31,000 --> 00:13:36,000
+want to access element at location four
+just say array of four and like if you
+
+135
+00:13:36,000 --> 00:13:42,000
+want to tra uh and I mean it basically
+does not cost anything but linked list it
+
+136
+00:13:42,000 --> 00:13:48,000
+supports sequential access. So inorder to
+visit for example node at location n
+
+137
+00:13:48,000 --> 00:13:54,000
+you have to visit all nodes starting from
+node at location one then two then
+
+138
+00:13:54,000 --> 00:13:59,000
+three then four until you reach uh node at
+location n.
+
+139
+00:13:59,000 --> 00:14:04,000
+regarding the insertion and deletion as we
+we we're going to see later I mean we
+
+140
+00:14:04,000 --> 00:14:09,000
+know that in arrays in general whether it
+is dynamic array or static array if
+
+141
+00:14:09,000 --> 00:14:15,000
+you want to insert any element it involves
+data movement okay except that
+
+142
+00:14:15,000 --> 00:14:20,000
+if you want to insert at the end any
+insertion requires data movement which
+
+143
+00:14:20,000 --> 00:14:25,000
+is like shifting and for the insertion we
+do shift up the same thing for
+
+144
+00:14:25,000 --> 00:14:30,000
+deletion any deletion except for deleting
+the last element requires data
+
+145
+00:14:30,000 --> 00:14:37,000
+movement which is we have seen that in
+doing shift down or shift lift. This is
+
+146
+00:14:37,000 --> 00:14:42,000
+not the case in linked list. In linked list
+insertion and deletion can be performed
+
+147
+00:14:42,000 --> 00:14:48,000
+using just rearrangement of pointers
+without doing
+
+148
+00:14:48,000 --> 00:14:53,000
+any shift at all. And this is what we're
+going to learn later inshallah.
+
+149
+00:14:53,000 --> 00:14:56,000
+Now as we discussed previously we said
+that
+
+150
+00:14:56,000 --> 00:15:03,000
+linked list is basically a collection or
+chain of nodes. Each node is pointing to
+
+151
+00:15:03,000 --> 00:15:08,000
+the one another. The first node is
+designated by I mean the location of the
+
+152
+00:15:08,000 --> 00:15:13,000
+first node is saved in pointer which is
+called headpointer. I mean some
+
+153
+00:15:13,000 --> 00:15:18,000
+resources call it head. Some resources
+call it front or first. And the last
+
+154
+00:15:18,000 --> 00:15:22,000
+node is the node that where the next
+pointer
+
+155
+00:15:22,000 --> 00:15:28,000
+is pointing to null. And actually null or
+null btr is a reserved word in C++.
+
+156
+00:15:28,000 --> 00:15:36,000
+It means nothing. Usually equals zero but
+it means nothing. Now
+
+157
+00:15:36,000 --> 00:15:42,000
+we want to build our data structure of
+this linked list. Okay. Now inorder to
+
+158
+00:15:42,000 --> 00:15:47,000
+build the data structure as you can see we
+have the component of this linked list
+
+159
+00:15:47,000 --> 00:15:54,000
+is a nodes and each node is basically
+contains two field. I mean the
+
+160
+00:15:54,000 --> 00:16:00,000
+node can contains many fields but at least
+we have to have two fields one for
+
+161
+00:16:00,000 --> 00:16:08,000
+the data and one for uh of type pointer
+that points to the next node.
+
+162
+00:16:08,000 --> 00:16:16,000
+Now inorder to build this node we can use
+either I mean let's go to C++ and
+
+163
+00:16:16,000 --> 00:16:22,000
+try to find or figure out which data
+structure allows us to to save two
+
+164
+00:16:22,000 --> 00:16:27,000
+different uh data element of at least two
+different data element of two types
+
+165
+00:16:27,000 --> 00:16:34,000
+two different types it's either class or
+strruct okay I mean strct is it's very
+
+166
+00:16:34,000 --> 00:16:39,000
+simple and it's like Um uh
+
+167
+00:16:39,000 --> 00:16:46,000
+it's like the C++ inherited strct from C.
+Uh in C language there was uh it did
+
+168
+00:16:46,000 --> 00:16:51,000
+not have class at all. It has only strct
+which is a data structure that allows
+
+169
+00:16:51,000 --> 00:16:57,000
+the programmer to have more than one
+element of different type. Or we can go
+
+170
+00:16:57,000 --> 00:17:03,000
+ahead and use class because I mean C++ has
+a class which is more
+
+171
+00:17:03,000 --> 00:17:08,000
+uh which is like um more uh improved
+
+172
+00:17:08,000 --> 00:17:13,000
+version of the strct because in class we
+can declare data member and data
+
+173
+00:17:13,000 --> 00:17:19,000
+function as well. So we're going to use
+class but it's going to be a lightweight
+
+174
+00:17:19,000 --> 00:17:26,000
+class that contains only two data member
+the data part and the next part. Okay.
+
+175
+00:17:26,000 --> 00:17:31,000
+So this is how our class node going to be.
+We're going of type class. We're
+
+176
+00:17:31,000 --> 00:17:38,000
+going to declare node and this node
+contains basically two uh two fields.
+
+177
+00:17:38,000 --> 00:17:45,000
+The first field is I mean uh we will have
+of type let's say let's assume that
+
+178
+00:17:45,000 --> 00:17:50,000
+u I'm going to declare a linked list or
+node of type integer. So of type integer
+
+179
+00:17:50,000 --> 00:17:55,000
+it's going to be the data. I mean if we
+want to if the node can be of any type
+
+180
+00:17:55,000 --> 00:18:03,000
+integer character string whatever okay and
+we we need to have a pointer okay
+
+181
+00:18:03,000 --> 00:18:10,000
+that point to a data of type node or a
+pointer of type node and initially this
+
+182
+00:18:10,000 --> 00:18:16,000
+pointer is equal to null. So in the future
+I can say okay I'm going to
+
+183
+00:18:16,000 --> 00:18:23,000
+declare head which is a pointer of type
+node and I mean this is our basic node.
+
+184
+00:18:23,000 --> 00:18:29,000
+If I say hit equal new node what does that
+mean? It means that I mean at the
+
+185
+00:18:29,000 --> 00:18:34,000
+beginning let let me remind you that when
+dealing with pointers and dynamic
+
+186
+00:18:34,000 --> 00:18:41,000
+memory allocation we have two uh very
+important operators uh new and delete.
+
+187
+00:18:41,000 --> 00:18:48,000
+New is basically a built-in C++ operator
+that will allocate a new storage and
+
+188
+00:18:48,000 --> 00:18:55,000
+delete uh will delete this storage and by
+saying delete it will like recycle
+
+189
+00:18:55,000 --> 00:19:01,000
+this storage send it to the free space. So
+when I say new node it means that the
+
+190
+00:19:01,000 --> 00:19:09,000
+system will go and allocate memory of size
+node. Okay. And in the heap the
+
+191
+00:19:09,000 --> 00:19:16,000
+storage allocator will create or allocate
+this loc a node in the heap and
+
+192
+00:19:16,000 --> 00:19:19,000
+the address of this node will be saved in
+the pointer which is called head
+
+193
+00:19:19,000 --> 00:19:25,000
+pointer. Now if I say head arrow data so
+the head will be pointing to this node.
+
+194
+00:19:25,000 --> 00:19:32,000
+If I say head arrow data equals 10, it
+will put in the data part 10. If I say
+
+195
+00:19:32,000 --> 00:19:37,000
+head arrow next equal null, it will put
+next uh null in the next part. Okay,
+
+196
+00:19:37,000 --> 00:19:44,000
+usually when dealing with um class, we use
+uh the dot as access specifier, but
+
+197
+00:19:44,000 --> 00:19:49,000
+since hit is a pointer, it's better to use
+the arrow, which is basically dash
+
+198
+00:19:49,000 --> 00:19:53,000
+and uh the greater than sign. So from now
+on, because we're dealing with
+
+199
+00:19:53,000 --> 00:20:00,000
+pointer, we're going to use arrow. Okay,
+so this is basically the node which is
+
+200
+00:20:00,000 --> 00:20:07,000
+the basic component of the linked list.
+Now before starting building our link
+
+201
+00:20:07,000 --> 00:20:15,000
+list which is uh duplication or which is I
+mean the linked list uh type basically
+
+202
+00:20:16,000 --> 00:20:21,000
+we're going to use the node as a nested
+class inside of this linked list because
+
+203
+00:20:21,000 --> 00:20:25,000
+the linked list consists of chain of
+nodes.
+
+204
+00:20:25,000 --> 00:20:31,000
+So the definition or the declaration of of
+the node will be a part of the
+
+205
+00:20:31,000 --> 00:20:37,000
+declaration of the linked list class. But
+before starting the linked list class,
+
+206
+00:20:37,000 --> 00:20:44,000
+let's understand basically the linked list
+and how do we insert elements, remove
+
+207
+00:20:44,000 --> 00:20:48,000
+elements and deal with the linked list.
+Okay, inorder to be able to understand
+
+208
+00:20:48,000 --> 00:20:54,000
+the functions of the linked list, let's
+say that we have this linked list. So we
+
+209
+00:20:54,000 --> 00:21:00,000
+all agreed that basically the linked list
+is chain of nodes and we know how to
+
+210
+00:21:00,000 --> 00:21:07,000
+create this node. Usually okay the most
+important pointer is the hit pointer
+
+211
+00:21:07,000 --> 00:21:15,000
+which has the uh address of the first
+node. Now uh in some resources and in
+
+212
+00:21:16,000 --> 00:21:21,000
+this resource as well when we build our uh
+linked list we're going to keep track
+
+213
+00:21:21,000 --> 00:21:26,000
+of another pointer. We're going to call it
+tail pointer. I mean we can call it
+
+214
+00:21:26,000 --> 00:21:31,000
+front, back, head, tail, first, last,
+whatever. We're going to keep track of
+
+215
+00:21:31,000 --> 00:21:36,000
+another pointer which will always point to
+the last node inorder to uh for the
+
+216
+00:21:36,000 --> 00:21:42,000
+simplicity inorder to make insertion
+removal uh easier to deal with. Okay.
+
+217
+00:21:42,000 --> 00:21:49,000
+And traversal we're going to use two
+pointers. But still, I mean we we always
+
+218
+00:21:49,000 --> 00:21:53,000
+it's always safe. I mean we can get rid of
+tail and it will not affect the link
+
+219
+00:21:53,000 --> 00:21:58,000
+list but we cannot lose our connection
+with head because if we lose our
+
+220
+00:21:58,000 --> 00:22:03,000
+connection with head the whole linked list
+will be lost.
+
+221
+00:22:03,000 --> 00:22:09,000
+Now this is the general view of our linked
+list. Let's say that I want to insert
+
+222
+00:22:09,000 --> 00:22:14,000
+an element and I want this element to be
+at the head of the linked list. I want it
+
+223
+00:22:14,000 --> 00:22:17,000
+to be at the beginning of this linked
+list.
+
+224
+00:22:17,000 --> 00:22:22,000
+First step is that inorder to insert any
+element, we need a node. We need
+
+225
+00:22:22,000 --> 00:22:27,000
+this nest inorder to put this element
+inside of it. So inorder to insert this
+
+226
+00:22:27,000 --> 00:22:32,000
+element, the first step is to come up with
+a new node. So I'm going to say
+
+227
+00:22:32,000 --> 00:22:40,000
+n. Let's call this uh node node of e null.
+So I'm going to create the
+
+228
+00:22:41,000 --> 00:22:46,000
+storage allocator. will go to the heap and
+find allocate
+
+229
+00:22:46,000 --> 00:22:53,000
+uh a a space of size node and it's going
+to put the element the insert that we
+
+230
+00:22:53,000 --> 00:23:00,000
+want to insert in the data part and null
+in the next part. Okay. And the address
+
+231
+00:23:00,000 --> 00:23:06,000
+of this node will be saved in the uh the
+pointer n. So at the beginning we should
+
+232
+00:23:06,000 --> 00:23:12,000
+have like um uh uh declare uh a new node
+as a pointer
+
+233
+00:23:12,000 --> 00:23:18,000
+of type node. So this is our first step.
+Now this is the result of this first
+
+234
+00:23:18,000 --> 00:23:23,000
+step is creating a node adding this
+element. Let's say that E is equal to A.
+
+235
+00:23:23,000 --> 00:23:29,000
+Okay. And make the new node pointer point
+to it. Now we need to attach this
+
+236
+00:23:29,000 --> 00:23:34,000
+node and we need the attachment to be at
+the beginning. Now here you need to
+
+237
+00:23:34,000 --> 00:23:39,000
+concent to focus and pay attention that
+the ordering is very important. You
+
+238
+00:23:39,000 --> 00:23:44,000
+cannot just say hit equal new node. So in
+because in this case you're going to
+
+239
+00:23:44,000 --> 00:23:49,000
+lose your connection with the rest of the
+linked list. So we need to be very
+
+240
+00:23:49,000 --> 00:23:55,000
+careful. First we need to attach the next
+pointer of the new node to this
+
+241
+00:23:55,000 --> 00:24:02,000
+linked list by saying new node arrow next
+equal head. In this case, I mean, if I
+
+242
+00:24:02,000 --> 00:24:06,000
+change the next of the new nodes, I'm not
+going to I'm not going to lose
+
+243
+00:24:06,000 --> 00:24:12,000
+anything. Yeah. Yeah.
+
+244
+00:24:12,000 --> 00:24:20,000
+And um so so far we have attached our
+nodes and
+
+245
+00:24:20,000 --> 00:24:25,000
+the first element is a but we want to make
+sure that the first element is
+
+246
+00:24:25,000 --> 00:24:29,000
+actually a because so far I mean I have
+attached this node but the first element
+
+247
+00:24:29,000 --> 00:24:35,000
+is the element that is included in the
+node that is pointed to by head. So in
+
+248
+00:24:35,000 --> 00:24:40,000
+order to make sure that head point to this
+node which is supposed to be the
+
+249
+00:24:40,000 --> 00:24:46,000
+first node I'm going to say hit equal nn
+hit equal nn will make head pointer
+
+250
+00:24:46,000 --> 00:24:53,000
+point to the first node. So and if of
+course if we have size then
+
+251
+00:24:53,000 --> 00:25:00,000
+size plus+. So as you see here we have
+create. So the steps of insertion in
+
+252
+00:25:00,000 --> 00:25:07,000
+general create a new node attach this new
+node and update the size. Okay. Now
+
+253
+00:25:07,000 --> 00:25:11,000
+here the attachment can uh happens to be
+at the beginning. So we need to be
+
+254
+00:25:11,000 --> 00:25:16,000
+careful and as you can see no shifting
+operation
+
+255
+00:25:16,000 --> 00:25:20,000
+at all. It's just adjusting the pointers.
+
+256
+00:25:20,000 --> 00:25:27,000
+Okay. So first we hold the linked list
+using the pointer new node only change
+
+257
+00:25:27,000 --> 00:25:32,000
+the new node arrow next. Now if we change
+the value of I mean the value of
+
+258
+00:25:32,000 --> 00:25:36,000
+head and reconnect it to the new node
+we're not going to lose the linked list
+
+259
+00:25:36,000 --> 00:25:41,000
+because we are holding the linked list
+using the pointer new node. So if I say
+
+260
+00:25:41,000 --> 00:25:48,000
+head equal new node it will not lose our
+linked list. So this is the result of
+
+261
+00:25:48,000 --> 00:25:51,000
+insertion. Head is always pointing to the
+beginning
+
+262
+00:25:51,000 --> 00:25:55,000
+of the list. Tail is always pointing to
+the end of the linked list. And the new
+
+263
+00:25:55,000 --> 00:26:01,000
+node it's like a temporary pointer. It can
+be like added and removed and
+
+264
+00:26:01,000 --> 00:26:06,000
+will not affect the linked list at all.
+Now what if I want to insert at the end
+
+265
+00:26:06,000 --> 00:26:13,000
+of the linked list? Okay. Now again
+inorder to insert first we
+
+266
+00:26:13,000 --> 00:26:19,000
+have to come up with a new node by saying
+new node equal new e for example.
+
+267
+00:26:19,000 --> 00:26:24,000
+Okay. Uh so basically we're going to
+create a
+
+268
+00:26:24,000 --> 00:26:30,000
+new note. Make uh the add the element to
+the data
+
+269
+00:26:30,000 --> 00:26:35,000
+field. Add null to the next field. Why is
+that? Because I know that this is
+
+270
+00:26:35,000 --> 00:26:40,000
+going to be the last node. So usually the
+last node the uh next of the last
+
+271
+00:26:40,000 --> 00:26:45,000
+node is equal usually null. Now we need to
+attach this new node. We're going to
+
+272
+00:26:45,000 --> 00:26:51,000
+use the tail. So we have two steps. We
+need to make sure that we're going to
+
+273
+00:26:51,000 --> 00:26:56,000
+do them right. I mean the the steps are
+attaching
+
+274
+00:26:56,000 --> 00:27:01,000
+uh tail arrow next to this new node and
+then moving the tail to be at the end of
+
+275
+00:27:01,000 --> 00:27:06,000
+the linked list. Okay. So we're going to
+say tail arrow next equal new node. So
+
+276
+00:27:06,000 --> 00:27:09,000
+currently tail arrow next is null. So I'm
+going to say tail arrow next equal
+
+277
+00:27:09,000 --> 00:27:17,000
+new node. meaning that I want the next of
+the node pointed to by tail to point
+
+278
+00:27:17,000 --> 00:27:24,000
+to the new node. Now until now, okay, we
+have attached this node, but I want to
+
+279
+00:27:24,000 --> 00:27:28,000
+make sure that this is the last node by
+making the tail pointer point to the new
+
+280
+00:27:28,000 --> 00:27:35,000
+node. And in this case, we have inserted
+this node at the end. Okay.
+
+281
+00:27:35,000 --> 00:27:40,000
+Now and of course if we have a size the
+size is plus+.
+
+282
+00:27:40,000 --> 00:27:48,000
+Now what if we want to insert an element
+after a certain pointer Tim. Now I want
+
+283
+00:27:49,000 --> 00:27:55,000
+to make sure or uh usually we are dealing
+here with a single linked list and
+
+284
+00:27:55,000 --> 00:28:00,000
+single linked list is a linked list that
+is moving always forward.
+
+285
+00:28:00,000 --> 00:28:08,000
+So rule number one of insertion usually if
+you want to insert any item at any
+
+286
+00:28:08,000 --> 00:28:14,000
+location of the linked list you have to
+have a pointer that is pointing to the
+
+287
+00:28:14,000 --> 00:28:18,000
+previous node. The only exception is that
+if you want to insert at the uh at
+
+288
+00:28:18,000 --> 00:28:24,000
+the beginning, okay, because the headp
+pointer will help you insert inserting.
+
+289
+00:28:24,000 --> 00:28:30,000
+But in general, you have to have pointer
+that is pointing to the previous node in
+
+290
+00:28:30,000 --> 00:28:38,000
+order to be able to insert node after this
+uh node. Why is that? Because
+
+291
+00:28:38,000 --> 00:28:45,000
+linked list is always moving forward.
+Whenever you are at any node, you can
+
+292
+00:28:45,000 --> 00:28:50,000
+look next, you cannot look back. You can
+move next, you cannot move back. So if
+
+293
+00:28:50,000 --> 00:28:56,000
+you are standing at let's say this node
+which is pointed to by temp. Okay. Now
+
+294
+00:28:56,000 --> 00:29:01,000
+if I want to move next, if I want to move
+to the to the node that contains D
+
+295
+00:29:01,000 --> 00:29:07,000
+or A, I can do that because temp arrow
+next will move to the next node which is
+
+296
+00:29:07,000 --> 00:29:13,000
+D. temp arrow next arrow next will move me
+to the last node but I can never move
+
+297
+00:29:13,000 --> 00:29:18,000
+backward because I don't have pointer that
+is called back that makes me go
+
+298
+00:29:18,000 --> 00:29:24,000
+back I always move forward that's why is
+it is important if you want to insert or
+
+299
+00:29:24,000 --> 00:29:31,000
+remove any node to have a pointer that is
+pointing to the previous node
+
+300
+00:29:31,000 --> 00:29:37,000
+so what we're going to do here let's
+assume that I want to insert an element
+
+301
+00:29:37,000 --> 00:29:44,000
+element after temp after the node which is
+pointed to by temp. So first we're
+
+302
+00:29:44,000 --> 00:29:48,000
+going to create this new node. Let's call
+the element x. So I have created
+
+303
+00:29:48,000 --> 00:29:54,000
+the new node. Now I want to attach this
+node and I want it to be after temp. So
+
+304
+00:29:54,000 --> 00:30:01,000
+it's going to be between c x is going to
+be be between c and d. Now remember
+
+305
+00:30:01,000 --> 00:30:06,000
+it's going to be I mean I'm going to make
+temp arrow next point to this node
+
+306
+00:30:06,000 --> 00:30:12,000
+and I need to make the next of this node
+point to D. So what I'm going to do is
+
+307
+00:30:12,000 --> 00:30:17,000
+I'm going to say okay but the ordering
+here is very important. So I'm going to
+
+308
+00:30:17,000 --> 00:30:24,000
+say new node arrow next is equal to temp
+arrow next. I cannot say temper next
+
+309
+00:30:24,000 --> 00:30:30,000
+equal new node because if I do that I'm
+gonna lose my connection with the node
+
+310
+00:30:30,000 --> 00:30:35,000
+that contains d and it's going to be lost
+at all. So first I'm going to say
+
+311
+00:30:35,000 --> 00:30:43,000
+okay new node aron next equal temp aron
+next. So I'm holding the rest of the
+
+312
+00:30:43,000 --> 00:30:51,000
+linked list using the pointer new node.
+Now I can disconnect temparon next from
+
+313
+00:30:51,000 --> 00:30:56,000
+this node by saying temparon next equal
+new node. And in this case I have
+
+314
+00:30:56,000 --> 00:31:02,000
+attached my new node. So as I as I said
+before ordering is very important.
+
+315
+00:31:02,000 --> 00:31:08,000
+These two steps step number two and three
+the ordering is very important.
+
+316
+00:31:08,000 --> 00:31:13,000
+You cannot put three and then two. You
+have to first attach the next of this
+
+317
+00:31:13,000 --> 00:31:19,000
+new node to temp arrow next and then say
+temp arrow next equal new node and in
+
+318
+00:31:19,000 --> 00:31:24,000
+this case you have like inserted your new
+node and of course size plus+. Now
+
+319
+00:31:24,000 --> 00:31:31,000
+let's go to the removing part. Uh removing
+is the same as insertion
+
+320
+00:31:31,000 --> 00:31:37,000
+except for removing the head node. Always
+whenever you want to remove you
+
+321
+00:31:37,000 --> 00:31:42,000
+have to have a pointer that is pointing to
+the previous node of the node to be
+
+322
+00:31:42,000 --> 00:31:47,000
+removed because it will help with the
+removal part. Now removing the node we
+
+323
+00:31:47,000 --> 00:31:52,000
+we need we're going to use the uh I mean
+for insertion we have used new the
+
+324
+00:31:52,000 --> 00:31:58,000
+operator new. For deletion we're going to
+use delete. So delete what it will do
+
+325
+00:31:58,000 --> 00:32:05,000
+is it is the opposite of allocates. I mean
+a new allocates a new space. delete
+
+326
+00:32:05,000 --> 00:32:10,000
+will deallocate this space will make this
+space available and becomes free so
+
+327
+00:32:10,000 --> 00:32:17,000
+any other process can use it. So uh
+inorder to to remove the head
+
+328
+00:32:17,000 --> 00:32:22,000
+node which is the node that contains a
+what we're going to do is first okay
+
+329
+00:32:22,000 --> 00:32:28,000
+we have to have a temporary pointer or
+dummy pointer that is pointing to the
+
+330
+00:32:28,000 --> 00:32:32,000
+node to be removed because we're going to
+use the name of this pointer to
+
+331
+00:32:32,000 --> 00:32:37,000
+remove this node. So I'm going to say temp
+equal head. So when I say temp
+
+332
+00:32:37,000 --> 00:32:43,000
+equal head then I I have get hold of this
+new node. Now because this is the
+
+333
+00:32:43,000 --> 00:32:47,000
+head node is need to be removed. I'm going
+to say head equal head arrow next.
+
+334
+00:32:47,000 --> 00:32:53,000
+So when head equals head aron next head is
+no longer pointing to this node. Only
+
+335
+00:32:53,000 --> 00:32:59,000
+temp is pointing to this node. Okay. So in
+this case I have isolated this node.
+
+336
+00:32:59,000 --> 00:33:05,000
+I only I removed any I mean I moved any
+pointer that is pointing to this node
+
+337
+00:33:05,000 --> 00:33:09,000
+except for the temp pointer which is
+supposed to delete this node. I'm going
+
+338
+00:33:09,000 --> 00:33:13,000
+to keep the name of the temporary pointer
+because it's going to help me
+
+339
+00:33:13,000 --> 00:33:17,000
+remove this node. So I'm going to isolate
+this node. Remove any connection
+
+340
+00:33:17,000 --> 00:33:22,000
+with this node except for the pointer
+that's going to help me delete this
+
+341
+00:33:22,000 --> 00:33:26,000
+node. And then I'm going to say delete
+temp. Delete temp. It will delete the
+
+342
+00:33:26,000 --> 00:33:32,000
+storage location or the location pointed
+to by temp. And when I say delete, it
+
+343
+00:33:32,000 --> 00:33:39,000
+means that this place will be recycled. it
+will be removed from the allocated
+
+344
+00:33:39,000 --> 00:33:43,000
+memory and go back to the free memory
+because the operating system always keep
+
+345
+00:33:43,000 --> 00:33:48,000
+track of the used memory or allocated
+memory and the free memory inorder to
+
+346
+00:33:48,000 --> 00:33:53,000
+optimize uh the memory usage make
+efficient use
+
+347
+00:33:53,000 --> 00:33:58,000
+of the main memory you have to always
+whenever you want to get rid of an item
+
+348
+00:33:58,000 --> 00:34:04,000
+you need to return this node to the free
+space.
+
+349
+00:34:04,000 --> 00:34:08,000
+Okay. And in this case we have removed our
+node. What if I want you to remove
+
+350
+00:34:08,000 --> 00:34:14,000
+the node after the current pointer? I mean
+the basic steps. We have to
+
+351
+00:34:14,000 --> 00:34:19,000
+remember the basic steps. First we're
+going to isolate this node to be
+
+352
+00:34:19,000 --> 00:34:23,000
+removed. I I'm I'm designating this node
+by the color red. So I need to isolate
+
+353
+00:34:23,000 --> 00:34:28,000
+this node. Currently I have current next
+pointing to this node and I need to
+
+354
+00:34:28,000 --> 00:34:33,000
+remember that the next of this node is
+pointing to the rest of the linked list.
+
+355
+00:34:33,000 --> 00:34:37,000
+So I need need first to make the new
+arrangement.
+
+356
+00:34:37,000 --> 00:34:42,000
+Okay. inorder to isolate this node and not
+lose the rest of the linked list then
+
+357
+00:34:42,000 --> 00:34:46,000
+I can delete this node. So I need to come
+up with a temporary pointer that
+
+358
+00:34:46,000 --> 00:34:51,000
+will point to this node. Let's call it
+temp. So temp is equal current arrow
+
+359
+00:34:51,000 --> 00:34:58,000
+next. Okay. Now I'm holding the this node
+and the rest of the linked list using
+
+360
+00:34:58,000 --> 00:35:03,000
+this node. Now I can disconnect current
+arrow next from this node and say
+
+361
+00:35:03,000 --> 00:35:09,000
+current arrow next is equal to temp arrow
+next or current arrow next is
+
+362
+00:35:09,000 --> 00:35:13,000
+equal to current arrow next arrow next. In
+this case current arrow next will
+
+363
+00:35:13,000 --> 00:35:21,000
+jump and point to the next of this node.
+Now I have like reconnect myself to the
+
+364
+00:35:21,000 --> 00:35:26,000
+next to the rest of the linked list. So it
+is safe to remove the node that contains
+
+365
+00:35:26,000 --> 00:35:34,000
+C. Now I can just say delete temp and by
+delete temp it means that I want to
+
+366
+00:35:34,000 --> 00:35:40,000
+reallocate the space that is pointed to by
+this pointer temp
+
+367
+00:35:40,000 --> 00:35:46,000
+and of course size minus minus. Now what
+if I want to uh remove the last
+
+368
+00:35:46,000 --> 00:35:51,000
+node? Now is it doable? Yes, it's doable.
+We can always remove the last
+
+369
+00:35:51,000 --> 00:35:59,000
+node. But as you can see insert first,
+insert last, remove first, remove um in
+
+370
+00:35:59,000 --> 00:36:06,000
+general if we know the location, it will
+take only one. Why is that? Because it's
+
+371
+00:36:06,000 --> 00:36:11,000
+there is no shifting at all. It's just
+rearranging the pointers. Okay. So
+
+372
+00:36:11,000 --> 00:36:17,000
+remove first, remove at a known location
+if we know the location or insert first,
+
+373
+00:36:17,000 --> 00:36:23,000
+insert last, insert at a certain location
+that we already know, it will
+
+374
+00:36:23,000 --> 00:36:29,000
+not require any shifting or uh any
+complexity. Okay, it's all of one. But
+
+375
+00:36:29,000 --> 00:36:34,000
+if I want to remove the last node,
+remember inorder to remove any node, we
+
+376
+00:36:34,000 --> 00:36:39,000
+have to have a pointer that is pointing to
+the previous node. So it's I mean I
+
+377
+00:36:39,000 --> 00:36:45,000
+want to remove this tail node. Okay.
+inorder to remove this tail node I have to
+
+378
+00:36:45,000 --> 00:36:50,000
+make the tail pointer point to the node
+that contains C. And if you remember in
+
+379
+00:36:50,000 --> 00:36:55,000
+single kid list we cannot go back. We
+always move forward because there is no
+
+380
+00:36:55,000 --> 00:37:00,000
+pointer that make me go previously. Okay.
+There is no pre we have next
+
+381
+00:37:00,000 --> 00:37:04,000
+pointer. We do not have previous pointer.
+So inorder to be able to
+
+382
+00:37:04,000 --> 00:37:10,000
+remove the tail node, I have to come up
+with a temporary pointer. And
+
+383
+00:37:10,000 --> 00:37:17,000
+this temporary pointer will start
+traversing from head jumping all the way
+
+384
+00:37:17,000 --> 00:37:23,000
+until it reach it reaches the node just
+before the tail pointer inorder to be
+
+385
+00:37:23,000 --> 00:37:27,000
+able to remove the tail node. So what
+we're going to do is we're going to come
+
+386
+00:37:27,000 --> 00:37:32,000
+up with a temporary pointer and this
+temporary pointer must point to the node
+
+387
+00:37:32,000 --> 00:37:38,000
+directly before tail. Okay, how is that? I
+mean we're going to
+
+388
+00:37:38,000 --> 00:37:41,000
+see we're going to do traversal and we're
+going to come to traversal later
+
+389
+00:37:41,000 --> 00:37:46,000
+and simply by traversal we're going to say
+temp equal head and then we're going
+
+390
+00:37:46,000 --> 00:37:53,000
+to enter a loop and say while temp arrow
+next does not equal tail temp equal temp
+
+391
+00:37:53,000 --> 00:37:57,000
+arrow next inorder to jump from node to
+node until we reach the designated
+
+392
+00:37:57,000 --> 00:38:03,000
+location that we want to reach. Now
+removing is going to be easy. So I want
+
+393
+00:38:03,000 --> 00:38:07,000
+to remove the node that contains D but I
+want to keep the tail pointer and make
+
+394
+00:38:07,000 --> 00:38:12,000
+the tail point to the same location as
+temp point two. Okay, we need to do it
+
+395
+00:38:12,000 --> 00:38:17,000
+in a safe way. So first the first step is
+that we're going to come up with a
+
+396
+00:38:17,000 --> 00:38:25,000
+point uh a temp border that will it will
+take n minus one steps to reach
+
+397
+00:38:25,000 --> 00:38:29,000
+to this location. Then what we're going to
+say temp arrow next equal null
+
+398
+00:38:29,000 --> 00:38:33,000
+because this is going to be the last node.
+
+399
+00:38:33,000 --> 00:38:41,000
+And then either I'm going to say delete
+tail and then tail equal temp. Or we can
+
+400
+00:38:42,000 --> 00:38:46,000
+say yeah we can do that. We can say delete
+
+401
+00:38:46,000 --> 00:38:54,000
+tail and then tail equal temp. Okay. Or I
+mean you can also say uh
+
+402
+00:38:54,000 --> 00:39:01,000
+uh temp I mean um at the beginning you can
+say uh before making uh I mean it's
+
+403
+00:39:01,000 --> 00:39:07,000
+going to be like uh you can all I mean um
+you can like before saying temp ar
+
+404
+00:39:07,000 --> 00:39:14,000
+next equal null what you can do is you can
+say okay uh
+
+405
+00:39:14,000 --> 00:39:20,000
+tail equal temp equal temp aroon next. So
+you just move tail uh backward by
+
+406
+00:39:20,000 --> 00:39:26,000
+saying tail equal temp. Temp equal temp ar
+next. Tail ar next equal null and
+
+407
+00:39:26,000 --> 00:39:32,000
+then remove temp. Or you can simply say
+temp aron next equal null. Remove
+
+408
+00:39:32,000 --> 00:39:38,000
+tail. So it will deallocate the space that
+is hold to by tail. Put it in the
+
+409
+00:39:38,000 --> 00:39:44,000
+free space and then tail equal temp. It
+will make tail point to this to the to
+
+410
+00:39:44,000 --> 00:39:49,000
+this node which is supposed to be the last
+node. and size minus minus. Okay,
+
+411
+00:39:49,000 --> 00:39:55,000
+now let's go back to traversing the linked
+list. If you remember, I mean just a
+
+412
+00:39:55,000 --> 00:39:59,000
+quick review. If I ask you to traverse the
+array, what you're going to do is
+
+413
+00:39:59,000 --> 00:40:04,000
+you're going to come up with because the
+array is by default indexed or has
+
+414
+00:40:04,000 --> 00:40:08,000
+subscript. I know that the starting point
+of the
+
+415
+00:40:08,000 --> 00:40:13,000
+array is from the location zero and the
+ending point is size minus one or n
+
+416
+00:40:13,000 --> 00:40:20,000
+minus one. and each time the index plus+
+will move to the next node. So we're
+
+417
+00:40:20,000 --> 00:40:24,000
+going to do the same. Okay, I mean if you
+want to traverse an array, we're
+
+418
+00:40:24,000 --> 00:40:30,000
+going to say okay, I'm going to come up
+with it I is equal to zero. Uh while I
+
+419
+00:40:30,000 --> 00:40:36,000
+is less than size and the increment
+decrement part I plus+ then process A of
+
+420
+00:40:36,000 --> 00:40:41,000
+I and by process F of I mean do whatever
+you want to do. I mean the traversal the
+
+421
+00:40:41,000 --> 00:40:46,000
+purpose of traverse either if you want to
+see out a of I maybe you want to
+
+422
+00:40:46,000 --> 00:40:51,000
+increment a of by one maybe you want to
+search a of whatever you want to do.
+
+423
+00:40:51,000 --> 00:40:57,000
+Okay. Now inorder to traverse the linked
+list now in the linked list we do not have
+
+424
+00:40:57,000 --> 00:41:02,000
+subscript but I know that the first node
+is
+
+425
+00:41:02,000 --> 00:41:06,000
+pointed to by head and I know that the
+last node the next pointer of the last
+
+426
+00:41:06,000 --> 00:41:11,000
+node is null. So I know the beginning and
+I know the ending now and I know
+
+427
+00:41:11,000 --> 00:41:16,000
+that inorder to jump or hop from node to
+node I'm going to use the next
+
+428
+00:41:16,000 --> 00:41:21,000
+pointer. So let's assume that we have a
+pointer let's call it current pointer.
+
+429
+00:41:21,000 --> 00:41:28,000
+So initially current is equal to head.
+Then I'm going to say so current is
+
+430
+00:41:28,000 --> 00:41:32,000
+pointing to the same location as head. So
+I'm going to say while current does
+
+431
+00:41:32,000 --> 00:41:37,000
+not equal to null because the ending of
+the linked list is null.
+
+432
+00:41:37,000 --> 00:41:43,000
+process a of I I sorry process current
+arrow data and let's say that the
+
+433
+00:41:43,000 --> 00:41:47,000
+process part here is like I want to see
+out I want to print out current arrow
+
+434
+00:41:47,000 --> 00:41:53,000
+data so I'm going to say see out current
+arrow data and then for the hopping part
+
+435
+00:41:53,000 --> 00:41:58,000
+I'm going to say current equal current
+arrow next it will move it will print
+
+436
+00:41:58,000 --> 00:42:03,000
+298 and then current equal current arrow
+next when I say current equal current
+
+437
+00:42:03,000 --> 00:42:07,000
+next it means that the current will jump
+to the next node
+
+438
+00:42:07,000 --> 00:42:14,000
+Is this node equal to null? The answer is
+no. Then see out minus 73 and then
+
+439
+00:42:14,000 --> 00:42:18,000
+current equal current arrow next. It will
+jump to the next node. Is this node
+
+440
+00:42:18,000 --> 00:42:22,000
+equal null? Because I'm going to stop if
+it's equal null. The answer is no. Print
+
+441
+00:42:22,000 --> 00:42:27,000
+39. And then current equal current arrow
+next. Is this node equal null? No. It's
+
+442
+00:42:27,000 --> 00:42:32,000
+it equals 21. Then jump to the next node.
+
+443
+00:42:32,000 --> 00:42:36,000
+So it will jump to the next node. It will
+print 21 and jump to the next node.
+
+444
+00:42:36,000 --> 00:42:42,000
+Now it is I mean to the next. So the next
+happens here to be null. Is current
+
+445
+00:42:42,000 --> 00:42:49,000
+equal null? Yes, current equal null. So
+I'm going to break off this loop and I'm
+
+446
+00:42:49,000 --> 00:42:55,000
+going to continue. So this is how to
+traverse a linked list. You know traversal
+
+447
+00:42:55,000 --> 00:43:01,000
+starting point is the head pointer ending
+point is null. the jumping point
+
+448
+00:43:01,000 --> 00:43:06,000
+or the increment decrement part or the
+step point is current equal current
+
+449
+00:43:06,000 --> 00:43:12,000
+arrow next. Okay, so this is it uh for
+now. Next we're
+
+450
+00:43:12,000 --> 00:43:16,000
+going to go through each of the methods of
+the linked list and we're going to
+
+451
+00:43:16,000 --> 00:43:23,000
+explain them. But the idea is that it's
+explaining these uh operations
+
+452
+00:43:23,000 --> 00:43:28,000
+which is uh add first, add last, remove
+first, remove last. it's going to be
+
+453
+00:43:28,000 --> 00:43:33,000
+easier because we have visualization of
+how to deal with linking lists. So until
+
+454
+00:43:33,000 --> 00:43:39,000
+that uh time uh have a nice day.

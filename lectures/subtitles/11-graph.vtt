@@ -1,0 +1,2035 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:09.000
+Welcome back. So today in this session
+we're going to go over um
+
+00:00:09.000 --> 00:00:13.000
+a data structure which is a nonlinear data
+structure which is called graph.
+
+00:00:13.000 --> 00:00:21.000
+Okay. So basically what we're going to
+cover uh in graph um
+
+00:00:29.000 --> 00:00:34.000
+uh outline of our talk. First we're going
+to uh discuss really quickly the
+
+00:00:34.000 --> 00:00:38.000
+basic concepts and terminology of uh graph
+data structure followed by graph
+
+00:00:38.000 --> 00:00:44.000
+representation and then we're going to go
+through uh graph traversal and we we
+
+00:00:44.000 --> 00:00:50.000
+will focus on one uh graph traversal which
+is breadth-first search algorithm.
+
+00:00:50.000 --> 00:00:55.000
+Now if you're interested in more topics
+regarding graph and the graph algorithms
+
+00:00:55.000 --> 00:01:03.000
+go back to chapter nine in the textbook
+which will discuss this uh this subject
+
+00:01:03.000 --> 00:01:09.000
+really truly. Okay. So what is a graph? A
+graph is basically
+
+00:01:09.000 --> 00:01:16.000
+set of vertices and edges. The vertex set
+is basically a set of labels or node
+
+00:01:16.000 --> 00:01:22.000
+labels and the edge set is basically a set
+of pairs
+
+00:01:22.000 --> 00:01:27.000
+uh pairs from source to destination. Okay.
+
+00:01:27.000 --> 00:01:35.000
+So um you can either represent the graph
+using um the drawing or uh this way. So
+
+00:01:35.000 --> 00:01:40.000
+you know that there is like we have 1 2 3
+4 five
+
+00:01:40.000 --> 00:01:48.000
+nodes. the are which are labeled A B CDE E
+and the edge list are pairs AB uh
+
+00:01:49.000 --> 00:01:55.000
+there's an edge between AB A C A D E C and
+so on. Okay. So basically in this
+
+00:01:55.000 --> 00:02:03.000
+graph we have uh five nodes and 1 2 3 4 5
+6 7 edges. Okay.
+
+00:02:04.000 --> 00:02:10.000
+So usually uh when you go to different
+sources or different textbooks usually
+
+00:02:10.000 --> 00:02:17.000
+the graph is represented using two pairs
+or two sets set of vert vertx set and
+
+00:02:17.000 --> 00:02:25.000
+edge set. Okay. Now graph as I said it's a
+nonlinear data structure
+
+00:02:25.000 --> 00:02:31.000
+and um uh it has like uh extremely useful
+uh
+
+00:02:31.000 --> 00:02:37.000
+it's considered extremely useful tool for
+modeling a lot of problems.
+
+00:02:37.000 --> 00:02:41.000
+Uh for example uh we can represent uh the
+computer networks using graph
+
+00:02:41.000 --> 00:02:47.000
+airline flights road maps curves
+prerequisite structure social networks
+
+00:02:47.000 --> 00:02:54.000
+and many many more. Okay. Now the graph
+can be directed or
+
+00:02:54.000 --> 00:03:00.000
+undirected. Okay. Now a directed graph is
+if the edge has an arrow on it, it
+
+00:03:00.000 --> 00:03:06.000
+means that this graph is a directed. If
+the edges if the edge is drawn without
+
+00:03:06.000 --> 00:03:10.000
+an arrow, it means that the graph is
+undirected.
+
+00:03:10.000 --> 00:03:16.000
+Now usually the directed graph we say
+directed graph or diraph.
+
+00:03:16.000 --> 00:03:21.000
+And if we do not mention whether the graph
+is directed or undirected, the
+
+00:03:21.000 --> 00:03:25.000
+default is we are dealing with undirected
+graph.
+
+00:03:25.000 --> 00:03:29.000
+Now what's the difference between directed
+and undirected graph? In the
+
+00:03:29.000 --> 00:03:34.000
+directed graph, each ed edge represents
+itself. So for example, there is an edge
+
+00:03:34.000 --> 00:03:41.000
+from X to Y. We're going to follow the
+direction. And there's an edge from Y to
+
+00:03:41.000 --> 00:03:47.000
+X and there's an edge from Z to Y. If the
+graph is undirected
+
+00:03:47.000 --> 00:03:52.000
+then if you mention that there is an edge
+from X to Y then implicitly
+
+00:03:52.000 --> 00:03:58.000
+this edge can act as two edges one that
+goes from X to Y and the other one goes
+
+00:03:58.000 --> 00:04:06.000
+from Y to X. Now in the edge list we only
+represent one edge either xy or yx
+
+00:04:06.000 --> 00:04:13.000
+and saying that it's undirected graph it
+implicitly mean that this edge represent
+
+00:04:13.000 --> 00:04:19.000
+two edges. So you don't have to write two
+edges just write one and it will
+
+00:04:19.000 --> 00:04:25.000
+represent both but in a directed graph
+each edge represent itself. So you have
+
+00:04:25.000 --> 00:04:31.000
+to represent each edge. Now for the bath
+it's similar the the
+
+00:04:31.000 --> 00:04:35.000
+path concept is similar to the path that
+uh uh that we have studied or we
+
+00:04:35.000 --> 00:04:41.000
+mentioned in tree. So the path is in the
+graph. It's a sequence of vertices from
+
+00:04:41.000 --> 00:04:47.000
+source vertex or from the source to
+destination.
+
+00:04:47.000 --> 00:04:54.000
+And uh I mean basically it represent the
+path or the edge a sequence of edges
+
+00:04:54.000 --> 00:05:01.000
+that allows us to uh go through nodes
+inorder to reach the destination node.
+
+00:05:01.000 --> 00:05:09.000
+Okay. Now if we have a path of nodes then
+the path length is n minus one and
+
+00:05:09.000 --> 00:05:15.000
+the bath can be either undirected or
+directed. Okay.
+
+00:05:15.000 --> 00:05:20.000
+Now for the path to be an acceptable bath
+or a real bath I mean when I
+
+00:05:20.000 --> 00:05:28.000
+mention a b e d there should be an edge
+between a and b and e and d. Okay.
+
+00:05:28.000 --> 00:05:33.000
+whether this graph is directed or
+undirected. Now the graph can be
+
+00:05:33.000 --> 00:05:37.000
+connected or disconnected. Now what do we
+mean by the connectivity of the
+
+00:05:37.000 --> 00:05:42.000
+graph? The graph is considered connected
+if
+
+00:05:42.000 --> 00:05:48.000
+there exist a path between any pair of
+nodes or if any node is reachable from
+
+00:05:48.000 --> 00:05:53.000
+any other node. So simply if you take a
+look at these two samples, they are
+
+00:05:53.000 --> 00:05:58.000
+considered connected because any node is
+reachable from any other node. I mean
+
+00:05:58.000 --> 00:06:05.000
+not necessarily directly but through a
+path. For example, one is reachable from
+
+00:06:05.000 --> 00:06:11.000
+four and vice versa because there's a path
+between 1 and four which is 1 2 3
+
+00:06:11.000 --> 00:06:19.000
+4. Okay. Now if the graph is directed
+graph now if if one node is uh
+
+00:06:20.000 --> 00:06:26.000
+unreachable then from the other node at
+least one node is unreachable then this
+
+00:06:26.000 --> 00:06:32.000
+graph is considered disconnected. Now for
+the directed graph. Now if there is
+
+00:06:32.000 --> 00:06:37.000
+a path from any two vertices considering
+the direction then this
+
+00:06:37.000 --> 00:06:42.000
+graph is called strongly connected and
+these two samples are considered
+
+00:06:42.000 --> 00:06:49.000
+strongly connected graphs. Now we also
+have weakly connected graph which is if
+
+00:06:49.000 --> 00:06:56.000
+there is a path between any two vertices
+ignoring the direction. Now I'm going to
+
+00:06:56.000 --> 00:07:03.000
+consider it strongly connected. If we
+taking consideration the direction still
+
+00:07:03.000 --> 00:07:07.000
+any node is reachable from any other node
+then it's strongly connected. It's
+
+00:07:07.000 --> 00:07:14.000
+weakly connected. If we ignore the
+direction then this graph
+
+00:07:14.000 --> 00:07:20.000
+uh or any node is reachable from any other
+node. Now the graph can be cyclic
+
+00:07:20.000 --> 00:07:26.000
+or asyclic. Which means that if the graph
+con contains a cycle then the
+
+00:07:26.000 --> 00:07:30.000
+graph is considered cyclic. If there is no
+cycle in the graph then the graph is
+
+00:07:30.000 --> 00:07:38.000
+a cyclic. For example in this graph we
+have a cycle E D C E. Okay. So it can we
+
+00:07:39.000 --> 00:07:46.000
+can have like a cycle all around the graph
+or a nested cycle.
+
+00:07:46.000 --> 00:07:51.000
+Either way it's considered I mean the
+existence of a cycle is uh makes the
+
+00:07:51.000 --> 00:07:57.000
+graph cyclic. Now the graph can be symbol
+or not symbol. Now we have two
+
+00:07:57.000 --> 00:08:03.000
+concepts which is self loop and parallel
+edges. Self loop is an edge that goes
+
+00:08:03.000 --> 00:08:07.000
+out of this node and goes back to this
+node.
+
+00:08:07.000 --> 00:08:13.000
+And parallel edges if there is two similar
+or replica edges. For example,
+
+00:08:13.000 --> 00:08:19.000
+here we have a we already have edge from 4
+to 1. If I have another edge from 4 to
+
+00:08:19.000 --> 00:08:24.000
+one, then this is called parallel edges or
+duplicate edges. Now the graph is
+
+00:08:24.000 --> 00:08:31.000
+considered symbol graph if it does not
+contain self loop or parallel edges. So
+
+00:08:31.000 --> 00:08:37.000
+a symbol graph is a graph with no parallel
+edges, no self loop.
+
+00:08:37.000 --> 00:08:43.000
+Now the graph can be weighted or um yeah.
+So as we said the graph with no
+
+00:08:43.000 --> 00:08:48.000
+self loop and no bar edges is considered
+simple graph. Now the graph can be
+
+00:08:48.000 --> 00:08:55.000
+weighted or unweighted. Okay. Sometimes
+it's important to put uh put weights on
+
+00:08:55.000 --> 00:09:00.000
+the edges or on the nodes. Sometime
+especially if this graph
+
+00:09:00.000 --> 00:09:05.000
+represent for example uh highways or road
+map. So the weight of the edges
+
+00:09:05.000 --> 00:09:10.000
+might represent the cost of traveling or
+the distance between the cities or the
+
+00:09:10.000 --> 00:09:15.000
+areas. Sometimes it's not necessary. I'm
+just interested of knowing that there's
+
+00:09:15.000 --> 00:09:22.000
+a connection between these two road areas.
+Yes or no? Now let's go to
+
+00:09:22.000 --> 00:09:26.000
+another concept which is the degree of any
+node. and the
+
+00:09:26.000 --> 00:09:30.000
+degree of the node in the graph. The
+definition of the degree of the node in
+
+00:09:30.000 --> 00:09:36.000
+the graph is different from the definition
+of the degree in the tree.
+
+00:09:36.000 --> 00:09:40.000
+Now in the tree, the degree of a node is
+basically the number of children of this
+
+00:09:40.000 --> 00:09:45.000
+node. Now the degree in the graph is
+different and also it's different if we
+
+00:09:45.000 --> 00:09:52.000
+consider directed graph or undirected
+graph. Now let's start with the simplest
+
+00:09:52.000 --> 00:09:56.000
+part. If the graph is undirected then the
+degree of the node is basically
+
+00:09:56.000 --> 00:10:02.000
+the number of edges attached to this node
+and also it's the number of
+
+00:10:02.000 --> 00:10:09.000
+adjacent nodes or the number of friends or
+neighbors for example A it has two
+
+00:10:09.000 --> 00:10:16.000
+edges attached to A and the number of
+neighbors of A are two which is B and D.
+
+00:10:16.000 --> 00:10:21.000
+So basically the adjacent node the number
+of adjacent
+
+00:10:21.000 --> 00:10:28.000
+node or the number of edges attached to um
+to a certain node is basically
+
+00:10:28.000 --> 00:10:34.000
+represent the degree of this node. For
+example C the degree of C is three. The
+
+00:10:34.000 --> 00:10:40.000
+degree of F is zero because there's it has
+no friends. it has no uh I mean the
+
+00:10:40.000 --> 00:10:48.000
+adjacency list of this of f is basically
+uh uh empty list. Okay. Now let's go to
+
+00:10:49.000 --> 00:10:55.000
+directed graph. For directed graph now
+since there is a direction we have
+
+00:10:55.000 --> 00:11:03.000
+in degree and outderee. Now the integrity
+represent the edges that are
+
+00:11:03.000 --> 00:11:09.000
+going from this node or out. I mean for
+the outderee it's the edges that are
+
+00:11:09.000 --> 00:11:16.000
+coming out of this node. For example, A it
+has two edges coming out of A. So the
+
+00:11:16.000 --> 00:11:23.000
+outderee of A is two. For example, let's
+take a look at D. D we have one out
+
+00:11:23.000 --> 00:11:31.000
+edge. So the outderee of D is one. Now the
+in degree is basically the opposite.
+
+00:11:31.000 --> 00:11:38.000
+It's the number of attached edges that are
+coming towards A or toward this
+
+00:11:38.000 --> 00:11:45.000
+node. For example, D it has the number of
+inderee for D is two. In degree of
+
+00:11:45.000 --> 00:11:52.000
+for C of node C is one because we have one
+incoming edge. So when it comes to
+
+00:11:52.000 --> 00:11:59.000
+directed graph we have in degree and
+outderee and the summation of the in
+
+00:11:59.000 --> 00:12:04.000
+degree and the outderee represent the
+total degree. Now when it comes to the
+
+00:12:04.000 --> 00:12:08.000
+connection between the degree and the
+adjacency
+
+00:12:08.000 --> 00:12:13.000
+or the neighbors of the node we are
+considering the outderee.
+
+00:12:13.000 --> 00:12:21.000
+So for example a the outderee of a is two.
+A has two neighbors. Okay, B and D.
+
+00:12:21.000 --> 00:12:28.000
+Now when it comes to D, the outderee of D
+is one. D has one neighbor E. And
+
+00:12:28.000 --> 00:12:36.000
+consider it as like D can see E. D
+consider E as a friend. Okay. So when it
+
+00:12:36.000 --> 00:12:42.000
+comes to directed graph when it comes to
+considering the number of neighbors or
+
+00:12:42.000 --> 00:12:47.000
+the adjacency list or the adjacent node we
+are taking in consideration the
+
+00:12:47.000 --> 00:12:52.000
+outderee. Now what is the relationship
+between
+
+00:12:52.000 --> 00:12:58.000
+graph and tree? Basically every tree is
+basically a graph because the graph is a
+
+00:12:58.000 --> 00:13:05.000
+general concept. It's set of nodes
+connected by set of edges. No rules. The
+
+00:13:05.000 --> 00:13:09.000
+graph can be connected or disconnected,
+directed or undirected, weighted,
+
+00:13:09.000 --> 00:13:16.000
+unweighted, symbol not symbol etc. Now the
+tree is basically a special case of
+
+00:13:16.000 --> 00:13:23.000
+the graph where if we have a connected
+graph with no cycles then we can
+
+00:13:23.000 --> 00:13:30.000
+consider this graph as a tree. Now what's
+what is left is to um to
+
+00:13:30.000 --> 00:13:35.000
+discriminate or designate the root node
+inorder to complete the hierarchical
+
+00:13:35.000 --> 00:13:40.000
+structure of this tree because if we know
+the root node then we can know the
+
+00:13:40.000 --> 00:13:46.000
+levels and we can know the shape of this
+tree. Okay.
+
+00:13:46.000 --> 00:13:53.000
+And remember that if the tree has nodes
+then the number of edges basically n
+
+00:13:53.000 --> 00:14:01.000
+minus one. And this tree has no cycles at
+all. Now
+
+00:14:02.000 --> 00:14:07.000
+we have a special case of the graph is
+which is called complete graph and
+
+00:14:07.000 --> 00:14:14.000
+denoted by K L. Now complete graph is the
+graph where every node is connected
+
+00:14:14.000 --> 00:14:19.000
+to all other nodes. So assuming that we
+are dealing with symbol graphs that
+
+00:14:19.000 --> 00:14:26.000
+where there is no self loop. So let's say
+that we have a graph of nodes. If
+
+00:14:26.000 --> 00:14:32.000
+every node is connected to all n minus one
+nodes, then we can guess the number
+
+00:14:32.000 --> 00:14:38.000
+of edges to be nip by n minus one. If the
+graph is directed, if the graph is
+
+00:14:38.000 --> 00:14:45.000
+undirected, then the number of edges n
+multiplied by n minus one / 2. Why
+
+00:14:45.000 --> 00:14:51.000
+divided by two? Because each edge in the
+undirected graph represent basically two
+
+00:14:51.000 --> 00:14:58.000
+edges. So we mention only one edge but it
+implicitly represent two edges.
+
+00:14:58.000 --> 00:15:03.000
+Whereas in directed graph each edge
+represent itself. Okay. So there is a
+
+00:15:03.000 --> 00:15:07.000
+relationship between the number of nodes
+in the completed graph and the number of
+
+00:15:07.000 --> 00:15:12.000
+edges. Now as you can see assuming that we
+are
+
+00:15:12.000 --> 00:15:18.000
+dealing with symbol graph and if we did
+not mention that this graph is directed
+
+00:15:18.000 --> 00:15:23.000
+or undirected. So we're going to by
+default assume that it is a symbol
+
+00:15:23.000 --> 00:15:30.000
+undirected graph. Usually the number of
+edges varies between zero and n
+
+00:15:30.000 --> 00:15:36.000
+multiplied by n minus one divided by two.
+Okay. Now if the number of edges is
+
+00:15:36.000 --> 00:15:41.000
+zero then it this graph is completely
+disconnected. No node is attached to any
+
+00:15:41.000 --> 00:15:47.000
+other nodes or the edge list is simply
+empty. If the number of edges n
+
+00:15:47.000 --> 00:15:52.000
+multiplied by n minus one divided by two
+then it means that this graph is fully
+
+00:15:52.000 --> 00:15:59.000
+connected. Every node is adjacent to all n
+minus one nodes.
+
+00:15:59.000 --> 00:16:04.000
+Now if we mention that this graph is
+connected then the number of edges
+
+00:16:04.000 --> 00:16:11.000
+varies between n minus one and n * n minus
+one divided by two because the
+
+00:16:11.000 --> 00:16:16.000
+number of edges that guarantees that this
+graph will be connected the minimum
+
+00:16:16.000 --> 00:16:22.000
+number of edges that guarantees the graph
+to be connected is n minus one.
+
+00:16:22.000 --> 00:16:28.000
+Okay. And if the graph is fully connected
+then
+
+00:16:28.000 --> 00:16:33.000
+the number of edges n multiplied by n
+minus one / 2. So as you can see for a
+
+00:16:33.000 --> 00:16:38.000
+connected graph the minimum number of
+edges is n minus one and this is when
+
+00:16:38.000 --> 00:16:45.000
+the uh the graph is in a form of a tree
+and the maximum number of edges is n * n
+
+00:16:45.000 --> 00:16:50.000
+minus one divided by two. This is when the
+graph is basically complete graph.
+
+00:16:50.000 --> 00:16:54.000
+Now if you take the complexity of this
+value it's basically off and and the
+
+00:16:54.000 --> 00:16:58.000
+complexity of this value is basically off
+and square. So as you can see the
+
+00:16:58.000 --> 00:17:04.000
+number of edges varies between n and in n²
+from the class linear it varies from
+
+00:17:04.000 --> 00:17:12.000
+the class linear to the class square. Now
+the graph can be sparse or dense and
+
+00:17:12.000 --> 00:17:18.000
+the sparsity and the density of the graph
+depends on the number of edges not
+
+00:17:18.000 --> 00:17:23.000
+on the number of nodes. Now the graph is
+set to be sparse if the number of edges
+
+00:17:23.000 --> 00:17:29.000
+is close to the number of nodes. I mean if
+the complexity of the number of edges
+
+00:17:29.000 --> 00:17:36.000
+is o of n then this graph is considered
+sparse. Okay. For example, if you have a
+
+00:17:36.000 --> 00:17:43.000
+graph with nodes and the number of edges
+can be expressed by 2 n + 1 let's say or
+
+00:17:43.000 --> 00:17:50.000
+3 n or 5 n then this graph is considered a
+sp sparse because the complexity of
+
+00:17:50.000 --> 00:17:57.000
+the number of edges is of n. Now the
+density graph is when the complexity of
+
+00:17:57.000 --> 00:18:02.000
+the number of edges can be expressed in
+n². For example, the completed graph the
+
+00:18:02.000 --> 00:18:09.000
+completed graph has n multiplied by n
+minus one divided by two or not divided
+
+00:18:09.000 --> 00:18:14.000
+by two the complexity is n². Now
+
+00:18:14.000 --> 00:18:20.000
+for example how do we like take use or
+utilize this information? For example,
+
+00:18:20.000 --> 00:18:23.000
+if I told you that there's an a graph
+algorithm where the complexity of this
+
+00:18:23.000 --> 00:18:30.000
+graph algorithm is all of n plus m where n
+is the number of vertices and m is the
+
+00:18:30.000 --> 00:18:36.000
+number of edges. I mean be uh I mean keep
+keep it uh keep in
+
+00:18:36.000 --> 00:18:41.000
+mind that always when we deal with the
+graph when we refer to the number of
+
+00:18:41.000 --> 00:18:48.000
+edges it's v inside the absolute uh
+notation or e the number of edges is e
+
+00:18:48.000 --> 00:18:55.000
+inside the absolute notation or simply n
+refers to the number of nodes and m
+
+00:18:55.000 --> 00:19:00.000
+refers to the number of edges. So all the
+time n is the number of nodes and m
+
+00:19:00.000 --> 00:19:05.000
+is the number of edges. So if I told you
+that the complexity of a certain graph
+
+00:19:05.000 --> 00:19:12.000
+algorithm is all of n + m. Now I need the
+final complexity in form of n just
+
+00:19:12.000 --> 00:19:19.000
+only n. Then you you can say okay if this
+graph is sparse then m is close to
+
+00:19:19.000 --> 00:19:27.000
+n. So the final complexity is of n. If the
+uh the graph is dense then m is
+
+00:19:27.000 --> 00:19:34.000
+proportional to n² which makes the final
+complexity o of n².
+
+00:19:34.000 --> 00:19:41.000
+Now let's go to uh now we have uh so far
+we have discussed the basic concepts the
+
+00:19:41.000 --> 00:19:46.000
+basic terminology of the graph. Now let's
+deal with graph representation.
+
+00:19:46.000 --> 00:19:53.000
+how to represent this graph inside a C++
+program. Okay. Now, we can either
+
+00:19:53.000 --> 00:19:59.000
+represent this graph using adjacency
+matrix or adjacency list. And the word
+
+00:19:59.000 --> 00:20:05.000
+adjacency depends on how the nodes are
+adjacent to each other because basically
+
+00:20:05.000 --> 00:20:10.000
+any graph consists of number of nodes and
+these nodes are connected to each
+
+00:20:10.000 --> 00:20:16.000
+other using an edges. So basically either
+we can use a matrix to represent
+
+00:20:16.000 --> 00:20:23.000
+the adjacency or a list to represent the
+adjacency. Now let's
+
+00:20:23.000 --> 00:20:27.000
+understand how to represent let's start
+with the adjacy matrix. Now for the
+
+00:20:27.000 --> 00:20:34.000
+adjacency matrix simply if you know the
+number of nodes directly we're going to
+
+00:20:34.000 --> 00:20:41.000
+build square matrix n by n. If I told you
+that I have a graph of nodes, then
+
+00:20:41.000 --> 00:20:47.000
+directly I'm going to build a square
+matrix n byn. So for example, this graph
+
+00:20:47.000 --> 00:20:51.000
+has four nodes. So I'm going to build
+square matrix 4x4.
+
+00:20:51.000 --> 00:20:58.000
+If it has five nodes, then square matrix
+5x 5. And then so the labels of the rows
+
+00:20:58.000 --> 00:21:02.000
+and the labels of the columns are
+basically the labels of the nodes and
+
+00:21:02.000 --> 00:21:08.000
+the connection between them are
+represented using I mean the matrix A
+
+00:21:08.000 --> 00:21:15.000
+IG. So basically a J represent the edge
+between
+
+00:21:15.000 --> 00:21:21.000
+the node I and the node J. Okay. So
+basically if there is an edge we're
+
+00:21:21.000 --> 00:21:27.000
+going to put one and if there is no edge
+we're going to put zero. As you can see
+
+00:21:27.000 --> 00:21:31.000
+this is a directed graph that is
+represented using adjacency matrix and
+
+00:21:31.000 --> 00:21:37.000
+this is undirected graph that is
+represented using adjacency matrix. Now
+
+00:21:37.000 --> 00:21:43.000
+as you can see for the whether it is a
+directed or undirected graph
+
+00:21:43.000 --> 00:21:49.000
+uh if the diagonal is zero is all zero it
+means that there is no self loop I
+
+00:21:49.000 --> 00:21:56.000
+mean a of a a is not connected bb is not
+connected cc is not connected dd is not
+
+00:21:56.000 --> 00:22:02.000
+connected basically a of i i if it is
+equal to zero it means that there is no
+
+00:22:02.000 --> 00:22:09.000
+self loop also if the graph is undirected
+then there is
+
+00:22:09.000 --> 00:22:15.000
+a symmetry around the diagonal and
+basically a is equivalent to a transpose
+
+00:22:15.000 --> 00:22:22.000
+a of i j is equal to a of j i and this is
+obvious because if there is an edge
+
+00:22:22.000 --> 00:22:29.000
+between a and b then when it comes to the
+adjacency list of a b is in the
+
+00:22:29.000 --> 00:22:36.000
+adjacency list of a and when it comes to b
+a is in the adjacency list of green.
+
+00:22:36.000 --> 00:22:42.000
+Okay. So as I told you before the edge in
+the undirected graph basically we
+
+00:22:42.000 --> 00:22:48.000
+draw one edge but it implicitly indicate
+that that there is there there are two
+
+00:22:48.000 --> 00:22:54.000
+edges edge between A and B. So A and B
+there is an edge and B and A there is an
+
+00:22:54.000 --> 00:23:00.000
+edge. But when it comes to directed graph
+the edge basically represent
+
+00:23:00.000 --> 00:23:07.000
+itself. So if the graph is directed then
+the number of ones
+
+00:23:07.000 --> 00:23:14.000
+in the uh adjacency matrix represent the
+number of edges. If the graph is
+
+00:23:14.000 --> 00:23:17.000
+undirected then you take the number of
+ones and
+
+00:23:17.000 --> 00:23:24.000
+divide it this number by two to find the
+number of uh edges in the undirected
+
+00:23:24.000 --> 00:23:30.000
+graph. Now does it make any difference if
+the graph uh and as you can see like
+
+00:23:30.000 --> 00:23:38.000
+the row represent the for example A the
+adjacy list of A is B C and D.
+
+00:23:39.000 --> 00:23:45.000
+So if you visit the row of a certain node
+label then you can figure out the
+
+00:23:45.000 --> 00:23:51.000
+adjacency list. Okay. uh for the directed
+graph and for the undirected
+
+00:23:51.000 --> 00:23:57.000
+graph because for the directed graph the
+row represent the outderee. So there is
+
+00:23:57.000 --> 00:24:03.000
+an edge from A to B from A to D from A to
+C. Now for the
+
+00:24:03.000 --> 00:24:11.000
+N degree you need to visit column by
+column. Okay. So for uh for example
+
+00:24:13.000 --> 00:24:19.000
+when it comes to B if you go visit column
+by column you can find only one
+
+00:24:19.000 --> 00:24:27.000
+in degree coming from A. So there is an N
+edge coming from A to B. Okay.
+
+00:24:27.000 --> 00:24:33.000
+Now uh does it make any difference if the
+graph is sparse or dense? No. The
+
+00:24:33.000 --> 00:24:37.000
+storage complexity is all the time in
+square.
+
+00:24:37.000 --> 00:24:41.000
+uh if the graph is sparse it's the storage
+complexity and square. If the
+
+00:24:41.000 --> 00:24:46.000
+graph is dense the storage complexity is n
+square. The only difference between
+
+00:24:46.000 --> 00:24:50.000
+sparse and density graph in the adjacency
+matrix is in the number of
+
+00:24:50.000 --> 00:24:54.000
+zeros or the number of ones. If the number
+of zeros
+
+00:24:54.000 --> 00:24:59.000
+are very uh if if the number of zeros are
+great
+
+00:24:59.000 --> 00:25:04.000
+or if we have large number of zeros then
+it means that this graph has little
+
+00:25:04.000 --> 00:25:12.000
+edges so it's sparse. If we have many ones
+then this graph is dense. Okay.
+
+00:25:12.000 --> 00:25:17.000
+Other than that the storage complexity is
+always the same. If you want to
+
+00:25:17.000 --> 00:25:23.000
+determine whether an edge between node i
+and node j exist simply access the
+
+00:25:23.000 --> 00:25:31.000
+matrix directly by saying is a of iig j
+equal one yes or no. So determining
+
+00:25:31.000 --> 00:25:37.000
+whether an edge exist or not, it will take
+only O of one. Finding the adjacent
+
+00:25:37.000 --> 00:25:42.000
+node uh or adjacency list or the neighbors
+of a certain node will
+
+00:25:42.000 --> 00:25:50.000
+requires n because we're going to go to
+this row and count the number of ones.
+
+00:25:50.000 --> 00:25:56.000
+Now when it comes to adjacency list, so
+what we need to do is we're going to
+
+00:25:56.000 --> 00:26:04.000
+build uh an array or a vector of the size
+of the nodes and the content of
+
+00:26:04.000 --> 00:26:12.000
+each element in this array is basically a
+head of a linked list and this linked list
+
+00:26:12.000 --> 00:26:17.000
+represent the adjacency of this node. For
+example, if you take a look at this
+
+00:26:17.000 --> 00:26:24.000
+graph, we have four nodes A, B, C, and D.
+So, we're going to build a matrix or
+
+00:26:24.000 --> 00:26:31.000
+a vector of size four. Now, A the
+adjacency list of A is B, C, and D. So
+
+00:26:31.000 --> 00:26:39.000
+basically uh the content of this uh of u
+of uh
+
+00:26:39.000 --> 00:26:47.000
+this um of a basically or the the uh uh
+the data element labeled by a is going
+
+00:26:48.000 --> 00:26:56.000
+to be head to a linked list that contains
+node b c and d. So each node here
+
+00:26:56.000 --> 00:27:03.000
+represent the existence of edge or each
+node represent the neighbors.
+
+00:27:03.000 --> 00:27:09.000
+Okay. Now as you can see for example B we
+have only have only one neighbor C
+
+00:27:09.000 --> 00:27:15.000
+have only one has only one neighbor and D
+does not have any neighbors. Okay, if
+
+00:27:15.000 --> 00:27:20.000
+you remember when we talk about uh
+directed graph the adjacency list is
+
+00:27:20.000 --> 00:27:25.000
+basically the out represented by the
+outderee not the in degree. Now when it
+
+00:27:25.000 --> 00:27:32.000
+comes to undirected graph the only
+difference here is
+
+00:27:32.000 --> 00:27:37.000
+I mean if you see here the adjacency list
+represents the adjacencies of each
+
+00:27:37.000 --> 00:27:45.000
+node. So basically if you count the number
+of nodes or if you count the size
+
+00:27:45.000 --> 00:27:51.000
+of each adjacency list basically it
+represent the degree. For example the
+
+00:27:51.000 --> 00:27:58.000
+degree of A is equal 1 2 3 the degree of B
+is 1. The degree of C is one.
+
+00:27:58.000 --> 00:28:04.000
+Now if the graph is undirected. Now
+
+00:28:04.000 --> 00:28:10.000
+here we're going to have uh double the
+number of edges. Why is that? Because
+
+00:28:10.000 --> 00:28:17.000
+when you go to B the adjacency list of B
+is C and A. Now when you go to A the
+
+00:28:17.000 --> 00:28:24.000
+adjacency list of A is B, D and C or
+basically I mean the edge is represented
+
+00:28:24.000 --> 00:28:30.000
+twice here. Okay. Because the graph is
+undirected.
+
+00:28:30.000 --> 00:28:36.000
+So the storage total storage if we are
+using a JSON list is basically O of the
+
+00:28:36.000 --> 00:28:43.000
+number of nodes because we need an array
+or a vector of the number of nodes plus
+
+00:28:43.000 --> 00:28:50.000
+the number of edges each edge represented
+by a certain node.
+
+00:28:50.000 --> 00:28:54.000
+Okay. Now if the graph is undirected it's
+going to be the number of nodes
+
+00:28:54.000 --> 00:28:59.000
+plus twice the number of edges. Now if we
+want to take the complexity of this
+
+00:28:59.000 --> 00:29:05.000
+so we're going to lose the two because it
+doesn't matter 2 * e or e does not
+
+00:29:05.000 --> 00:29:09.000
+make any difference in the term of the
+complexity.
+
+00:29:09.000 --> 00:29:14.000
+Now does it make any difference whether
+the graph is sparse or dense? In this
+
+00:29:14.000 --> 00:29:20.000
+case, yes, it will make any difference
+because if the graph is sparse
+
+00:29:20.000 --> 00:29:27.000
+then I mean as you can see the the number
+of nodes will be smaller
+
+00:29:27.000 --> 00:29:34.000
+but if the graph is dense we're going to
+have a larger number of nodes.
+
+00:29:34.000 --> 00:29:42.000
+Now as we say the storage is O of N + M.
+So if the graph is sparse then we're
+
+00:29:42.000 --> 00:29:47.000
+going to have the number of edges similar
+to the number of nodes. So the
+
+00:29:47.000 --> 00:29:52.000
+total complexity will be O of N. But if
+the graph is dense then the storage
+
+00:29:52.000 --> 00:30:00.000
+complexity will be O of N plus M and M for
+density graph here is equal to N².
+
+00:30:00.000 --> 00:30:06.000
+So the total complexity will be O of N².
+Now if you remember in adjacency matrix
+
+00:30:06.000 --> 00:30:13.000
+whether the graph sparse or dense or all
+the time the storage is O of N square
+
+00:30:13.000 --> 00:30:18.000
+but for the adjacency list if the graph is
+sparse
+
+00:30:18.000 --> 00:30:25.000
+then this is considered advantage the
+storage is going to be O of N because I
+
+00:30:25.000 --> 00:30:32.000
+mean the storage allocation is dominated
+by the number of edges here in this case
+
+00:30:32.000 --> 00:30:37.000
+and if If the number of edges is near to
+the number of nodes then it's considered
+
+00:30:37.000 --> 00:30:43.000
+O of N. But if the graph is dense then the
+number of edges is equivalent to N²
+
+00:30:43.000 --> 00:30:50.000
+which makes the the storage O of N square.
+Now if I want to check whether
+
+00:30:50.000 --> 00:30:58.000
+there is an edge exist between any two
+nodes let's say that between A and D. So
+
+00:30:58.000 --> 00:31:02.000
+what I'm going to do is I'm going to first
+jump to A which will cost me O of
+
+00:31:02.000 --> 00:31:07.000
+one. Then I'm going to search in the
+adjacency list for the existence of D
+
+00:31:07.000 --> 00:31:15.000
+which will cost in the worst uh case O of
+N because it will cost all of
+
+00:31:15.000 --> 00:31:20.000
+of the degree because the size of this
+list is the degree of this node. But
+
+00:31:20.000 --> 00:31:27.000
+this degree can can be uh can varies from
+zero. I mean a node can have degree
+
+00:31:27.000 --> 00:31:33.000
+of zero or can be n minus one. So in the
+worst case it will require all of n.
+
+00:31:33.000 --> 00:31:39.000
+Now uh what is the complexity of
+calculating the the adjacent adjacency
+
+00:31:39.000 --> 00:31:43.000
+list finding the adjacency list or finding
+the degree? It's o of n because
+
+00:31:43.000 --> 00:31:49.000
+we're going to jump to this node count the
+number of uh nodes in the adjacency
+
+00:31:49.000 --> 00:31:55.000
+list which will uh be equivalent to of n
+in the worst case.
+
+00:31:55.000 --> 00:32:02.000
+So the only difference here is the storage
+is going to be uh varies in
+
+00:32:02.000 --> 00:32:10.000
+the adjacency list. Okay. Now so there's a
+a formula which is like u it's good to
+
+00:32:12.000 --> 00:32:19.000
+know this formula which says that the
+summation of the degrees of the node is
+
+00:32:19.000 --> 00:32:25.000
+equivalent to the number of edges. Okay.
+Now if the graph is directed the
+
+00:32:25.000 --> 00:32:28.000
+summation of the out degrees of the nodes
+is equivalent to the number of
+
+00:32:28.000 --> 00:32:34.000
+edges. If the graph is undirected the
+summation of the degrees is equivalent
+
+00:32:34.000 --> 00:32:41.000
+to 2 multiplied by the edges. As you can
+see here if you count the degrees of
+
+00:32:41.000 --> 00:32:47.000
+each node and find the summation of the
+degrees it will be equivalent to two
+
+00:32:47.000 --> 00:32:55.000
+multiplied by the edges. Okay. Here the
+summation of the out degrees is
+
+00:32:55.000 --> 00:33:03.000
+equivalent to the number of edges. Now
+this is another example of adjacency
+
+00:33:04.000 --> 00:33:12.000
+matrix representation of this graph and
+also uh a good to know is that if you
+
+00:33:12.000 --> 00:33:17.000
+are representing this graph you're using
+adjacency list you have the option is
+
+00:33:17.000 --> 00:33:23.000
+either now at all the time you needed one-
+dimensional array or a vector that
+
+00:33:23.000 --> 00:33:28.000
+will be equivalent or the size of this
+vector is equal to the number of foods.
+
+00:33:28.000 --> 00:33:36.000
+Now the content of each uh element in this
+vector can be either
+
+00:33:36.000 --> 00:33:42.000
+a head to a linked list that contains the
+adjacent node or adjacency list of this
+
+00:33:42.000 --> 00:33:50.000
+uh node or it can be another vector a
+dynamic array or a vector that contains
+
+00:33:51.000 --> 00:33:56.000
+a labels of the adjacent node. So we can
+the adjacency lists can be represented
+
+00:33:56.000 --> 00:34:03.000
+either using linked list or using the uh a
+vector. So
+
+00:34:03.000 --> 00:34:10.000
+the contents of the array uh uh the
+contents of uh the array that holds the
+
+00:34:10.000 --> 00:34:16.000
+label of the elements in the adjacency
+list can be either pointer that points
+
+00:34:16.000 --> 00:34:23.000
+to a linked list or it can be a pointer
+that points to a vector and this vector
+
+00:34:23.000 --> 00:34:28.000
+considered uh or represent the adj or
+contains the
+
+00:34:28.000 --> 00:34:34.000
+adjacent node and since the vector is
+basically a dynamic Then I mean we don't
+
+00:34:34.000 --> 00:34:40.000
+necessarily I mean the vector the size of
+the vector can vary between zero and
+
+00:34:40.000 --> 00:34:45.000
+n minus one. Now this is an example of how
+to
+
+00:34:45.000 --> 00:34:50.000
+represent a graph if it is weighted. So if
+it is unweighted you just put zero or
+
+00:34:50.000 --> 00:34:57.000
+one. If it is weighted then in this case
+instead of uh one you have to put the
+
+00:34:57.000 --> 00:35:02.000
+weight the actual weight. And if there is
+no connection in the
+
+00:35:02.000 --> 00:35:07.000
+weighted graph instead of putting zero
+because it does not make any sense
+
+00:35:07.000 --> 00:35:12.000
+putting zero if the graph is weighted just
+put infinity it means that we don't
+
+00:35:12.000 --> 00:35:19.000
+know for example uh the connection between
+b and d is undefined so I'm not
+
+00:35:19.000 --> 00:35:24.000
+going to put zero zero here in the
+weighted graph it means that the
+
+00:35:24.000 --> 00:35:29.000
+distance is zero or the cost is zero or
+the revenue is zero but if you put
+
+00:35:29.000 --> 00:35:37.000
+infinity it means that it is undefined.
+Now just here's I mean a quick uh uh
+
+00:35:37.000 --> 00:35:42.000
+review uh the difference between
+representing the graph using adjacency
+
+00:35:42.000 --> 00:35:48.000
+matrix or adjacency list which is like in
+terms of space
+
+00:35:48.000 --> 00:35:55.000
+efficiency the adjacency matrix is always
+of n² or v square when for
+
+00:35:55.000 --> 00:36:01.000
+adjacency list it varies whether the graph
+is sparse or dense if the graph is
+
+00:36:01.000 --> 00:36:07.000
+sparse it's o of N or O of V if the graph
+is dense O of N square. Now
+
+00:36:07.000 --> 00:36:13.000
+determine if an edge exists yes or no.
+Adjacency matrix wins this competition
+
+00:36:13.000 --> 00:36:19.000
+because it will take O of one but
+adjacency list takes O of N.
+
+00:36:19.000 --> 00:36:26.000
+Finding the adjacent node or uh the degree
+it will cost O of N in both
+
+00:36:26.000 --> 00:36:30.000
+cases. Now this is uh another example of
+graph
+
+00:36:30.000 --> 00:36:35.000
+represented using adjacency matrix and the
+same graph using adjacency list and
+
+00:36:35.000 --> 00:36:42.000
+in this case the list here is basically
+not a linked list it's basically a dynamic
+
+00:36:42.000 --> 00:36:50.000
+array or a vectors with different sizes.
+Now here's the uh for the
+
+00:36:54.000 --> 00:37:00.000
+the function for the construction we can
+as we said we can build the graph using
+
+00:37:00.000 --> 00:37:06.000
+uh a dynamic array using a matrix n byn
+and in this case we have built the
+
+00:37:06.000 --> 00:37:13.000
+matrix using like uh vector of vectors but
+they are all of a constant size n
+
+00:37:13.000 --> 00:37:21.000
+byn or we can use uh as I said before a
+JSON C list which is uh a
+
+00:37:21.000 --> 00:37:27.000
+one-dimensional array or vector of uh and
+the content is going to be dynamic
+
+00:37:27.000 --> 00:37:32.000
+array and here if you want to add it or
+remove edge or whether the graph is
+
+00:37:32.000 --> 00:37:37.000
+directed I mean it's different when you
+build or construct a graph
+
+00:37:37.000 --> 00:37:42.000
+it's it's diff uh sometimes you need to be
+careful whether the graph is
+
+00:37:42.000 --> 00:37:48.000
+undirected or directed because there are
+uh some
+
+00:37:48.000 --> 00:37:52.000
+uh differences between the undirected
+graph
+
+00:37:52.000 --> 00:38:00.000
+and the directed graph because uh in the
+undirected graph um adjacency of UV is
+
+00:38:00.000 --> 00:38:05.000
+the same as VU but in the un uh this is in
+the undirected graph. In the directed
+
+00:38:05.000 --> 00:38:11.000
+graph each edge represent itself. You
+cannot say adjacency from UV equal VU
+
+00:38:11.000 --> 00:38:16.000
+unless there is an edge from UV and edge
+from VU. Okay.
+
+00:38:16.000 --> 00:38:21.000
+Now, um so I'm going to leave these for
+you
+
+00:38:21.000 --> 00:38:27.000
+because they are super easy. They are just
+dealing with uh contents of the
+
+00:38:27.000 --> 00:38:31.000
+matrix and you can figure out how to find
+the in degree and the outderee of
+
+00:38:31.000 --> 00:38:38.000
+each node or the number of edges. Now
+let's go directly and this is in the
+
+00:38:38.000 --> 00:38:42.000
+case you want to construct your graph
+using adjacency list. in the adjacency
+
+00:38:42.000 --> 00:38:47.000
+list. What you need to do is you're going
+to build also a vector and the
+
+00:38:47.000 --> 00:38:54.000
+content of this vector is another vector
+but the size of the vector is not fixed.
+
+00:38:54.000 --> 00:39:01.000
+Okay, it's going to equal to the number of
+neighbors. It's going to vary like
+
+00:39:01.000 --> 00:39:07.000
+uh as I said earlier it's not necessarily
+constant like here the size
+
+00:39:07.000 --> 00:39:12.000
+of the adjacency of one is equal to two by
+whereas the the size of the adjacency
+
+00:39:12.000 --> 00:39:17.000
+of three is equal to one. So here we are
+using dynamic memory.
+
+00:39:17.000 --> 00:39:23.000
+Now let's go to the last topic which is
+graph traversal and how to traverse
+
+00:39:23.000 --> 00:39:29.000
+graph. Now if you remember we discussed
+earlier how to traverse tree and we said
+
+00:39:29.000 --> 00:39:34.000
+in binary tree there is an inorder
+preorder postorder in addition to that
+
+00:39:34.000 --> 00:39:40.000
+we discussed what is called level order
+and we said that level order is like
+
+00:39:40.000 --> 00:39:44.000
+it's a universal you can visit any tree
+whether it is binary non-binary tree you
+
+00:39:44.000 --> 00:39:49.000
+can visit it using level order or
+basically breadth-first search which going
+
+00:39:49.000 --> 00:39:54.000
+to visit the uh nodes of the tree one by
+one. Now
+
+00:39:54.000 --> 00:39:59.000
+here also we're gonna if we want to visit
+each node in the graph
+
+00:39:59.000 --> 00:40:03.000
+basically we have two traversal algorithm
+depth first search and breadth
+
+00:40:03.000 --> 00:40:09.000
+first search and in this session we're going to
+only focus on breadth-first search
+
+00:40:09.000 --> 00:40:13.000
+because it's similar to what we have
+discussed in three so it's not going to
+
+00:40:13.000 --> 00:40:19.000
+be hard for you to understand now breadth-
+first search is basically visiting the
+
+00:40:19.000 --> 00:40:27.000
+nodes level by level so I mean the input
+is a graph. Now when we visit this uh
+
+00:40:27.000 --> 00:40:33.000
+these nodes level by level the output is
+going to be breadth-first search tree uh a
+
+00:40:33.000 --> 00:40:38.000
+breadth-first search tree. How to construct the
+breadth-first search tree or visit each
+
+00:40:38.000 --> 00:40:45.000
+node one by one or level by level. We're
+going to use uh Q data structure
+
+00:40:45.000 --> 00:40:50.000
+because it's going to help us whenever we
+want to visit this node. We're going
+
+00:40:50.000 --> 00:40:55.000
+to input this node and we're going to
+repeat the process of like we're gonna
+
+00:40:55.000 --> 00:41:00.000
+initially the content of the queue is the
+source node.
+
+00:41:00.000 --> 00:41:03.000
+We're going to input the source node, the
+starting node, the node that we
+
+00:41:03.000 --> 00:41:08.000
+would we want to build this binary search
+this uh sorry this u breadth-first
+
+00:41:08.000 --> 00:41:13.000
+search tree from. And we're going to
+repeat the process of
+
+00:41:13.000 --> 00:41:18.000
+remove um remove this node out of the
+queue and
+
+00:41:18.000 --> 00:41:24.000
+insert its neighbors. Then we're going to
+remove an element or a node out of
+
+00:41:24.000 --> 00:41:31.000
+the queue and insert its neighbors. Now
+this is basically breadth-first search
+
+00:41:31.000 --> 00:41:39.000
+which is removing uh let's go back again.
+Yeah. So inorder to uh
+
+00:41:39.000 --> 00:41:44.000
+understand breadth-first search what we
+need to do is now
+
+00:41:44.000 --> 00:41:52.000
+we need a Q inorder to help us remove a
+node and insert its neighbors. we need
+
+00:41:53.000 --> 00:41:58.000
+uh a vector that is called order and the
+order basically it's going to list the
+
+00:41:58.000 --> 00:42:04.000
+order how do we visit these nodes so first
+let's say that I have visited A so
+
+00:42:04.000 --> 00:42:10.000
+the order is A then I visited B then B
+will be inserted to the order now we
+
+00:42:10.000 --> 00:42:16.000
+need to keep track of the nodes the
+visited nodes now this boolean array
+
+00:42:16.000 --> 00:42:23.000
+which is called visited was not uh in uh
+the tree. Why it was not in the tree?
+
+00:42:23.000 --> 00:42:29.000
+Because when you visit the tree, the tree
+does not have cycles. Every path
+
+00:42:29.000 --> 00:42:33.000
+between any two nodes is is a unique path.
+So when you visit a node in the
+
+00:42:33.000 --> 00:42:38.000
+tree, you cannot visit this node twice.
+But in the graph because there is a
+
+00:42:38.000 --> 00:42:44.000
+cycle, there is multiple path between uh
+you can reach this node using different
+
+00:42:44.000 --> 00:42:50.000
+paths. Then we need to keep track of which
+node is visited so far and which
+
+00:42:50.000 --> 00:42:55.000
+node is not visited. That's why we need an
+array of the size
+
+00:42:55.000 --> 00:43:00.000
+of the nodes, a boolean array. If we visit
+this node, then we're going to
+
+00:43:00.000 --> 00:43:05.000
+mark initially it's going to be false,
+which means that all nodes are not
+
+00:43:05.000 --> 00:43:11.000
+visited. As soon as we visit this node,
+we're going to flip this false to true,
+
+00:43:11.000 --> 00:43:16.000
+which means that this node is visited. You
+cannot visit this node again. Okay.
+
+00:43:16.000 --> 00:43:21.000
+The other difference between uh breadth-
+first search in tree and graph is in the
+
+00:43:21.000 --> 00:43:26.000
+tree always we start from the root because
+the root is every node is
+
+00:43:26.000 --> 00:43:31.000
+originated from the root. We deal with the
+tree from the root but in the graph
+
+00:43:31.000 --> 00:43:37.000
+there is no root. So you have I mean the
+question when I ask you to visit this
+
+00:43:37.000 --> 00:43:42.000
+graph using breadth-first search I have to
+to specify the source node where to
+
+00:43:42.000 --> 00:43:46.000
+start because this source node is going to
+be the root in the breadth-first search
+
+00:43:46.000 --> 00:43:51.000
+tree now so as I said so we need to keep
+
+00:43:51.000 --> 00:43:57.000
+track of the visited node we need a Q
+inorder to input the nodes that are
+
+00:43:57.000 --> 00:44:02.000
+visited one by one and we need the source
+node
+
+00:44:02.000 --> 00:44:08.000
+Now the visited is initially zero. Now we
+we need the start. Let's call this
+
+00:44:08.000 --> 00:44:14.000
+node start. Okay, the start node. So
+visited of start is equal to true. And
+
+00:44:14.000 --> 00:44:21.000
+we're going to enqueue. Okay, we're going
+to in uh insert start into the que. Then
+
+00:44:21.000 --> 00:44:26.000
+we're going to repeat while Q is not
+empty. What we're going to do is we're
+
+00:44:26.000 --> 00:44:33.000
+gonna remove this node out of the queue
+and
+
+00:44:33.000 --> 00:44:38.000
+uh insert all of its neighbors on the
+condition that they are not
+
+00:44:38.000 --> 00:44:43.000
+visited. So we're going to insert all the
+neighbors that are not yet visited
+
+00:44:43.000 --> 00:44:48.000
+and we're going to repeat this process
+until the que is empty. So let's take
+
+00:44:48.000 --> 00:44:53.000
+this example. This example will explain
+what we're going to see. So for example,
+
+00:44:53.000 --> 00:45:00.000
+this graph is represented using this
+adjacency list. Okay. So I need a Q to
+
+00:45:00.000 --> 00:45:07.000
+keep track of the nodes that are going to
+be visited and I need an array that
+
+00:45:07.000 --> 00:45:13.000
+represents uh or it will inform uh us
+whether the node is visited or not
+
+00:45:13.000 --> 00:45:17.000
+because we need to visit each node only
+once. So let's say that the source node
+
+00:45:17.000 --> 00:45:22.000
+is two. So initially I'm going to
+initialize the Q with two and I'm going
+
+00:45:22.000 --> 00:45:28.000
+to mark two as visited true. So true means
+that visited no one can visit two.
+
+00:45:28.000 --> 00:45:34.000
+Okay. Now we're going to repeat the
+process. What is the repeated process?
+
+00:45:34.000 --> 00:45:39.000
+Remove the content uh or the front element
+from the queue and insert all of
+
+00:45:39.000 --> 00:45:44.000
+its friends on the condition that they are
+not visited. And as soon as you
+
+00:45:44.000 --> 00:45:49.000
+insert the neighbors of this node, you're
+going to mark them as visited
+
+00:45:49.000 --> 00:45:56.000
+nodes. So now the neighbors of two are 8 1
+and four. They are 8 1 and four. So
+
+00:45:56.000 --> 00:46:02.000
+what we're going to do is we're going to
+remove two and insert 8 1 and four. Be
+
+00:46:02.000 --> 00:46:08.000
+careful. As soon as you insert 8, 1 and
+four, you have to mark them as visited.
+
+00:46:08.000 --> 00:46:12.000
+Or if you are dealing with the graph, you
+have to like change the color of
+
+00:46:12.000 --> 00:46:18.000
+these nodes. So these nodes are visited.
+So no one can visit them. Now we're
+
+00:46:18.000 --> 00:46:23.000
+going to repeat the process. So far I mean
+the order cons contains two. I have
+
+00:46:23.000 --> 00:46:30.000
+started from two. Now in the Q8 one and
+four. So the first element in the Q8 we
+
+00:46:30.000 --> 00:46:35.000
+need to remove it and I want to insert its
+neighbor. So
+
+00:46:35.000 --> 00:46:42.000
+neighbors of eight are 2 0 and 9. But two
+is already visited. We cannot visit
+
+00:46:42.000 --> 00:46:48.000
+two again. Only we're going to visit 0 and
+9. So we're going to insert zero. I
+
+00:46:48.000 --> 00:46:52.000
+mean the element to be inserted in the
+queue are the the nodes the neighbors
+
+00:46:52.000 --> 00:47:00.000
+that are not yet visited. So, so far I
+have visited two or finished two and
+
+00:47:01.000 --> 00:47:05.000
+finished eight because I entered uh its
+neighbor. I
+
+00:47:05.000 --> 00:47:12.000
+removed eight and entered its neighbor.
+Now the next step is we have one on the
+
+00:47:12.000 --> 00:47:17.000
+row. So we're going to remove one and
+insert the neighbors of one. Now the
+
+00:47:17.000 --> 00:47:25.000
+neighbors of one 3 7 9 2. So three uh we
+can uh enter three because it's
+
+00:47:27.000 --> 00:47:33.000
+it's not uh marked as visited seven we can
+enter seven
+
+00:47:33.000 --> 00:47:37.000
+nine um
+
+00:47:37.000 --> 00:47:42.000
+we cannot we cannot enter nine because
+nine is already
+
+00:47:42.000 --> 00:47:50.000
+visited when we start from eight and two
+already visited we cannot visit two so
+
+00:47:50.000 --> 00:47:53.000
+only we're going to insert three and
+seven.
+
+00:47:53.000 --> 00:47:59.000
+So in the queue we only insert or we only
+visit the notes that are not yet
+
+00:47:59.000 --> 00:48:07.000
+visited. And as soon as three and seven
+enters the queue, we should mark them as
+
+00:48:07.000 --> 00:48:12.000
+true or visited. Okay. Now we're going to
+continue. We're going to remove four.
+
+00:48:12.000 --> 00:48:18.000
+Difference of four are two and three. But
+two is already visited. Three is
+
+00:48:18.000 --> 00:48:24.000
+already visited. starting from two. So
+we're just going to remove four without
+
+00:48:24.000 --> 00:48:29.000
+inserting any nodes. Then we have zero.
+Okay, we're going to
+
+00:48:29.000 --> 00:48:36.000
+remove zero and insert its neighbors. But
+also I mean the neighbor of zero
+
+00:48:36.000 --> 00:48:41.000
+which is eight is already visited. So
+we're not going to insert anything. Then
+
+00:48:41.000 --> 00:48:45.000
+we're going to remove nine. So always we
+remove the first element and insert its
+
+00:48:45.000 --> 00:48:49.000
+neighbor. We're going to remove nine and
+insert the neighbors of nine. But the
+
+00:48:49.000 --> 00:48:54.000
+neighbors of nine are already visited. So
+we're just going to remove nine.
+
+00:48:54.000 --> 00:48:58.000
+Then we're going to remove three and
+insert the neighbors of three. As you
+
+00:48:58.000 --> 00:49:03.000
+see the neighbors of three are four, five,
+and one. Four is already visited.
+
+00:49:03.000 --> 00:49:08.000
+Five is not visited. So we're we're going
+to insert five, but one is already
+
+00:49:08.000 --> 00:49:13.000
+visited. So we're going to insert only
+five instead of uh three. Then we're
+
+00:49:13.000 --> 00:49:18.000
+going to remove seven. And the friends of
+seven are one and six.
+
+00:49:18.000 --> 00:49:23.000
+One is already visited. So we're going to
+insert only six. Then we're going to
+
+00:49:23.000 --> 00:49:28.000
+remove five. And the friends of five are
+all visited.
+
+00:49:28.000 --> 00:49:32.000
+Just going to remove five. Then we're
+going to remove six.
+
+00:49:32.000 --> 00:49:37.000
+Now during this pro process we need to
+keep track of the parent or how do you
+
+00:49:37.000 --> 00:49:42.000
+reach so do we reach each node. So as you
+can see we start from two. From two
+
+00:49:42.000 --> 00:49:50.000
+I have visited 8, 1 and four. Then from 8
+I have visited 0 and 9. Starting from
+
+00:49:50.000 --> 00:49:56.000
+one I have visited three and seven and so
+on. So the result of until the queue
+
+00:49:56.000 --> 00:50:02.000
+is empty the result is a binary search a
+depth first search tree which represent
+
+00:50:02.000 --> 00:50:08.000
+how did we visit each node. So starting
+from two I visited four 1 and 8. From
+
+00:50:08.000 --> 00:50:14.000
+one I have visited uh from 8 0 and 9 and
+from 1 3 and seven.
+
+00:50:14.000 --> 00:50:21.000
+Then starting from three I visited five
+and from seven I visited six. And this
+
+00:50:21.000 --> 00:50:26.000
+is the resulting of the breadth-first search
+which is a breadth-first search tree
+
+00:50:26.000 --> 00:50:33.000
+that represent the shortest path between
+the source node and all other nodes.
+
+00:50:33.000 --> 00:50:40.000
+Okay. So this is again the result of the
+breadth-first search. When you traverse the
+
+00:50:40.000 --> 00:50:47.000
+graph you're going to visit each node inorder
+and the result is this breadth-first
+
+00:50:47.000 --> 00:50:52.000
+search tree. Okay. Thanks for listening
+and
+
+00:50:52.000 --> 00:50:58.000
+inshallah good luck with the examination.

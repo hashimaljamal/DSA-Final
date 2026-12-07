@@ -1,0 +1,1038 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.000
+Welcome back. CMP 305 data structure and
+algorithms. In this session, we're
+
+00:00:07.000 --> 00:00:13.000
+going to we are still in chapter 4 which
+discuss tree in general. Uh last time
+
+00:00:13.000 --> 00:00:19.000
+we've uh talked about we went over uh the
+tree, the vocabulary of the tree.
+
+00:00:19.000 --> 00:00:26.000
+Then we talked about um uh tree traversal
+and uh some types of
+
+00:00:26.000 --> 00:00:32.000
+the tree. I mean there we can call I mean
+these types are like the tree can
+
+00:00:32.000 --> 00:00:36.000
+be based on the structure or the formation
+of this tree. It can be either
+
+00:00:36.000 --> 00:00:43.000
+uh complete or perfect or uh full or
+skewed depending on the form of this
+
+00:00:43.000 --> 00:00:47.000
+tree. Now today we're going to discuss a
+new
+
+00:00:47.000 --> 00:00:52.000
+type of tree binary tree which is called
+binary search tree. So binary search
+
+00:00:52.000 --> 00:00:58.000
+tree is basically a binary tree. Okay. Now
+this binary tree has a distinctive
+
+00:00:58.000 --> 00:01:05.000
+feature. Okay. Uh and this feature is
+basically
+
+00:01:05.000 --> 00:01:11.000
+that allows us to call it binary search
+tree. And it is like this distinctive
+
+00:01:11.000 --> 00:01:15.000
+feature is based on the ordering not on
+the structure. I mean the binary search
+
+00:01:15.000 --> 00:01:21.000
+tree can be any tree. Any binary tree it
+can be full can be complete can be skewed
+
+00:01:21.000 --> 00:01:26.000
+can be of any form. Okay. It has an
+ordering property which we're going to
+
+00:01:26.000 --> 00:01:31.000
+discuss inshallah later. So outline of our
+talk first we're going to discuss
+
+00:01:31.000 --> 00:01:36.000
+the property of the binary search tree.
+Which tree we can call it binary search
+
+00:01:36.000 --> 00:01:42.000
+tree and which tree is not and the if the
+tree is binary search tree.
+
+00:01:42.000 --> 00:01:46.000
+What comes with this name? Then we're
+going to discuss the basic operations of
+
+00:01:46.000 --> 00:01:53.000
+binary search tree which is insert, remove
+and search. Yeah.
+
+00:01:53.000 --> 00:01:59.000
+Now a binary search tree basically is a
+binary tree where each node has a key
+
+00:01:59.000 --> 00:02:07.000
+field. Okay. Now the ordering property is
+that all keys on the left sub tree
+
+00:02:07.000 --> 00:02:13.000
+must be less than the root key and all the
+keys on the right subree are greater
+
+00:02:13.000 --> 00:02:20.000
+than the key and each sub tree itself is a
+binary search tree. So this property
+
+00:02:20.000 --> 00:02:26.000
+is recursive properties. It uh property it
+applies on each sub tree of this
+
+00:02:26.000 --> 00:02:33.000
+tree. Okay. So basically as you see this
+is considered binary search tree because
+
+00:02:33.000 --> 00:02:39.000
+let's start from the root seven. The key
+of the root is seven. Now if you take a
+
+00:02:39.000 --> 00:02:44.000
+look at the left sub tree all the keys of
+the nodes in the list left subree are
+
+00:02:44.000 --> 00:02:50.000
+less than seven. We have four 2 six five
+and three and all the keys in the right
+
+00:02:50.000 --> 00:02:57.000
+sub tree are greater than seven. Now let's
+go to the sub tree rooted at 12.
+
+00:02:57.000 --> 00:03:04.000
+Okay, as you can see all the keys in the
+right of 12 is less than 12 and all the
+
+00:03:04.000 --> 00:03:12.000
+keys in the left of 12 uh greater than 12.
+Now as I as I said earlier it's a
+
+00:03:12.000 --> 00:03:19.000
+recursive property. So like here we have
+the left of seven. All the keys in all
+
+00:03:19.000 --> 00:03:26.000
+the nodes that are in the left sub tree of
+seven must be less than seven. Okay.
+
+00:03:26.000 --> 00:03:32.000
+Now we have a key value four. Now the
+right of four is the keys that are
+
+00:03:32.000 --> 00:03:36.000
+greater than four. But we need to be
+careful they they should be less than
+
+00:03:36.000 --> 00:03:43.000
+seven and so on. Now one of the key
+property
+
+00:03:43.000 --> 00:03:49.000
+so it's a recursive property and the
+property applies on all the sub trees.
+
+00:03:49.000 --> 00:03:53.000
+Why do we call it binary search tree?
+Okay.
+
+00:03:53.000 --> 00:03:58.000
+Now we call it binary search tree because
+due to this property where I
+
+00:03:58.000 --> 00:04:03.000
+mean it's similar if you remember binary
+search algorithm
+
+00:04:03.000 --> 00:04:09.000
+where the the notes are or the elements
+are sorted and we start from the middle
+
+00:04:09.000 --> 00:04:12.000
+and all the elements to the left are less
+than the middle and all the
+
+00:04:12.000 --> 00:04:16.000
+elements to the right are greater than the
+middle. So it has a property which
+
+00:04:16.000 --> 00:04:24.000
+is similar make it similar to the uh the
+concept of binary search algorithm.
+
+00:04:24.000 --> 00:04:31.000
+Now uh one key property of this binary
+search tree is that if you visit the
+
+00:04:31.000 --> 00:04:36.000
+nodes of the binary search tree in an
+inorder traversal
+
+00:04:36.000 --> 00:04:42.000
+the element will be consequently sorted in
+ascending order.
+
+00:04:42.000 --> 00:04:47.000
+So if you try to visit these nodes in an
+inorder traversal. So basically you're
+
+00:04:47.000 --> 00:04:55.000
+going to visit null 2 3 4 5 6 7 and then
+you're going to go to
+
+00:04:56.000 --> 00:05:01.000
+the right sub tree. inorder to visit this
+right sub tree of seven you're
+
+00:05:01.000 --> 00:05:09.000
+going to start by 8 9 11 12 15 9 and uh 19
+and 20.
+
+00:05:10.000 --> 00:05:17.000
+So by default the nodes will be the
+visited node are uh arranged inorder.
+
+00:05:17.000 --> 00:05:25.000
+Another important thing is that uh we have
+uh a concept which is
+
+00:05:28.000 --> 00:05:35.000
+successor and predecessor of any node. So
+the successor of any node is
+
+00:05:35.000 --> 00:05:43.000
+basically the key or the node that is that
+lies uh
+
+00:05:43.000 --> 00:05:50.000
+just before this node. For example, if I
+want the predecessor or we have like uh
+
+00:05:50.000 --> 00:05:56.000
+let let me start over again. We have in
+binary search tree we have a concept
+
+00:05:56.000 --> 00:06:01.000
+that is called predecessor and successor.
+So any node or any key
+
+00:06:01.000 --> 00:06:06.000
+element in the binary search tree has
+predecessor and successor. Now the
+
+00:06:06.000 --> 00:06:13.000
+predecessor of seven is the uh the key
+value that is directly
+
+00:06:13.000 --> 00:06:19.000
+before seven if you apply the inorder
+traversal. So the predecessor of seven
+
+00:06:19.000 --> 00:06:25.000
+is six. Now the successor of seven is
+basically
+
+00:06:25.000 --> 00:06:29.000
+if you visit this tree using inorder
+traversal the successor of seven is the
+
+00:06:29.000 --> 00:06:35.000
+node that directly after seven which is
+eight. Okay. Now another way to find the
+
+00:06:35.000 --> 00:06:41.000
+predecessor and the successor in the
+binary search tree. Now the predecessor
+
+00:06:41.000 --> 00:06:49.000
+of the node 7 is the largest node in the
+list sub tree and the successor is the
+
+00:06:50.000 --> 00:06:55.000
+smallest node or the smallest key value in
+the right sub tree. So there are two
+
+00:06:55.000 --> 00:07:00.000
+way to identify the predecessor and the
+successor. Either you come up with the
+
+00:07:00.000 --> 00:07:05.000
+inorder traversal and the predecessor of 9
+for example is
+
+00:07:05.000 --> 00:07:11.000
+8, the successor of 9 is 11 or for example
+if I want the predecessor of 12
+
+00:07:11.000 --> 00:07:16.000
+and I don't want to find the inorder
+traversal I go to the left sub tree find
+
+00:07:16.000 --> 00:07:22.000
+the maximum key value which is 11. So the
+predecessor of 12 is 11 and the
+
+00:07:22.000 --> 00:07:28.000
+successor of 12 is if I go to the right
+sub tree and find the smallest node here
+
+00:07:28.000 --> 00:07:35.000
+which is 15. So the successor of 12 is 15.
+
+00:07:35.000 --> 00:07:40.000
+Now let's study uh the basic operations on
+binary search tree which is search,
+
+00:07:40.000 --> 00:07:47.000
+insert, delete, find max and find minimum.
+Now let's start with the search
+
+00:07:47.000 --> 00:07:52.000
+operation. The search operation is very
+simple and easy. Always for all of these
+
+00:07:52.000 --> 00:07:57.000
+operation, the search, insert, delete,
+find max, find minimum, always you start
+
+00:07:57.000 --> 00:08:04.000
+from the root node. Okay? And we know that
+in any binary search tree, the left
+
+00:08:04.000 --> 00:08:08.000
+keys are smaller than the root and the
+right keys are larger than the root.
+
+00:08:08.000 --> 00:08:14.000
+This will help us in the search process.
+So if you want to search for the
+
+00:08:14.000 --> 00:08:19.000
+existence of a key value, what you're
+going to do is starting from the root.
+
+00:08:19.000 --> 00:08:24.000
+Let's say that I'm searching for X. I'm
+going to compare X to the key of the
+
+00:08:24.000 --> 00:08:32.000
+root. If X is smaller, then go ahead and
+move left because all the keys in the
+
+00:08:33.000 --> 00:08:40.000
+right sub tree are greater. Okay? So if
+you are searching for a key and it
+
+00:08:40.000 --> 00:08:45.000
+happens that x is smaller than 12 then you
+must leave the right sub tree and go
+
+00:08:45.000 --> 00:08:52.000
+to the left and repeat this step. Okay. So
+basically the algorithm is let's say
+
+00:08:52.000 --> 00:08:59.000
+that I'm searching for key element x start
+from the root compare the key of
+
+00:08:59.000 --> 00:09:05.000
+the root node to x. If x is equal to the
+key then the element is found which is
+
+00:09:05.000 --> 00:09:11.000
+the key of the root node that you have
+arrived in. If x is less than the key
+
+00:09:11.000 --> 00:09:16.000
+then proceed to the left. If x is larger
+than proceed to the right and continue
+
+00:09:16.000 --> 00:09:21.000
+unless either you find the element that
+you're looking for or you reach null. If
+
+00:09:21.000 --> 00:09:25.000
+you reach null then the element is not
+found. Let's say that I'm looking for
+
+00:09:25.000 --> 00:09:33.000
+10. So I'm going to start from the root.
+Is 10 equal to 12? No. Now 10 is less
+
+00:09:33.000 --> 00:09:37.000
+than 12. Then I'm going to proceed to the
+left. So that's why it's called
+
+00:09:37.000 --> 00:09:42.000
+binary search. So I lift all the right.
+And if 10 exist, it should be to the
+
+00:09:42.000 --> 00:09:50.000
+left. Now the left is sub3 rooted at
+seven. Is 10 equal to equivalent to 7?
+
+00:09:51.000 --> 00:09:59.000
+No. Then proceed to the right. Now I have
+nine. Is 9 equal to uh 10? No.
+
+00:09:59.000 --> 00:10:06.000
+10 is greater. Proceed to the right. 10
+equal to 10. Then I found 10 after 1 2 3
+
+00:10:06.000 --> 00:10:12.000
+four comparisons. Now this is also
+similar. Let's say that
+
+00:10:12.000 --> 00:10:18.000
+I'm looking for 65. So I'm going to start
+from the the root node. Now 65 is
+
+00:10:18.000 --> 00:10:25.000
+larger. I'm going to proceed right. 65 is
+smaller than 8x. Proceed left. 65 is
+
+00:10:25.000 --> 00:10:32.000
+equal to 65. then item is found. What if
+I'm looking for 68? Okay, so I'm going
+
+00:10:32.000 --> 00:10:40.000
+to start from the root node at 44. 65 is
+larger. Go proceed right. 65 is
+
+00:10:41.000 --> 00:10:49.000
+less than 88. Proceed left. 65 uh sorry.
+Yeah. Uh I'm looking for 68. 68 is
+
+00:10:49.000 --> 00:10:57.000
+larger than 65. Proceed right. 68 is less
+than 82. proceed left 68 is less
+
+00:10:58.000 --> 00:11:04.000
+than 76. If it is it exists, it should be
+left. Left is null, then the element
+
+00:11:04.000 --> 00:11:10.000
+is not found. Okay. Now, what is the
+complexity of the search? The complexity
+
+00:11:10.000 --> 00:11:16.000
+of the search is equivalent to the height
+of this tree. And we know that
+
+00:11:16.000 --> 00:11:22.000
+the height of this tree or of any binary
+tree can vary from
+
+00:11:22.000 --> 00:11:29.000
+n minus one until log n. So it can be as
+smaller as or as little as log n or it
+
+00:11:29.000 --> 00:11:37.000
+can grow and become o of n. Now for the
+insertion the insertion is similar to
+
+00:11:37.000 --> 00:11:43.000
+the I mean the the concept of insert is
+similar to search. Now in the insert I'm
+
+00:11:43.000 --> 00:11:48.000
+not going to shift anything. always insert
+
+00:11:48.000 --> 00:11:55.000
+uh at uh where there exist but first you
+need to search for the
+
+00:11:55.000 --> 00:12:00.000
+suitable location you need to search for
+the appropriate place for this new node.
+
+00:12:00.000 --> 00:12:06.000
+So let's assume that I need I have a new
+node with a key that is equivalent to 64
+
+00:12:06.000 --> 00:12:11.000
+and I want to insert it. So first I'm
+going to assume that I'm searching for
+
+00:12:11.000 --> 00:12:19.000
+the the perfect location of 64. So 64 is
+larger than 40 then I'm going to proceed
+
+00:12:19.000 --> 00:12:24.000
+right. 64 is less than 78 go to the left.
+
+00:12:24.000 --> 00:12:32.000
+64 is less than uh larger than 50 go to
+the right. The right is null then this
+
+00:12:32.000 --> 00:12:38.000
+is the place where you insert 64. So
+always insert when you find null. But
+
+00:12:38.000 --> 00:12:42.000
+first you're going to search for the
+location. And how to search for the
+
+00:12:42.000 --> 00:12:48.000
+location? by comparing the key element of
+the the the node that you're going to
+
+00:12:48.000 --> 00:12:53.000
+insert with the key element of the existed
+root.
+
+00:12:53.000 --> 00:12:57.000
+This is another example. Let's say that I
+want to insert 95. So, I'm going to
+
+00:12:57.000 --> 00:13:03.000
+start from the root. 95 is larger than 94.
+I'm going to go right. 95 is less
+
+00:13:03.000 --> 00:13:11.000
+than 97. Go left. 95 is less than 96.
+
+00:13:11.000 --> 00:13:17.000
+So I'm going to go left. Left is null.
+Then I'm going to insert 95. So
+
+00:13:17.000 --> 00:13:23.000
+basically this is the algorithm which is
+basically create this node and then
+
+00:13:23.000 --> 00:13:29.000
+search for a suitable location. As soon as
+you reach null go ahead and insert
+
+00:13:29.000 --> 00:13:36.000
+this node. Okay, these are another
+examples.
+
+00:13:36.000 --> 00:13:43.000
+Now what if I want to build a binary
+search tree out of n consecutive nodes
+
+00:13:43.000 --> 00:13:49.000
+or key elements? So what I'm going to do
+is like let's assume that I have a que
+
+00:13:49.000 --> 00:13:54.000
+of elements or an array of elements and I
+want to build binary search tree out
+
+00:13:54.000 --> 00:13:59.000
+of this element. What I'm going to do is
+I'm going to take this element one by
+
+00:13:59.000 --> 00:14:03.000
+one. If it is an array I'm going to start
+from index zero until n minus one.
+
+00:14:03.000 --> 00:14:08.000
+If it is a Q, I'm going to keep dequeue
+the elements
+
+00:14:08.000 --> 00:14:14.000
+one by one. And each element I'm going to
+take it and insert it to the binary
+
+00:14:14.000 --> 00:14:21.000
+search tree and let the insert procedure
+perform its magic or operation. So the
+
+00:14:21.000 --> 00:14:25.000
+insert will search for the suitable
+location and it will insert the element.
+
+00:14:25.000 --> 00:14:33.000
+So assuming that we have this input line.
+Okay. 10 12 5 4 20 8 7 15 and 13
+
+00:14:34.000 --> 00:14:40.000
+and I want to build a binary search tree
+out of this element starting from 10.
+
+00:14:40.000 --> 00:14:45.000
+Now since it's an empty so the first
+element is the root element. Now in
+
+00:14:45.000 --> 00:14:50.000
+order to insert 12 I'm going to apply the
+insert procedure and the insert
+
+00:14:50.000 --> 00:14:54.000
+procedure will compare 12 to 10. It's
+larger so it's going to be inserted to
+
+00:14:54.000 --> 00:14:58.000
+the right five. I'm going to starting from
+the
+
+00:14:58.000 --> 00:15:04.000
+root it will be left to 10. Now inorder to
+insert four starting from root we're
+
+00:15:04.000 --> 00:15:11.000
+going to go left and four will be inserted
+here. 20 we're
+
+00:15:11.000 --> 00:15:18.000
+going to go right right. Eight we're going
+to go left right.
+
+00:15:18.000 --> 00:15:26.000
+Uh seven. We're going to go left right
+left.
+
+00:15:27.000 --> 00:15:32.000
+and so on like repeat which is basically
+I'm going to repeat the process of
+
+00:15:32.000 --> 00:15:38.000
+insert and if you're going to write an
+algorithm simply you're going to repeat
+
+00:15:38.000 --> 00:15:44.000
+the insert process n times or as large as
+the input is okay
+
+00:15:44.000 --> 00:15:50.000
+now for the delete operation what if I
+want to delete a certain node okay now
+
+00:15:50.000 --> 00:15:56.000
+we have three cases depending on uh the
+node to be removed.
+
+00:15:56.000 --> 00:16:02.000
+Case one, if the node to be removed is a
+leaf node and in this case, just replace
+
+00:16:02.000 --> 00:16:08.000
+this node by null and it's going to be
+gone. Case two, if this note to be
+
+00:16:08.000 --> 00:16:14.000
+removed is a parent with one child. Okay.
+And case three, this is what we're
+
+00:16:14.000 --> 00:16:20.000
+going to discuss. And in this and case two
+is if it is a parent with two
+
+00:16:20.000 --> 00:16:26.000
+children. Now if it is a parent with one
+child just replace this node by its
+
+00:16:26.000 --> 00:16:30.000
+child. The child will inherit everything
+in
+
+00:16:30.000 --> 00:16:37.000
+this node including its place. If it is a
+parent with two children then what
+
+00:16:37.000 --> 00:16:42.000
+we're going to do is we're going to
+replace this node by the predecessor.
+
+00:16:42.000 --> 00:16:46.000
+Remember when we talk about the
+predecessor which is the largest element
+
+00:16:46.000 --> 00:16:51.000
+in the lift sub tree we're going to
+replace it by the predecessor and after
+
+00:16:51.000 --> 00:16:57.000
+replacing it by the predecessor we need to
+remove this predecessor inorder to
+
+00:16:57.000 --> 00:17:02.000
+remove this predecessor we're going to
+apply the same rule ask if it is case
+
+00:17:02.000 --> 00:17:10.000
+one or case two or case three okay now as
+I as we discussed before the inorder
+
+00:17:10.000 --> 00:17:14.000
+predecessor is basically the maximum value
+in the lift sub tree. Why do we
+
+00:17:14.000 --> 00:17:20.000
+call it predecessor? Because if we apply
+inorder traversal, it's going to be
+
+00:17:20.000 --> 00:17:24.000
+directly before this node. And the
+successor is the opposite. It's the
+
+00:17:24.000 --> 00:17:30.000
+minimum nodes in the left sub tree or the
+the minimum key of the nodes in the
+
+00:17:30.000 --> 00:17:36.000
+sorry in the right sub tree. Now
+
+00:17:36.000 --> 00:17:41.000
+let's try and see the cases. Let's
+remember again we have case one it's a
+
+00:17:41.000 --> 00:17:47.000
+leaf node. Case two it's a node with one
+child. Case three it's a node with two
+
+00:17:47.000 --> 00:17:52.000
+children. What if I want to remove five?
+Now five applies for case one. It's a
+
+00:17:52.000 --> 00:17:58.000
+leaf node. Simply delete five and nothing
+will happen. So the resulting
+
+00:17:58.000 --> 00:18:04.000
+tree will be after removing five will be
+this tree. Okay.
+
+00:18:04.000 --> 00:18:10.000
+Now let's say I want to delete 24. 24 is a
+parent with one child which is a lift
+
+00:18:10.000 --> 00:18:18.000
+child. Basically this left root okay will
+replace the 24. So simply instead
+
+00:18:20.000 --> 00:18:25.000
+of the left is pointing to 24 lift of 10
+is
+
+00:18:25.000 --> 00:18:30.000
+pointing to 24 lift of 10 will be pointing
+to 11.
+
+00:18:30.000 --> 00:18:37.000
+So it's going to be replaced by uh the
+deleted note.
+
+00:18:37.000 --> 00:18:44.000
+So the uh replace the deleted note by its
+child whether it
+
+00:18:44.000 --> 00:18:50.000
+is a left child or a right child. Now
+let's go and this is also another
+
+00:18:50.000 --> 00:18:56.000
+example of case two. Let's say that we
+want to remove 32. So we're going to
+
+00:18:56.000 --> 00:19:04.000
+replace replace it with 28. And this is
+the result after removing
+
+00:19:04.000 --> 00:19:12.000
+32. Now what if I want to remove 10? Now
+it's a parent with two children. It
+
+00:19:12.000 --> 00:19:17.000
+applies for case three. So what we're
+going to do, we're going to replace it
+
+00:19:17.000 --> 00:19:22.000
+with the uh inorder predecessor which is
+the
+
+00:19:22.000 --> 00:19:28.000
+minimum nodes sorry the maximum node in
+the left sub tree. Now 10 it has two
+
+00:19:28.000 --> 00:19:33.000
+children. Let's go to the left sub tree.
+The left sub tree consist of only of one
+
+00:19:33.000 --> 00:19:37.000
+node which is five. So we're going to
+replace 10 by five and then we need to
+
+00:19:37.000 --> 00:19:44.000
+remove five. So replace 10 by five. Now
+inorder to remove five we have to ask
+
+00:19:44.000 --> 00:19:48.000
+ourself is it leaf is it parent with one
+child or is it parent with two children
+
+00:19:48.000 --> 00:19:53.000
+in this case it is leaf then basically
+remove five and this is the tree after
+
+00:19:53.000 --> 00:19:58.000
+removing five yeah sorry after removing 10
+
+00:19:58.000 --> 00:20:05.000
+now let's say in this I want to remove 88
+now 88 is a parent with two children
+
+00:20:05.000 --> 00:20:10.000
+so inorder to remove 88 I'm going to go to
+the left sub tree of 88 find the
+
+00:20:10.000 --> 00:20:18.000
+maximum maximum key the maximum key is 82.
+So I'm going to replace 82 by 88. I
+
+00:20:18.000 --> 00:20:25.000
+mean we're not going to actually remove or
+uh deconstruct this node. What we're
+
+00:20:25.000 --> 00:20:31.000
+going to do, we're going to take the value
+82 and put it instead of 88. Now
+
+00:20:31.000 --> 00:20:36.000
+we need to remove 82. inorder to remove
+82, what we're going
+
+00:20:36.000 --> 00:20:40.000
+to do is we're going to ask is it parent
+with one child or two children? its
+
+00:20:40.000 --> 00:20:47.000
+parent with one child. So simply 82 will
+be replaced by 76.
+
+00:20:47.000 --> 00:20:54.000
+And this is the form of the tree after
+removing 88.
+
+00:20:54.000 --> 00:20:59.000
+Now here similar to case three let's say I
+want to remove 94. inorder to remove
+
+00:20:59.000 --> 00:21:05.000
+94 I'm going to go to the left sub tree
+find the maximum node which is 24. I'm
+
+00:21:05.000 --> 00:21:12.000
+going to put 24 instead of 94. Now I need
+to remove this 24 here. So in
+
+00:21:12.000 --> 00:21:17.000
+order to remove 24 I need to ask myself is
+it a leaf? No. Is it a parent with
+
+00:21:17.000 --> 00:21:21.000
+one child? Yes. So it will be replaced by
+its
+
+00:21:21.000 --> 00:21:29.000
+um by this child. So this is the resulting
+tree after removing 94.
+
+00:21:29.000 --> 00:21:33.000
+Now finding the maximum and the minimum.
+Remember when we say that the inorder
+
+00:21:33.000 --> 00:21:41.000
+traversal okay results in uh I mean if you
+perform inorder and
+
+00:21:41.000 --> 00:21:46.000
+the action or uh of the function visit is
+basically
+
+00:21:46.000 --> 00:21:53.000
+print the value it's going to print them
+in uh in uh in ascending order. So I
+
+00:21:53.000 --> 00:22:00.000
+mean uh if you if you want to find the
+minimum start from the root node and
+
+00:22:00.000 --> 00:22:06.000
+keep moving left li left left until you
+reach the last node where the left of
+
+00:22:06.000 --> 00:22:11.000
+this node is null and this the key of this
+node is the minimum value. And
+
+00:22:11.000 --> 00:22:14.000
+basically if you want to find the maximum
+start from the root and keep
+
+00:22:14.000 --> 00:22:16.000
+moving right right right right right right
+right right right right right
+
+00:22:16.000 --> 00:22:17.000
+right right right right right right right
+right right right right right
+
+00:22:17.000 --> 00:22:21.000
+until the right is null and the nodes the
+leaf
+
+00:22:21.000 --> 00:22:27.000
+node here is going to be uh the extreme
+right is going to be the
+
+00:22:27.000 --> 00:22:32.000
+maximum node. So as you can see for the
+minimum value
+
+00:22:32.000 --> 00:22:35.000
+we're going to keep moving left left. For
+the maximum we're going to keep
+
+00:22:35.000 --> 00:22:41.000
+moving right right. So the extreme left
+node is the minimum node and the
+
+00:22:41.000 --> 00:22:45.000
+extreme the very right or extreme right
+node is
+
+00:22:45.000 --> 00:22:50.000
+the maximum node. Now going back to the to
+these
+
+00:22:50.000 --> 00:22:57.000
+functions. So so far we have discussed
+insert, delete and search,
+
+00:22:57.000 --> 00:23:02.000
+find maximum and find minimum. Now all
+these functions the complexity of this
+
+00:23:02.000 --> 00:23:08.000
+function is O of H. And since the binary
+search tree not necessarily
+
+00:23:08.000 --> 00:23:16.000
+full or complete or uh or uh perfect I
+mean the height of the
+
+00:23:16.000 --> 00:23:22.000
+binary search tree can varies between log
+n minus + one minus one until n
+
+00:23:22.000 --> 00:23:26.000
+minus one. If you take the complexity of
+this value it's log n. If you take the
+
+00:23:26.000 --> 00:23:31.000
+complexity of this value is n. So
+basically the complexity of these
+
+00:23:31.000 --> 00:23:37.000
+operations is of h. And if the tree
+happens to be balanced tree like
+
+00:23:37.000 --> 00:23:41.000
+complete tree or perfect tree then the
+complexity will be log n. If the tree is
+
+00:23:41.000 --> 00:23:49.000
+not balanced tree then the complexity is O
+of N.
+
+00:23:49.000 --> 00:23:54.000
+And I mean basically these are the
+functions that we have discussed after
+
+00:23:54.000 --> 00:24:01.000
+declaring the binary search tree using
+link representation. Now the basic
+
+00:24:01.000 --> 00:24:06.000
+is insert, remove and find. For the
+insert, find a part. After preparing the
+
+00:24:06.000 --> 00:24:12.000
+node, you need to keep looking for the the
+location
+
+00:24:12.000 --> 00:24:16.000
+by comparing the key of the node with the
+key of the root node until you reach
+
+00:24:16.000 --> 00:24:22.000
+null and then insert insert this node. For
+the find, you need
+
+00:24:22.000 --> 00:24:29.000
+to keep moving either left or right until
+you find either
+
+00:24:29.000 --> 00:24:37.000
+you're going to return false. If you uh uh
+if you reach the null or if uh
+
+00:24:40.000 --> 00:24:45.000
+if you find the node then you going to
+return true. Okay. And for the remove we
+
+00:24:45.000 --> 00:24:51.000
+have three cases which is like if the node
+is to be removed is a leaf node
+
+00:24:51.000 --> 00:24:56.000
+just go ahead and remove it. If it is a
+parent with one children with one child
+
+00:24:56.000 --> 00:25:02.000
+then replace it with this uh node. Else if
+it is a parent with two children then
+
+00:25:02.000 --> 00:25:07.000
+you're going to go and find the inorder
+predecessor which is the maximum
+
+00:25:07.000 --> 00:25:13.000
+key node to the left and replace it with
+this node. then delete this predecessor
+
+00:25:13.000 --> 00:25:18.000
+and so on. So basically this is binary
+search tree. Next we're going to move to
+
+00:25:18.000 --> 00:25:25.000
+or we're going to discuss heap which is
+another type of binary tree
+
+00:25:25.000 --> 00:25:31.000
+that has a property uh ordering property
+and structural
+
+00:25:31.000 --> 00:25:36.000
+property. I mean in the binary tree the or
+it's just ordering property but in
+
+00:25:36.000 --> 00:25:42.000
+the heap we have two properties the
+ordering and the structure. So see you
+
+00:25:42.000 --> 00:25:45.173
+see you next time inshallah.

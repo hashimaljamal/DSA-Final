@@ -1,0 +1,1799 @@
+1
+00:00:03,000 --> 00:00:09,000
+Uh welcome back. So data structure and
+algorithms. This is Ameera Jaradat and the
+
+2
+00:00:09,000 --> 00:00:15,000
+last time we stopped at uh we've uh we've
+explained circular linked list.
+
+3
+00:00:15,000 --> 00:00:21,000
+Today we're going to go over doubly linked
+list. So we are still dealing with
+
+4
+00:00:21,000 --> 00:00:28,000
+variation of linked list. We talked about
+stack and Q. stack is
+
+5
+00:00:28,000 --> 00:00:34,000
+simply a linked list with a limitation
+that insertion and removal must happen
+
+6
+00:00:34,000 --> 00:00:41,000
+on at the front of the stack. Q is simply
+a linked list a singly linked list
+
+7
+00:00:41,000 --> 00:00:49,000
+where insertion should be occur at the end
+and removal must be from the front.
+
+8
+00:00:49,000 --> 00:00:54,000
+Circular linked list is simply a linked list with
+another feature which is tail arrow
+
+9
+00:00:54,000 --> 00:01:02,000
+next is equivalent to head and double
+linked list is also a linked list with
+
+10
+00:01:03,000 --> 00:01:11,000
+additional feature where uh each node
+contains basically
+
+11
+00:01:11,000 --> 00:01:19,000
+a value and two references. one uh
+reference uh I mean each node has
+
+12
+00:01:19,000 --> 00:01:24,000
+two references one that is reference to
+the next node and the other reference
+
+13
+00:01:24,000 --> 00:01:30,000
+points to the previous node. Okay. So
+basically I mean if you take a look at
+
+14
+00:01:30,000 --> 00:01:36,000
+the single linked list and doubly linked
+list this view like pretty much explains
+
+15
+00:01:36,000 --> 00:01:42,000
+the basic difference between singly linked
+list and double linked list. I mean
+
+16
+00:01:42,000 --> 00:01:48,000
+in single linked list we can uh each node
+points to the next
+
+17
+00:01:48,000 --> 00:01:54,000
+node and you can always move in one
+direction. Okay. From head to tail okay
+
+18
+00:01:54,000 --> 00:01:59,000
+if you stand at any node you cannot go
+back. If you are at the tail you cannot
+
+19
+00:01:59,000 --> 00:02:04,000
+go back. Why is that? Because each node
+consists
+
+20
+00:02:04,000 --> 00:02:09,000
+of basically a data and one pointer that
+is the next pointer to point to the next
+
+21
+00:02:09,000 --> 00:02:17,000
+node. Now in double linked list the note
+here consists of two pointers
+
+22
+00:02:18,000 --> 00:02:23,000
+one that is pointing forward and the other
+is pointing backward.
+
+23
+00:02:23,000 --> 00:02:30,000
+So if you stand at the head node and keep
+moving next next you can move
+
+24
+00:02:30,000 --> 00:02:36,000
+forward or if you stand at the tail node
+and keep moving previous previous then
+
+25
+00:02:36,000 --> 00:02:43,000
+you can uh move backward. So imagine or
+like imagine it's the doubly linked list
+
+26
+00:02:43,000 --> 00:02:49,000
+is like a road with two direction. You can
+move forward and backward wherever
+
+27
+00:02:49,000 --> 00:02:53,000
+the single linked list is just a road with
+one direction. You can go in one
+
+28
+00:02:53,000 --> 00:02:58,000
+direction only or imagine the doubly
+linked list as a communication channel
+
+29
+00:02:58,000 --> 00:03:03,000
+of type full duplex. It means that the
+communication channel is large enough
+
+30
+00:03:03,000 --> 00:03:08,000
+that it allows you to send data and
+receive at the same time. Okay. or in
+
+31
+00:03:08,000 --> 00:03:13,000
+the same communication channel. But uh the
+singly linked list is like a
+
+32
+00:03:13,000 --> 00:03:18,000
+communication channel of type half duplex
+which allows you only to either
+
+33
+00:03:18,000 --> 00:03:25,000
+send or receive. Now inorder to implement
+the dly
+
+34
+00:03:25,000 --> 00:03:31,000
+we're going to uh build a class uh
+abstract data type. So the basic
+
+35
+00:03:31,000 --> 00:03:37,000
+component of the abstract data type is the
+node. And the node is basically as
+
+36
+00:03:37,000 --> 00:03:43,000
+we said earlier it's a container with
+three main fields. We have the data
+
+37
+00:03:43,000 --> 00:03:51,000
+field and we have two pointer fields
+previous and next. Okay.
+
+38
+00:03:51,000 --> 00:03:56,000
+So the previous and next are basically a
+pointer
+
+39
+00:03:56,000 --> 00:04:03,000
+uh of type node pointer that points to an
+object of type node and the uh
+
+40
+00:04:03,000 --> 00:04:10,000
+constructor will simply pass the value to
+the data part and the previous and
+
+41
+00:04:10,000 --> 00:04:15,000
+the next to the previous and next part. If
+the previous and next is not provided
+
+42
+00:04:15,000 --> 00:04:21,000
+then it's going to consider previous equal
+null and next equal to null. Now
+
+43
+00:04:21,000 --> 00:04:28,000
+basically in our double linked list we're
+going to build a double linked list
+
+44
+00:04:28,000 --> 00:04:35,000
+with header node and trailer node or uh
+we're going to need two pointers
+
+45
+00:04:35,000 --> 00:04:42,000
+uh heads okay which points to the head
+node and tail which points to the tail
+
+46
+00:04:42,000 --> 00:04:48,000
+node in addition to the size that inform
+us about the number of elements in the
+
+47
+00:04:48,000 --> 00:04:52,000
+uh doubly linked list abstract data type.
+
+48
+00:04:52,000 --> 00:04:59,000
+Now, uh this is the initial view of our
+abstract data type. So, let's say that
+
+49
+00:04:59,000 --> 00:05:07,000
+we have the class D list is a double
+linked list. Basically, it contains uh
+
+50
+00:05:07,000 --> 00:05:13,000
+uh head and tail and they are both
+pointers of type of uh that points to an
+
+51
+00:05:13,000 --> 00:05:19,000
+object of type node and initially both
+head and tail are equivalent to null.
+
+52
+00:05:19,000 --> 00:05:27,000
+size is initially equal to zero. So
+basically if you declare uh d1 as an
+
+53
+00:05:27,000 --> 00:05:34,000
+object of type integer doubly linked list simply
+the head is equivalent to null tail is
+
+54
+00:05:34,000 --> 00:05:40,000
+equal to null size is equal to zero. Now
+in addition to that we're going to
+
+55
+00:05:40,000 --> 00:05:45,000
+build uh the node as a nested class but
+it's going to be public nested class.
+
+56
+00:05:45,000 --> 00:05:53,000
+Why is that? because like the circular
+abstract data list abstract data type uh
+
+57
+00:05:53,000 --> 00:05:58,000
+we're going to deal with insertion and
+removal by sending not the element by
+
+58
+00:05:58,000 --> 00:06:05,000
+sending reference to the node. So we we
+need to be able to create and initialize
+
+59
+00:06:05,000 --> 00:06:11,000
+this node outside of our class. And then
+I'm going to whenever I want to
+
+60
+00:06:11,000 --> 00:06:16,000
+insert this node, I'm going to send a
+reference to this node. So we're going
+
+61
+00:06:16,000 --> 00:06:24,000
+to make it a public uh nested class uh
+inside of the double linked list class.
+
+62
+00:06:24,000 --> 00:06:29,000
+Now uh for the basically for the
+destructor
+
+63
+00:06:29,000 --> 00:06:32,000
+the constructor uh I mean the copy
+constructor and the copy assignment
+
+64
+00:06:32,000 --> 00:06:37,000
+operator it's going to be basically
+similar to the one in the single linked
+
+65
+00:06:37,000 --> 00:06:45,000
+list. Okay. So the destructor is simply
+will iterate through each node of the
+
+66
+00:06:45,000 --> 00:06:51,000
+doubly linked list and it's going to
+delete this node one by one. So simply the
+
+67
+00:06:51,000 --> 00:06:58,000
+destructor will call the function clear
+and clear it's going to say while as I
+
+68
+00:06:58,000 --> 00:07:04,000
+uh as we know we have head pointer and
+tail pointer. So while head does not
+
+69
+00:07:04,000 --> 00:07:09,000
+equal to null inside of the iteration
+we're going to create a temp. Temp is
+
+70
+00:07:09,000 --> 00:07:15,000
+equal to head arrow next. So temp will
+hold I mean the rest of the
+
+71
+00:07:15,000 --> 00:07:20,000
+linked list other than the head node. Then
+we're going to say delete head. After
+
+72
+00:07:20,000 --> 00:07:24,000
+removing the head node, we're going to say
+head equal temp. And we're going to
+
+73
+00:07:24,000 --> 00:07:29,000
+repeat this like each iteration will
+remove the first node. Then we're going
+
+74
+00:07:29,000 --> 00:07:34,000
+to move to the next node and so on. And
+the end at the end of this iteration,
+
+75
+00:07:34,000 --> 00:07:39,000
+we're going to say okay tail equal to null
+and size is equal to zero. So clear
+
+76
+00:07:39,000 --> 00:07:44,000
+basically will put the doubly linked list
+back to its initial form where head
+
+77
+00:07:44,000 --> 00:07:49,000
+equal to null t equal to null and size is
+equal to zero. The complexity is
+
+78
+00:07:49,000 --> 00:07:55,000
+obviously of n because of the iteration.
+Now for the copy constructor and the
+
+79
+00:07:55,000 --> 00:07:59,000
+copy assignment operator we're going to
+use a helper function which is called
+
+80
+00:07:59,000 --> 00:08:04,000
+copy from which is similar to the one that
+is used in the single linked list or
+
+81
+00:08:04,000 --> 00:08:10,000
+the stack or the que. It's a helper
+function. What it will do is that for
+
+82
+00:08:10,000 --> 00:08:16,000
+the copy from other it will insert it will
+iterate through each
+
+83
+00:08:16,000 --> 00:08:24,000
+uh node of the other and it will in bend
+it or insert it at the end of our uh of
+
+84
+00:08:24,000 --> 00:08:31,000
+this double linked list. So simply the
+copy constructor will
+
+85
+00:08:31,000 --> 00:08:37,000
+simply call copy from. Okay. Now when do
+we call the copy constructor like
+
+86
+00:08:37,000 --> 00:08:44,000
+imagine that we are creating doubly linked
+list two. Okay with of type uh as
+
+87
+00:08:44,000 --> 00:08:51,000
+an object of type integer doubly linked list and I
+need it to be a replica or a copy of
+
+88
+00:08:51,000 --> 00:08:57,000
+D1. So as you can see the copy constructor
+is uh called or triggered
+
+89
+00:08:57,000 --> 00:09:01,000
+whenever you are trying to create a new
+object.
+
+90
+00:09:01,000 --> 00:09:06,000
+Okay. So D2 is a new object, newly
+initialized object and I want it to be a
+
+91
+00:09:06,000 --> 00:09:14,000
+copy from an an old or already created and
+initialized another object. So D1 is
+
+92
+00:09:14,000 --> 00:09:21,000
+considered the other and this is D2. So in
+the space of D2, I'm going to simply
+
+93
+00:09:21,000 --> 00:09:29,000
+go iterate through each node of D1 and
+append this node to the uh
+
+94
+00:09:31,000 --> 00:09:38,000
+um yeah append this node to the uh to this
+list and at the end we're going to
+
+95
+00:09:38,000 --> 00:09:44,000
+return this. Okay. Now for the copy
+assignment operator, the copy assignment
+
+96
+00:09:44,000 --> 00:09:52,000
+operator, we're going to overload the uh
+assignment operator. And basically we
+
+97
+00:09:52,000 --> 00:09:59,000
+use this uh whenever we are trying to um
+like as you can see here D2 is equal
+
+98
+00:09:59,000 --> 00:10:05,000
+to D1. Both D1 and D2 are already created
+and initialized. They are old.
+
+99
+00:10:05,000 --> 00:10:10,000
+They contains their own data or their own
+nodes, set of nodes.
+
+100
+00:10:10,000 --> 00:10:18,000
+So this statement simply will make D2
+equivalent to D1. Now as you can see D2
+
+101
+00:10:19,000 --> 00:10:26,000
+has its own data. So inorder to be able to
+make a copy of D1 and assign it to
+
+102
+00:10:26,000 --> 00:10:32,000
+D2, we need first to clear D2. And before
+clearing D2, we need to make
+
+103
+00:10:32,000 --> 00:10:37,000
+sure that this is not self assignment. So
+for the KBI con uh assignment
+
+104
+00:10:37,000 --> 00:10:41,000
+operator first we're going to make sure
+that this is not equal to other which
+
+105
+00:10:41,000 --> 00:10:47,000
+means that D2 is not equal to D1 because
+if they are equivalent like if if I'm
+
+106
+00:10:47,000 --> 00:10:52,000
+saying D1 is equal to D1 or D2 is equal to
+D2 then I'm not going to do anything
+
+107
+00:10:52,000 --> 00:10:57,000
+else if they are not equal which is the
+case here. Okay, first I'm going to
+
+108
+00:10:57,000 --> 00:11:04,000
+clear the space of D2. I'm going to put D2
+back to its initial form where head
+
+109
+00:11:04,000 --> 00:11:09,000
+is equal to null tail is equal to null and
+size is equal to zero. Then I'm
+
+110
+00:11:09,000 --> 00:11:13,000
+going to perform call the function copy
+from which will basically iterate
+
+111
+00:11:13,000 --> 00:11:21,000
+through each node of T1 and append
+
+112
+00:11:21,000 --> 00:11:28,000
+uh I mean and it append a copy of every
+node uh of
+
+113
+00:11:28,000 --> 00:11:34,000
+the other into this. Okay. Uh so basically
+both copy constructor and copy
+
+114
+00:11:34,000 --> 00:11:42,000
+assignment operator requires O of N where
+N is the size of the other list
+
+115
+00:11:42,000 --> 00:11:49,000
+I mean uh for the yeah now let's go to a
+very important
+
+116
+00:11:49,000 --> 00:11:54,000
+functions uh function which is insert
+between we're going to study basically
+
+117
+00:11:54,000 --> 00:12:01,000
+two functions insert between and remove. Now in
+doubly linked list insert between is a
+
+118
+00:12:01,000 --> 00:12:05,000
+function. You're going to provide this
+function with the node that you're going
+
+119
+00:12:05,000 --> 00:12:13,000
+to insert and the predecessor node and the
+successor node. So it means that I
+
+120
+00:12:13,000 --> 00:12:19,000
+have this double linked list and I have
+two adjacent nodes predecessor and
+
+121
+00:12:19,000 --> 00:12:25,000
+successor. They need to be two adjacent
+meaning that predecessor arrow next is
+
+122
+00:12:25,000 --> 00:12:30,000
+equivalent to successor or successor arrow
+previous is equal to predecessor
+
+123
+00:12:30,000 --> 00:12:37,000
+and I need to uh add this node to be in
+between these two adjacent node. Okay.
+
+124
+00:12:37,000 --> 00:12:43,000
+So this is our view. So as I said before
+both predecessor and
+
+125
+00:12:43,000 --> 00:12:48,000
+successor need to be adjacent nodes. Okay.
+
+126
+00:12:48,000 --> 00:12:53,000
+meaning that um predictor aron next is
+equivalent to
+
+127
+00:12:53,000 --> 00:12:59,000
+successor. Now inorder to attach or insert
+this node in between the
+
+128
+00:12:59,000 --> 00:13:06,000
+predictor and successor ordering here is
+very important and we need to do four
+
+129
+00:13:06,000 --> 00:13:11,000
+pointer adjustments. Okay, the first two
+pointers adjustment
+
+130
+00:13:11,000 --> 00:13:17,000
+are the one for the node. So whenever we
+created this node with the value now
+
+131
+00:13:17,000 --> 00:13:22,000
+what we're going to say is node arrow
+previous is equal to predecessor and
+
+132
+00:13:22,000 --> 00:13:29,000
+node arrow next is equal to successor. So
+we need to adjust the predecessor I
+
+133
+00:13:29,000 --> 00:13:36,000
+mean the previous of our node and the uh
+the next of this newly created node
+
+134
+00:13:36,000 --> 00:13:41,000
+and in this case I have attached my node
+such that the previous of this node is
+
+135
+00:13:41,000 --> 00:13:46,000
+equal to the predecessor and the next of
+this node is equal to the successor. Now
+
+136
+00:13:46,000 --> 00:13:52,000
+the next two pointer assignment or
+adjustment is the next of the
+
+137
+00:13:52,000 --> 00:13:57,000
+predecessor and the previous of the
+successor. I
+
+138
+00:13:57,000 --> 00:14:01,000
+want the next of the predecessor to be
+pointing to the newly created node and
+
+139
+00:14:01,000 --> 00:14:06,000
+the previous of the successor to be
+pointed to the newly created node. So
+
+140
+00:14:06,000 --> 00:14:11,000
+simply what I'm going to say is
+predecessor arrow next equal node and
+
+141
+00:14:11,000 --> 00:14:17,000
+successor arrow previous equal node. So in
+this case now I have attached this
+
+142
+00:14:17,000 --> 00:14:23,000
+node and it takes its place between the
+predecessor and the successor. Okay. And
+
+143
+00:14:23,000 --> 00:14:29,000
+of course size++. So simply this is our
+code. Now in the
+
+144
+00:14:29,000 --> 00:14:36,000
+code we need to take care of special
+situation is that what if
+
+145
+00:14:36,000 --> 00:14:40,000
+the predecessor and the successor are not
+two adjacent which means that
+
+146
+00:14:40,000 --> 00:14:43,000
+predecessor our next is not equal
+successor. Then in this case we're going
+
+147
+00:14:43,000 --> 00:14:50,000
+to throw an exception. And also what if
+the predecessor was equal to null then
+
+148
+00:14:50,000 --> 00:14:56,000
+in this case it means that I'm trying to
+insert a new node at the beginning and
+
+149
+00:14:56,000 --> 00:15:01,000
+it's going to be the head node. Or what if
+the successor is equivalent to null
+
+150
+00:15:01,000 --> 00:15:07,000
+in this case I'm trying to insert at the
+end of the double linked list and this
+
+151
+00:15:07,000 --> 00:15:12,000
+node newly created node is going to be the
+tail node. So first I mean the first
+
+152
+00:15:12,000 --> 00:15:17,000
+exception that we're going to deal with is
+what if the node itself because I'm
+
+153
+00:15:17,000 --> 00:15:22,000
+sending you a reference to the node. So
+insert between will accept a node
+
+154
+00:15:22,000 --> 00:15:27,000
+predecessor and successor and they are all
+reference to a certain node. The
+
+155
+00:15:27,000 --> 00:15:32,000
+first one is reference to the newly
+created node. The second which is P,
+
+156
+00:15:32,000 --> 00:15:37,000
+it's a reference to the predecessor and S
+is a reference to the successor. First
+
+157
+00:15:37,000 --> 00:15:41,000
+we're going to check the node. If not is
+equal to null then we're not going to do
+
+158
+00:15:41,000 --> 00:15:47,000
+anything. We're not going to perform the
+insert because it's null node. Now the
+
+159
+00:15:47,000 --> 00:15:53,000
+second is we need to make sure that P and
+S are adjacent
+
+160
+00:15:53,000 --> 00:15:59,000
+meaning that P ar next is equal to S.
+Other than that we're not going to
+
+161
+00:15:59,000 --> 00:16:04,000
+perform the addition. Okay. So I'm going
+to say if
+
+162
+00:16:04,000 --> 00:16:09,000
+predecessor does not equal null and
+successor does not equal null and B arx
+
+163
+00:16:09,000 --> 00:16:17,000
+does not equal s meaning that I'm only can
+insert this node if okay predecessor
+
+164
+00:16:19,000 --> 00:16:26,000
+is equivalent I mean preducor aron next or
+p aron next is equal to us other than
+
+165
+00:16:26,000 --> 00:16:32,000
+that I'm not going to perform the insert
+okay and I'm going to allow allow either
+
+166
+00:16:32,000 --> 00:16:37,000
+the predecessor to be equivalent to null
+or the successor is equivalent to null
+
+167
+00:16:37,000 --> 00:16:45,000
+in case this uh does not hold. So in
+general okay what does this condition
+
+168
+00:16:47,000 --> 00:16:53,000
+mean is that uh
+
+169
+00:16:53,000 --> 00:16:58,000
+previous and next need need to be or the
+predictor and the successor need to be
+
+170
+00:16:58,000 --> 00:17:04,000
+adjacent node. Now the basic operations
+after make sure making sure that
+
+171
+00:17:04,000 --> 00:17:10,000
+everything is okay the node is not null
+and both register and successor or B and
+
+172
+00:17:10,000 --> 00:17:16,000
+S are adjacent node then we have four
+basic pointer adjustment we need to
+
+173
+00:17:16,000 --> 00:17:23,000
+adjust the pointers of the node the
+previous and the next okay and then we
+
+174
+00:17:23,000 --> 00:17:28,000
+need to adjust the pointers of the
+predecessor and the successor so first
+
+175
+00:17:28,000 --> 00:17:34,000
+I'm going to say node previous equal
+predecessor P. Note our next is equal to
+
+176
+00:17:34,000 --> 00:17:41,000
+the successor. Now then after that we need
+to adjust the next of the
+
+177
+00:17:41,000 --> 00:17:46,000
+predecessor and the previous of the
+successor by saying P next equal to node
+
+178
+00:17:46,000 --> 00:17:53,000
+and S or previous is equal to node. only
+we need to take care of one uh condition
+
+179
+00:17:53,000 --> 00:17:59,000
+is that if predecessor is not equivalent
+to null then we're going to say p next
+
+180
+00:17:59,000 --> 00:18:05,000
+is equal to node but what if the
+predecessor is equal to null in this
+
+181
+00:18:05,000 --> 00:18:11,000
+case okay now take a look at this case
+what if the predecessor is equivalent to
+
+182
+00:18:11,000 --> 00:18:16,000
+null then in this case by performing these
+two attachment by saying node
+
+183
+00:18:16,000 --> 00:18:21,000
+arrow previous equal to b and node arrow
+Next is equal to s. I already attached
+
+184
+00:18:21,000 --> 00:18:28,000
+the node and it seems that if b is
+equivalent to null, it seems that I'm
+
+185
+00:18:28,000 --> 00:18:32,000
+trying to insert at the beginning. So I
+need to make head equal to the node. So
+
+186
+00:18:32,000 --> 00:18:37,000
+this is the head node. The other thing is
+that
+
+187
+00:18:37,000 --> 00:18:43,000
+if s is not equal to null, if s is just
+any node here, simply we're going to say
+
+188
+00:18:43,000 --> 00:18:47,000
+s arob previous is equal to node. But what
+if s is equal to null? the
+
+189
+00:18:47,000 --> 00:18:53,000
+successor is equal to null then it means
+that we're trying to insert at the end.
+
+190
+00:18:53,000 --> 00:18:57,000
+So after the two operations or two pointer
+
+191
+00:18:57,000 --> 00:19:02,000
+adjustment of the node, we've already
+inserted this node at the end. We just
+
+192
+00:19:02,000 --> 00:19:08,000
+need to make sure that tail is equal to
+node. And here in this case we have
+
+193
+00:19:08,000 --> 00:19:14,000
+built our function with insert between
+which basically insert the newly created
+
+194
+00:19:14,000 --> 00:19:19,000
+node between predecessor and successor and
+it also take care
+
+195
+00:19:19,000 --> 00:19:26,000
+if the newly created node is to be
+inserted at the beginning or at the end.
+
+196
+00:19:26,000 --> 00:19:32,000
+Okay. What is the complexity of this
+function? It O of one because there is
+
+197
+00:19:32,000 --> 00:19:37,000
+no iterations at all. It's just pointer
+adjustments.
+
+198
+00:19:37,000 --> 00:19:43,000
+Now doing that we can now build our insert
+
+199
+00:19:43,000 --> 00:19:49,000
+first and insert last symbol. Insert first
+of any node is simply we're going
+
+200
+00:19:49,000 --> 00:19:56,000
+to call insert between and we're going to
+make the insertion between null and
+
+201
+00:19:56,000 --> 00:20:00,000
+hit. So the predecessor is going to be
+null and the successor is going to be
+
+202
+00:20:00,000 --> 00:20:06,000
+hit. So in this case if we perform insert
+first providing null and head it
+
+203
+00:20:06,000 --> 00:20:12,000
+will certainly insert it at the beginning
+and insert last of the node.
+
+204
+00:20:12,000 --> 00:20:16,000
+Basically we're going to call insert
+between and we're going to send the
+
+205
+00:20:16,000 --> 00:20:19,000
+predecessor as the tail and the successor
+is null. So it's going to
+
+206
+00:20:19,000 --> 00:20:25,000
+insert it at the end. So basically insert
+between will take care of
+
+207
+00:20:25,000 --> 00:20:29,000
+everything whether I want to insert at the
+beginning or the middle or at the
+
+208
+00:20:29,000 --> 00:20:34,000
+end. Just provide the value of the
+predecessor and the successor. Make sure
+
+209
+00:20:34,000 --> 00:20:39,000
+that predecessor is always and the
+successor are two adjacent node. They
+
+210
+00:20:39,000 --> 00:20:44,000
+are following each other. Meaning that
+predecessor are next equal successor
+
+211
+00:20:44,000 --> 00:20:48,000
+unless or one of them can be null. If the
+
+212
+00:20:48,000 --> 00:20:53,000
+register is null then we are try we are
+inserting at the beginning. If the
+
+213
+00:20:53,000 --> 00:20:58,000
+successor is null then we are inserting at
+the end. Okay.
+
+214
+00:20:58,000 --> 00:21:05,000
+Now let's go to uh the removal. So if I
+want to remove any node let's assume
+
+215
+00:21:05,000 --> 00:21:11,000
+that we have linked list and I'm going to
+remove a certain node. So simply just
+
+216
+00:21:11,000 --> 00:21:16,000
+provide me with the reference to this node
+to be removed. Now inorder to
+
+217
+00:21:16,000 --> 00:21:22,000
+remove this node we need to isolate this
+node. By isolating this node we need the
+
+218
+00:21:22,000 --> 00:21:28,000
+previous of this node to go back and point
+the next of the previous of this
+
+219
+00:21:28,000 --> 00:21:36,000
+node to point to the next of this node and
+the previous pointer of the next of
+
+220
+00:21:37,000 --> 00:21:43,000
+this node to go back and point to the
+previous. So inorder to avoid this
+
+221
+00:21:43,000 --> 00:21:47,000
+confusion, it's better to come up with two
+temporary pointer inside of the
+
+222
+00:21:47,000 --> 00:21:53,000
+remove function. One call it predecessor
+and one call it successor. So the
+
+223
+00:21:53,000 --> 00:21:57,000
+predecessor is simply node arrow previous
+and the successor is node arrow
+
+224
+00:21:57,000 --> 00:22:03,000
+next. I mean in your function okay as a
+
+225
+00:22:03,000 --> 00:22:08,000
+parameter only send a reference to the
+node to be deleted. Okay. Inside of this
+
+226
+00:22:08,000 --> 00:22:15,000
+function create two pointers temporary
+pointers. One call it predecessor and
+
+227
+00:22:15,000 --> 00:22:19,000
+one call it successor and precessor is
+simply node arrow previous and successor
+
+228
+00:22:19,000 --> 00:22:26,000
+is simply node arrow next. Now removal
+will be easy here. We need to isolate
+
+229
+00:22:26,000 --> 00:22:30,000
+this node. We don't want any pointer to
+point to this node and we need to
+
+230
+00:22:30,000 --> 00:22:36,000
+reattach the linked list without the use
+of this node. So simply we're going
+
+231
+00:22:36,000 --> 00:22:41,000
+to say that predecessor aron next is now
+equivalent to node
+
+232
+00:22:41,000 --> 00:22:49,000
+arrow next and successor arriv is
+equivalent to
+
+233
+00:22:53,000 --> 00:22:59,000
+uh uh predecessor. So as I said
+predecessor
+
+234
+00:22:59,000 --> 00:23:04,000
+aron next is equal to successor. I mean we
+can say predecessor arrow next is
+
+235
+00:23:04,000 --> 00:23:09,000
+equal to successor or simply node arrow
+next and successor arab previous is
+
+236
+00:23:09,000 --> 00:23:15,000
+simply node arab previous or simply
+predecessor. Okay.
+
+237
+00:23:15,000 --> 00:23:21,000
+So we made two pointer arrangement
+adjustment. Now we can uh safely remove
+
+238
+00:23:21,000 --> 00:23:28,000
+this node by saying delete node. Okay. And
+if the function must return a value
+
+239
+00:23:28,000 --> 00:23:34,000
+before removing this node, we're going to
+say value equal node arrow data and
+
+240
+00:23:34,000 --> 00:23:38,000
+remove this node or delete this node and
+return the value and of course size
+
+241
+00:23:38,000 --> 00:23:44,000
+minus minus. So simply this is the the
+remove uh function. But always in the
+
+242
+00:23:44,000 --> 00:23:50,000
+remove function we need to take uh care of
+the exceptions.
+
+243
+00:23:50,000 --> 00:23:54,000
+So simply at the beginning I want to make
+sure that this node that I'm
+
+244
+00:23:54,000 --> 00:23:59,000
+receiving is a not null pointer. If it is
+a null I'm going to return and do
+
+245
+00:23:59,000 --> 00:24:06,000
+nothing. Then what I'm going to do is I'm
+going to create uh two temporary
+
+246
+00:24:06,000 --> 00:24:13,000
+pointer P and S. B is equal to node arrow
+previous and S is equivalent to
+
+247
+00:24:13,000 --> 00:24:20,000
+node arrow next. Now inorder to remove
+this node we need to
+
+248
+00:24:20,000 --> 00:24:27,000
+take care of some situation like what if P
+is equal to null. If P is equal to
+
+249
+00:24:27,000 --> 00:24:33,000
+null then it means that it seems that we
+are trying to delete a
+
+250
+00:24:33,000 --> 00:24:39,000
+head node because head AR previous is
+always equal
+
+251
+00:24:39,000 --> 00:24:46,000
+to null. Okay. So if B is not equal to
+null then simply I'm going to say
+
+252
+00:24:46,000 --> 00:24:52,000
+previous or next equal successor. Else if
+B is equivalent to null then I'm
+
+253
+00:24:52,000 --> 00:25:00,000
+going to say head equal successor. So as
+you can see here what if predecessor is
+
+254
+00:25:01,000 --> 00:25:07,000
+equal to null. I'm just simply going to
+say head equals successor and then I'm
+
+255
+00:25:07,000 --> 00:25:14,000
+going to remove this node quickly. I mean
+we do not need to perform a twop
+
+256
+00:25:14,000 --> 00:25:19,000
+pointer adjustment. Okay. So assume that
+I'm trying to remove a node which
+
+257
+00:25:19,000 --> 00:25:24,000
+happens to be the head node. So I this is
+the predecessor and this is the
+
+258
+00:25:24,000 --> 00:25:29,000
+successor. What if B is equivalent to
+null? Then I'm simply going to say head
+
+259
+00:25:29,000 --> 00:25:34,000
+equal successor inorder not to lose the
+head and then we're going to remove the
+
+260
+00:25:34,000 --> 00:25:40,000
+head node. Okay. Now what if we are trying
+to remove a node that is tail
+
+261
+00:25:40,000 --> 00:25:47,000
+node. So if successor is not equal to null
+then simply say successor arob
+
+262
+00:25:47,000 --> 00:25:52,000
+previous equal b which is the normal steps
+that we have studied earlier. Else
+
+263
+00:25:52,000 --> 00:25:58,000
+if the successor is equal to null like in
+this case okay those so this is the
+
+264
+00:25:58,000 --> 00:26:05,000
+last node to be I mean it means that we
+are trying to remove the the tail node.
+
+265
+00:26:05,000 --> 00:26:11,000
+So in the tail node the successor of the
+tail node is uh here and the predictor
+
+266
+00:26:11,000 --> 00:26:15,000
+is equal to here. So what if the successor
+is null then it means that we
+
+267
+00:26:15,000 --> 00:26:19,000
+are trying to remove the tail node. So in
+this case we're going to say tail
+
+268
+00:26:19,000 --> 00:26:25,000
+equal predecessor. Okay so that we can
+safely remove this
+
+269
+00:26:25,000 --> 00:26:30,000
+node and then we're going to extract this
+value equal node arrow data and
+
+270
+00:26:30,000 --> 00:26:38,000
+delete node. Okay. So it will safely
+delete the note without losing the uh uh
+
+271
+00:26:39,000 --> 00:26:47,000
+tail or head. So simply in the function we
+are repeating these operations.
+
+272
+00:26:47,000 --> 00:26:52,000
+The only thing is that in the function we
+are taking care of what if we are
+
+273
+00:26:52,000 --> 00:26:56,000
+trying to remove the head node or what if
+we are trying to remove the tail
+
+274
+00:26:56,000 --> 00:27:01,000
+node. If you are trying to remove the head
+node, I mean by discovering that
+
+275
+00:27:01,000 --> 00:27:07,000
+the predecessor is equivalent to null,
+just move the head one step ahead in
+
+276
+00:27:07,000 --> 00:27:10,000
+order not to lose the head before the
+deletion. And if we were trying to
+
+277
+00:27:10,000 --> 00:27:17,000
+remove the tail node and we've discovered
+that if like we found that
+
+278
+00:27:17,000 --> 00:27:23,000
+the successor is equivalent to null, then
+move the tail one step back. Okay,
+
+279
+00:27:23,000 --> 00:27:29,000
+inorder not to lose the tail and the
+complexity of removing this node
+
+280
+00:27:29,000 --> 00:27:34,000
+is O of one because there is no uh
+iteration, it's just pointer uh
+
+281
+00:27:34,000 --> 00:27:39,000
+assignment. Now also I mean we can do
+queries like
+
+282
+00:27:39,000 --> 00:27:45,000
+uh the size which is basically access the
+size is empty return true if size is
+
+283
+00:27:45,000 --> 00:27:51,000
+equal to zero false otherwise. uh if we
+are trying to make a function
+
+284
+00:27:51,000 --> 00:27:56,000
+called contains which is basically a
+sequential search function. So contains
+
+285
+00:27:56,000 --> 00:28:02,000
+it will take accept a value and returns
+either true or false. So basically it's
+
+286
+00:28:02,000 --> 00:28:07,000
+a sequential search. It will come uh start
+the search from the head node
+
+287
+00:28:07,000 --> 00:28:13,000
+until the last node until the tail node.
+Each time it will try to find a match
+
+288
+00:28:13,000 --> 00:28:18,000
+whether current arrow data is equal to
+value. at the first match it will return
+
+289
+00:28:18,000 --> 00:28:23,000
+with true. Other than that if it searches
+all over the double linked list
+
+290
+00:28:23,000 --> 00:28:30,000
+without uh finding a match then it will
+return false. What if I want to return
+
+291
+00:28:30,000 --> 00:28:37,000
+the front uh node I mean not the front
+element the
+
+292
+00:28:37,000 --> 00:28:43,000
+first or the front uh node a reference to
+the front node simply return head. So
+
+293
+00:28:43,000 --> 00:28:48,000
+it will return reference to the front
+node. Uh last will return reference to
+
+294
+00:28:48,000 --> 00:28:56,000
+the tail node. Simply it will return tail.
+Okay. And I mean uh the queries
+
+295
+00:28:56,000 --> 00:29:01,000
+like size is empty. First last requires O
+of one. But the the search which is
+
+296
+00:29:01,000 --> 00:29:08,000
+sequential search it will take O of N. Now
+let's go to reverse. What if I want
+
+297
+00:29:08,000 --> 00:29:14,000
+to reverse the doubly linked list? And
+reverse here is very easy. So what I'm
+
+298
+00:29:14,000 --> 00:29:18,000
+going to do is I'm not going to reverse
+the nodes. I'm
+
+299
+00:29:18,000 --> 00:29:22,000
+going to reverse the data inside of these
+nodes.
+
+300
+00:29:22,000 --> 00:29:29,000
+And it's going to be very easy uh if we
+are using doubly linked list.
+
+301
+00:29:29,000 --> 00:29:34,000
+Why is that? Because doubly linked list
+allows you to move both way. So inorder
+
+302
+00:29:34,000 --> 00:29:38,000
+to reverse the contents of the double
+linked list, we're going to come up with a
+
+303
+00:29:38,000 --> 00:29:42,000
+pointer and we're going to set this
+pointer at the head node and another
+
+304
+00:29:42,000 --> 00:29:48,000
+pointer. We're going to set it at the tail
+node. So let's have left which is
+
+305
+00:29:48,000 --> 00:29:53,000
+equivalent to the head node and right
+which is
+
+306
+00:29:53,000 --> 00:29:58,000
+equivalent to the tail node. And what
+we're going to do is we're going to make
+
+307
+00:29:58,000 --> 00:30:04,000
+both pointers move uh on opposite of each
+other. So left will always move
+
+308
+00:30:04,000 --> 00:30:10,000
+forward. Left equal left arrow next. And
+right will always move backward. Right
+
+309
+00:30:10,000 --> 00:30:17,000
+equal right are obvious. So we have two
+pointers moving toward each other. Okay.
+
+310
+00:30:17,000 --> 00:30:23,000
+What we're going to do is we're going to
+always swap the elements
+
+311
+00:30:23,000 --> 00:30:30,000
+of or the data of the node pointed by the
+the left and the right. Now we're
+
+312
+00:30:30,000 --> 00:30:38,000
+going to keep swabbing as long as left and
+right does not collide. Okay. So as
+
+313
+00:30:38,000 --> 00:30:44,000
+long as left is not equal to right or left
+arobvious is not equal to right.
+
+314
+00:30:44,000 --> 00:30:51,000
+It means that now I need if I start the
+left from the first node the head node
+
+315
+00:30:51,000 --> 00:30:56,000
+and the right from the last node. If they
+both move toward each other then I
+
+316
+00:30:56,000 --> 00:31:02,000
+have to stop as soon as left is equal to
+right when they stop at the same node.
+
+317
+00:31:02,000 --> 00:31:07,000
+Okay. And this happens if the double
+linked list consist of odd number of
+
+318
+00:31:07,000 --> 00:31:13,000
+nodes. Now if the double linked list
+consists of even number of nodes then
+
+319
+00:31:13,000 --> 00:31:21,000
+I'm not going to be able to know uh when
+they are equivalent but as as
+
+320
+00:31:22,000 --> 00:31:27,000
+soon I need to make sure that left is
+always
+
+321
+00:31:27,000 --> 00:31:35,000
+comes before right. Okay. Or I need to
+make sure that left arous
+
+322
+00:31:37,000 --> 00:31:45,000
+is always does not equal to right. Now as
+soon as left arriv is equal to right,
+
+323
+00:31:45,000 --> 00:31:52,000
+it means that they already collide and one
+of them pass each other. Okay.
+
+324
+00:31:52,000 --> 00:32:00,000
+So I'm going to keep moving the left and
+the right and I'm going to stop as soon
+
+325
+00:32:00,000 --> 00:32:05,000
+as left is equivalent to the right or left
+arrow arrow previous is equal to
+
+326
+00:32:05,000 --> 00:32:09,000
+the right I'm going to stop. Other than
+that I'm going to keep moving. Now in
+
+327
+00:32:09,000 --> 00:32:14,000
+order to swap the data element of the left
+node and the right node as you can
+
+328
+00:32:14,000 --> 00:32:20,000
+see here I'm not going to swap the node by
+itself. I'm going to swap the data
+
+329
+00:32:20,000 --> 00:32:26,000
+element. So in C++ inorder to swap you
+have to come up with temporary
+
+330
+00:32:26,000 --> 00:32:30,000
+uh storage. So I'm going to say okay temp
+is equal
+
+331
+00:32:30,000 --> 00:32:35,000
+to left arrow data. Left arrow data equal
+right arrow data. Right arrow data
+
+332
+00:32:35,000 --> 00:32:42,000
+is equal to temp. And after performing the
+swap left equal left arrow next
+
+333
+00:32:42,000 --> 00:32:46,000
+right equal right arrow previous. So which
+means that the left is moving
+
+334
+00:32:46,000 --> 00:32:51,000
+forward the right is moving backward. I'm
+going to keep
+
+335
+00:32:51,000 --> 00:32:57,000
+doing the same thing swabbing the data
+between the left and the right and I
+
+336
+00:32:57,000 --> 00:33:02,000
+will stop as soon as they collide or one
+of them pass each other then I know that
+
+337
+00:33:02,000 --> 00:33:08,000
+it's enough and in this case I have
+reversed the elements of the double link
+
+338
+00:33:08,000 --> 00:33:16,000
+list so simply the reverse function will
+call the reverse for head and tail
+
+339
+00:33:17,000 --> 00:33:21,000
+and it's like the convenient way if you
+want to reverse the content of the
+
+340
+00:33:21,000 --> 00:33:25,000
+linked list, provide it with the uh
+reference to the head and reference to
+
+341
+00:33:25,000 --> 00:33:33,000
+the tail and then it will like uh make a
+journey and by by moving two pointers,
+
+342
+00:33:35,000 --> 00:33:41,000
+one start from the head and moving all the
+way toward the right and one start
+
+343
+00:33:41,000 --> 00:33:47,000
+from the left and moving all the way
+toward I mean starting from the right
+
+344
+00:33:47,000 --> 00:33:54,000
+and moving all the way toward the left.
+and swabbing the elements in between.
+
+345
+00:33:54,000 --> 00:33:58,000
+What's the complexity of this uh
+algorithm? O of N because like there is
+
+346
+00:33:58,000 --> 00:34:03,000
+an iteration and it swap all the elements
+during this iteration.
+
+347
+00:34:03,000 --> 00:34:07,000
+In addition to that, we can like print
+forward and we can print backward.
+
+348
+00:34:07,000 --> 00:34:12,000
+Simply print forward will do an iteration
+that will start from the
+
+349
+00:34:12,000 --> 00:34:17,000
+beginning of the list from head moving all
+the way toward tail and print the
+
+350
+00:34:17,000 --> 00:34:22,000
+data element. and print backward will
+start at tail and move all the way
+
+351
+00:34:22,000 --> 00:34:28,000
+toward the head and print the data
+elements during this journey. So this is
+
+352
+00:34:28,000 --> 00:34:34,000
+it for uh doubly linked list. Of course we
+have other variations of linked list in
+
+353
+00:34:34,000 --> 00:34:42,000
+general which is for example circular q.
+So circular q is simply a circular link
+
+354
+00:34:42,000 --> 00:34:47,000
+list. It's simply a circular linked list
+where head tail aron next is equal
+
+355
+00:34:47,000 --> 00:34:52,000
+to the head node but with limitation
+
+356
+00:34:52,000 --> 00:34:59,000
+is that we only allow two operations.
+Insert is always insert last and remove
+
+357
+00:34:59,000 --> 00:35:07,000
+is always remove first. So it's like the
+circular Q is like a circular list with
+
+358
+00:35:07,000 --> 00:35:14,000
+limited operation which is unlimited to
+insert last remove first.
+
+359
+00:35:14,000 --> 00:35:20,000
+Circular doubly linked list is simply a
+doubly linked list with additional feature
+
+360
+00:35:20,000 --> 00:35:26,000
+which is that tail arrow next is equal to
+head and head arrow previous is equal
+
+361
+00:35:26,000 --> 00:35:31,000
+to tail. Okay, thank you for listening and
+have a nice
+
+362
+00:35:31,000 --> 00:35:34,613
+day.

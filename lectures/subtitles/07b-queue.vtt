@@ -1,0 +1,1427 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:09.000
+Hello and welcome back data structure and
+algorithms. This is Dr. Ameera Jaradat
+
+00:00:09.000 --> 00:00:14.000
+and today we're going to continue with
+chapter 3 which basically deals with
+
+00:00:14.000 --> 00:00:22.000
+lists. Last time we uh explained stack and
+today we're going to uh explain Q
+
+00:00:22.000 --> 00:00:29.000
+and I mean this uh this part of the
+chapter deals with special list or
+
+00:00:29.000 --> 00:00:36.000
+variation of linked list and uh which
+means that it's basically a
+
+00:00:36.000 --> 00:00:43.000
+linked list with a certain feature extra
+feature or with a limitations. So
+
+00:00:43.000 --> 00:00:51.000
+today we're going to explain the Q
+abstract data type. So let's start.
+
+00:00:54.000 --> 00:00:59.000
+All right. So today we're going to discuss
+Q
+
+00:00:59.000 --> 00:01:04.000
+abstract data type. We're going to first
+we're going to discuss Q the concept of
+
+00:01:04.000 --> 00:01:11.000
+Q and then we're going to build a Q
+abstract data type using C++.
+
+00:01:11.000 --> 00:01:19.000
+Um basically Q is um implicitly Q is a
+collection of objects
+
+00:01:19.000 --> 00:01:26.000
+that are inserted and removed according to
+the principle first in first out.
+
+00:01:26.000 --> 00:01:33.000
+Okay. So as you can see here the Q
+represent um a group of objects or
+
+00:01:33.000 --> 00:01:40.000
+element. Whoever comes first will stay on
+the front of the line and whoever
+
+00:01:40.000 --> 00:01:47.000
+comes last will uh be the last element to
+be inserted.
+
+00:01:47.000 --> 00:01:52.000
+Okay, whoever comes first has the right to
+to get the service and has the right
+
+00:01:52.000 --> 00:02:00.000
+to be removed first. That's why it's first
+in first out. So basically
+
+00:02:00.000 --> 00:02:06.000
+uh Q we're going to deal with two basic
+operations.
+
+00:02:06.000 --> 00:02:13.000
+Delete first because whoever comes first
+has the right to stay on top I mean on
+
+00:02:13.000 --> 00:02:19.000
+the front of uh of the the line get the
+service and get be removed first.
+
+00:02:19.000 --> 00:02:25.000
+Whoever comes next will set next in line
+and so on.
+
+00:02:25.000 --> 00:02:32.000
+So we have two basic operations remove and
+insert. For the insert part it's
+
+00:02:32.000 --> 00:02:40.000
+going to be insert last and for the
+removal part it's remove first.
+
+00:02:40.000 --> 00:02:47.000
+So bas I mean this is just a simple u
+comparison between the stack because we
+
+00:02:47.000 --> 00:02:51.000
+have discussed stack earlier and the cube.
+So as we mentioned earlier stack
+
+00:02:51.000 --> 00:02:58.000
+is basically as imagine it as a container
+with one gate. Okay. We have a
+
+00:02:58.000 --> 00:03:03.000
+guard which is called stack top that will
+guard the top of this stack. You
+
+00:03:03.000 --> 00:03:11.000
+you can insert only on top and you can
+remove only the top element and you can
+
+00:03:11.000 --> 00:03:16.000
+peak the top element. So basically you are
+only allowed to manage the top of
+
+00:03:16.000 --> 00:03:20.000
+the stack. you cannot see anything beyond
+the top
+
+00:03:20.000 --> 00:03:25.000
+of the stack. So what we have done is
+we've built an abstract type of the
+
+00:03:25.000 --> 00:03:31.000
+stack and basically we put only one
+pointer and we I mean instead it's
+
+00:03:31.000 --> 00:03:36.000
+basically linked list. So the instead of
+saying front we're going to say uh we
+
+00:03:36.000 --> 00:03:43.000
+call this uh uh pointer uh top pointer
+inorder to
+
+00:03:43.000 --> 00:03:49.000
+uh designate or differentiate between the
+stack and uh the ordinary list and
+
+00:03:49.000 --> 00:03:54.000
+we call the insertion operation which is
+insert first
+
+00:03:54.000 --> 00:03:59.000
+push and the removal operation which is
+basically remove first we're going to
+
+00:03:59.000 --> 00:04:05.000
+call it pop. Now for the queue we have two
+gates.
+
+00:04:05.000 --> 00:04:13.000
+We have to erh uh like decide uh which
+gate is uh designated for entrance and
+
+00:04:13.000 --> 00:04:21.000
+which gate is designated for removal. So
+entrance only can be through the re the
+
+00:04:22.000 --> 00:04:28.000
+rear gates or the back and removal can be
+only from the front. That's why we
+
+00:04:28.000 --> 00:04:34.000
+have two basic operations. I mean, if
+we're going to take inherit from the
+
+00:04:34.000 --> 00:04:38.000
+linked list, the ordinary linked list,
+then we're going to take two basic
+
+00:04:38.000 --> 00:04:45.000
+operations, which is insert last and
+remove first. So, as I said, we have two
+
+00:04:45.000 --> 00:04:53.000
+gates and we have a guard on the front.
+We're going to call it front, which is
+
+00:04:53.000 --> 00:04:58.000
+the gate that is designated for the
+removal. And we have a guard on the back
+
+00:04:58.000 --> 00:05:04.000
+of the queue which is we're going to call
+it back and it is responsible for
+
+00:05:04.000 --> 00:05:09.000
+inserting the new coming elements. So
+since we understand the basic
+
+00:05:09.000 --> 00:05:17.000
+principle of the Q now it's like when we
+build the abstract data type of the Q
+
+00:05:17.000 --> 00:05:24.000
+basically we're going to inherit from the
+linked list only two operations which
+
+00:05:24.000 --> 00:05:30.000
+is insert last and we're going to call it
+enqueue and remove first which we're
+
+00:05:30.000 --> 00:05:37.000
+going to call it dequeue. Okay. So
+basically enqueue will add the element to
+
+00:05:37.000 --> 00:05:43.000
+the back of the que. dequeue will remove
+and return the first element or the front
+
+00:05:43.000 --> 00:05:48.000
+element from the que. And we need to throw
+an exception if we are trying to
+
+00:05:48.000 --> 00:05:56.000
+dequeue from an already empty. We can also
+add like front or first and
+
+00:05:56.000 --> 00:06:02.000
+back which will basically for example
+first it will peak or return the front
+
+00:06:02.000 --> 00:06:05.000
+element and back it will return the back
+
+00:06:05.000 --> 00:06:11.000
+element. Okay without affecting the queue.
+We can also add is empty and
+
+00:06:11.000 --> 00:06:18.000
+size. is empty will return true if the Q
+is empty and size will return the size
+
+00:06:18.000 --> 00:06:22.000
+of the queue which is the number of
+elements or the number of nodes in the
+
+00:06:22.000 --> 00:06:29.000
+que. Now implicitly let's say that we have
+a que which is initi initially
+
+00:06:29.000 --> 00:06:34.000
+empty and let's call it Q. Now if you want
+to deal with the queue we
+
+00:06:34.000 --> 00:06:40.000
+have to understand how things are managed
+in the queue. So
+
+00:06:40.000 --> 00:06:45.000
+if I say I mean at the big before starting
+we need to identify where is
+
+00:06:45.000 --> 00:06:50.000
+the front of the queue and where is the
+rear of the queue inorder to be able to
+
+00:06:50.000 --> 00:06:54.000
+insert and remove element. So let's assume
+that we are inserting in this
+
+00:06:54.000 --> 00:07:02.000
+direction like right to left. So any
+element will enter from the right and
+
+00:07:03.000 --> 00:07:11.000
+uh any element will be get removed from uh
+the left. So if I say enqueue uh five
+
+00:07:12.000 --> 00:07:17.000
+since it's initially empty Q then uh five
+will be inserted
+
+00:07:17.000 --> 00:07:23.000
+and it's going to be the first last and
+everything. In Q3 three will be inserted
+
+00:07:23.000 --> 00:07:31.000
+after five. So the front of the Q is five
+and the rear is three. If I try to
+
+00:07:31.000 --> 00:07:37.000
+uh access the size or check the size, the
+size is now two. dequeue the front
+
+00:07:37.000 --> 00:07:44.000
+element will get to be removed. So we're
+going to remove five and the resulting Q
+
+00:07:44.000 --> 00:07:50.000
+is going to be like just a Q contains only
+three. Q dot is empty. Now it it
+
+00:07:50.000 --> 00:07:56.000
+will return false because the Q is not
+empty. And like this operation like size
+
+00:07:56.000 --> 00:08:00.000
+and empty will not affect the Q or change
+anything of the Q. it will just
+
+00:08:00.000 --> 00:08:06.000
+access the size and return either the size
+or return true or false in case if
+
+00:08:06.000 --> 00:08:12.000
+it is empty or not. Now Q dot dequeue it
+will remove the front element which is in
+
+00:08:12.000 --> 00:08:17.000
+this case three. Now we have empty q. If
+we say q dot is empty it will return
+
+00:08:17.000 --> 00:08:25.000
+true. If I try to um remove any element
+from the queue or I mean
+
+00:08:26.000 --> 00:08:31.000
+usually it's not any element, it's the
+front element, it will throw an error
+
+00:08:31.000 --> 00:08:37.000
+because there is nothing in this Q. In Q7
+will insert
+
+00:08:37.000 --> 00:08:44.000
+seven at the end of the Q. In Q9 will
+insert 9 at the end of the Q. So 9 will
+
+00:08:44.000 --> 00:08:49.000
+uh sit in line after seven. Q dot first.
+So the front element is seven. It will
+
+00:08:49.000 --> 00:08:56.000
+return seven. Uh and Q last will return
+nine. Uh in Q4,
+
+00:08:56.000 --> 00:09:00.000
+it will insert four and it's going to be
+at the end of the queue. Now the size is
+
+00:09:00.000 --> 00:09:06.000
+equal to three. And if I perform dequeue,
+7 is the front element and this is the
+
+00:09:06.000 --> 00:09:11.000
+element that got to be removed. So
+implicitly
+
+00:09:11.000 --> 00:09:17.000
+okay this is how Q is managed without
+knowing the underlying structure. I mean
+
+00:09:17.000 --> 00:09:24.000
+we can implement Q using array and we can
+we can implement Q using uh link
+
+00:09:24.000 --> 00:09:31.000
+list but here in this uh specific lecture
+we're going to implement Q using
+
+00:09:31.000 --> 00:09:37.000
+linked list but as you can see here I'm
+I'm speaking implicit implicitly right
+
+00:09:37.000 --> 00:09:42.000
+now it doesn't matter whether you
+implement it using array or using link
+
+00:09:42.000 --> 00:09:49.000
+list the basic idea of the queue is to
+always insert last and remove first.
+
+00:09:49.000 --> 00:09:55.000
+Okay. Now we are ready to build our Q
+abstract data type using linked list as
+
+00:09:55.000 --> 00:10:02.000
+underlying structure. Now the basic uh
+data member or private data member it's
+
+00:10:02.000 --> 00:10:07.000
+going to be basically we're going to build
+a node and a node is a lightweight
+
+00:10:07.000 --> 00:10:13.000
+class that contains only two fields. the
+data field and the next field
+
+00:10:13.000 --> 00:10:21.000
+and this class is going to be a nested
+class in the private era
+
+00:10:22.000 --> 00:10:30.000
+member. Now the constructor of this node
+is basically it's going to uh put the
+
+00:10:30.000 --> 00:10:36.000
+value in the data section the sent value
+and uh the next pointer in the next
+
+00:10:36.000 --> 00:10:41.000
+section. Now in the future if I say new
+node of
+
+00:10:41.000 --> 00:10:46.000
+value I mean if we do not specify the next
+pointer it's going to be assumed or
+
+00:10:46.000 --> 00:10:53.000
+by default null. So if I say unequal new
+node of value it means that it ask the
+
+00:10:53.000 --> 00:10:59.000
+storage allocator to generate or create an
+object of type node. Create a
+
+00:10:59.000 --> 00:11:03.000
+location for object of type node and it's
+going to send the value to be put
+
+00:11:03.000 --> 00:11:08.000
+in the data part. And since we did not
+specify the next
+
+00:11:08.000 --> 00:11:14.000
+so the next pointer is going to be null
+and the address of this newly generated
+
+00:11:14.000 --> 00:11:20.000
+node will be inside of the pointer which
+is called n. So this is basically the
+
+00:11:20.000 --> 00:11:28.000
+result of creating uh uh this node. Now in
+addition to that we uh to this nested
+
+00:11:29.000 --> 00:11:34.000
+node we need two pointers front and back.
+As you can see in stack we only
+
+00:11:34.000 --> 00:11:39.000
+requires uh one pointer which is top
+because
+
+00:11:39.000 --> 00:11:46.000
+insertion and removal happens only on top
+of the stack. So we only need one
+
+00:11:46.000 --> 00:11:52.000
+pointer. But here for the queue we have uh
+a designated place for entrance which
+
+00:11:52.000 --> 00:11:56.000
+is the end of the queue or the back of the
+queue and designated place for
+
+00:11:56.000 --> 00:12:02.000
+removal which is the front of the queue.
+And we need a pointer that guards the
+
+00:12:02.000 --> 00:12:06.000
+front of the queue. And we need a pointer
+that guards the back of the
+
+00:12:06.000 --> 00:12:13.000
+queue and manage for the uh manage the
+process of uh insertion or enqueue for the
+
+00:12:13.000 --> 00:12:17.000
+back and the front will manage the process
+of removal. In addition to that,
+
+00:12:17.000 --> 00:12:21.000
+we need a size which will be updated.
+Whenever we
+
+00:12:21.000 --> 00:12:25.000
+insert a new element, the size will be
+incremented. Whenever we remove an
+
+00:12:25.000 --> 00:12:30.000
+element, the size will be decremented. And
+if we want to inquire about the size
+
+00:12:30.000 --> 00:12:34.000
+of the linked list, we're just going to
+access the size.
+
+00:12:34.000 --> 00:12:39.000
+Now, basically these are the basic
+operations
+
+00:12:39.000 --> 00:12:45.000
+which is first uh back size is empty in
+addition to the operations the
+
+00:12:45.000 --> 00:12:49.000
+constructor, the copy constructor, the
+copy assignment operator and the other
+
+00:12:49.000 --> 00:12:57.000
+helping functions. Okay. Now um before we
+start with the basic
+
+00:12:57.000 --> 00:13:04.000
+implementations of the Q uh we need to
+imagine or uh
+
+00:13:04.000 --> 00:13:09.000
+how the Q look like. So if the Q is empty
+I mean here the default
+
+00:13:09.000 --> 00:13:15.000
+constructor of the Q will put the Q in its
+empty form or initial form is empty
+
+00:13:15.000 --> 00:13:20.000
+where front is pointing to null back is
+pointing to null and size is equal to
+
+00:13:20.000 --> 00:13:27.000
+zero. If the Q has only one element then
+the both front and back are pointing to
+
+00:13:27.000 --> 00:13:33.000
+this node that contains this element and
+this node is considered the front
+
+00:13:33.000 --> 00:13:37.000
+node and the back node and the size is
+equal to one. Other than that this is
+
+00:13:37.000 --> 00:13:41.000
+the general view of the queue. We have
+front pointer pointing to the front of
+
+00:13:41.000 --> 00:13:47.000
+the queue and the deletion or the removal
+happens only on front.
+
+00:13:47.000 --> 00:13:53.000
+Okay. So whenever we want to remove any
+element, we deal only with the front. It
+
+00:13:53.000 --> 00:13:59.000
+does not affect the back. Unless we are
+removing from
+
+00:13:59.000 --> 00:14:04.000
+a queue with one element, then we have to
+set the back to null
+
+00:14:04.000 --> 00:14:09.000
+after the removal. And for the insertion
+part, we only deal with the back pointer
+
+00:14:09.000 --> 00:14:16.000
+because insertion always happens at the
+last or at the back. Unless if you want
+
+00:14:16.000 --> 00:14:21.000
+to insert to an empty queue in this case
+you have to adjust the value of the back
+
+00:14:21.000 --> 00:14:26.000
+and the value of the count as well. Okay.
+
+00:14:26.000 --> 00:14:32.000
+So basically this is uh I mean uh our
+abstract data type Q abstract data type
+
+00:14:32.000 --> 00:14:38.000
+it's a template. Okay. And the class is
+called Q with uh
+
+00:14:38.000 --> 00:14:46.000
+with the the private members are uh the
+node which is a nested class. Front back
+
+00:14:46.000 --> 00:14:51.000
+both are pointers of type uh that points
+to an object of
+
+00:14:51.000 --> 00:14:58.000
+type node and the size is simply integer.
+Now the default constructor
+
+00:14:58.000 --> 00:15:02.000
+which will initialize the Q it's going to
+put front equal to null, back equal
+
+00:15:02.000 --> 00:15:06.000
+to null and size is equal to zero. So
+whenever in the future if I say okay I'm
+
+00:15:06.000 --> 00:15:12.000
+going to declare uh a Q
+
+00:15:12.000 --> 00:15:20.000
+uh of type integer Q. So I'm declaring uh
+an object called Q of type integer Q.
+
+00:15:20.000 --> 00:15:27.000
+This is how it looks like. Front back
+equal null size equal to zero.
+
+00:15:27.000 --> 00:15:31.000
+Now let's first start with the basic two
+
+00:15:31.000 --> 00:15:38.000
+operations of the Q which is enqueue and dequeue
+and as as I mentioned before enqueue is
+
+00:15:38.000 --> 00:15:46.000
+simply equivalent to insert last in the
+linked list. So whenever you want to
+
+00:15:46.000 --> 00:15:53.000
+insert any new element, we need first to
+create a node, put this
+
+00:15:53.000 --> 00:15:58.000
+element in this node and then insert this
+node or attach this node to the
+
+00:15:58.000 --> 00:16:05.000
+back of this queue. Okay, so basically
+what we're going to do is we going to
+
+00:16:05.000 --> 00:16:11.000
+only deal with the back of the queue
+unless the queue was initially empty. So
+
+00:16:11.000 --> 00:16:17.000
+the first step is to create uh a new node.
+Okay. So the storage allocator
+
+00:16:17.000 --> 00:16:22.000
+will because we need to insert value. We
+have to put it in a node. So we're going
+
+00:16:22.000 --> 00:16:28.000
+to create a new node. Uh send um the value
+to the data section
+
+00:16:28.000 --> 00:16:33.000
+and by default next is equal to null.
+Okay.
+
+00:16:33.000 --> 00:16:39.000
+And we're going to make n point to this
+new note. Now we need to attach this new
+
+00:16:39.000 --> 00:16:44.000
+node to the end of the que. Now what if
+the Q first we're going to deal with
+
+00:16:44.000 --> 00:16:51.000
+like a special case. What if the Q is
+already empty Q? So if the Q is empty
+
+00:16:51.000 --> 00:16:57.000
+simply we're going to say okay front equal
+back equal this new node. So front
+
+00:16:57.000 --> 00:17:01.000
+equal back equal this new node. And we're
+going to jump and increment the
+
+00:17:01.000 --> 00:17:07.000
+size by one. Now this is in case that we
+are trying to insert to an empty cube.
+
+00:17:07.000 --> 00:17:12.000
+So as I mentioned earlier whenever you
+want to insert to a queue you only deal
+
+00:17:12.000 --> 00:17:18.000
+with the back unless this is an empty
+queue then you have in addition with
+
+00:17:18.000 --> 00:17:22.000
+adjusting the value of the back you need
+to adjust the value of the front. Now
+
+00:17:22.000 --> 00:17:30.000
+else what if it is an ordinary Q that
+where uh it it's not empty Q. So what
+
+00:17:31.000 --> 00:17:37.000
+we're gonna do is create a note. Is it
+empty? No, it's not empty. Then we're
+
+00:17:37.000 --> 00:17:44.000
+going to go to the else part and perform
+two operations. Back arrow next equal
+
+00:17:44.000 --> 00:17:49.000
+to null. I mean back arrow next is equal
+to I mean originally back arrow next is
+
+00:17:49.000 --> 00:17:55.000
+was equal to null. Now it's equal to n
+after we generated this new node and
+
+00:17:55.000 --> 00:18:01.000
+back equal n. So two basic operations
+after generating this new node is we're
+
+00:18:01.000 --> 00:18:07.000
+going to say back arrow next is equal to n
+and then move the back one step ahead
+
+00:18:07.000 --> 00:18:14.000
+make it equal to n back is equal to n and
+in this case we have perform the enqueue
+
+00:18:14.000 --> 00:18:20.000
+operation which is basically insert last
+and of course we're going to increment
+
+00:18:20.000 --> 00:18:26.000
+the size by one. So the size was three now
+the size becomes four. Now let's go
+
+00:18:26.000 --> 00:18:32.000
+to the dequeue. Now for the dequeue, what
+we're going to do is we're going to
+
+00:18:32.000 --> 00:18:38.000
+make sure first before performing any dequeue
+operation or before removing which is
+
+00:18:38.000 --> 00:18:42.000
+basically dequeue it's it's I'm going to
+remove the front element. Remove and
+
+00:18:42.000 --> 00:18:47.000
+return the front element. So the front
+element happens to be in the node that
+
+00:18:47.000 --> 00:18:53.000
+is at the front of the queue. So we need
+inorder to remove the front element, we
+
+00:18:53.000 --> 00:18:58.000
+need to rem remove the front node. So what
+we're going to do is first we're
+
+00:18:58.000 --> 00:19:02.000
+going to make sure that this Q is not
+empty because if it's empty, we're not
+
+00:19:02.000 --> 00:19:07.000
+going to perform any dequeue. We're going
+to just throw an exception empty Q. Now if
+
+00:19:07.000 --> 00:19:14.000
+it is not empty, then we need a helping
+pointer that will help remove this Q
+
+00:19:14.000 --> 00:19:19.000
+this uh front node. So I'm going to say
+okay, let's call it temp. temp is
+
+00:19:19.000 --> 00:19:24.000
+initially equal to front. Okay. So,
+
+00:19:24.000 --> 00:19:29.000
+uh now because why do we make temp equal
+to front? Because I want to remove the
+
+00:19:29.000 --> 00:19:34.000
+front element and temp is the pointer that
+is going to help me remove this
+
+00:19:34.000 --> 00:19:39.000
+front element. So, temp equal front and I
+need to extract the value because the
+
+00:19:39.000 --> 00:19:44.000
+function simply want to delete this node
+and return the value. So, I'm going to
+
+00:19:44.000 --> 00:19:50.000
+say okay value is equal temp arrow data.
+Now let's start the removal process.
+
+00:19:50.000 --> 00:19:53.000
+Okay. Now inorder to remove the front
+
+00:19:53.000 --> 00:19:58.000
+element, what I'm going to say is front
+equal front are next.
+
+00:19:58.000 --> 00:20:06.000
+So let's assume or what if the Q okay it
+was not empty but it was a
+
+00:20:06.000 --> 00:20:12.000
+Q with only one node one element. So
+basically we have created temp is equal
+
+00:20:12.000 --> 00:20:19.000
+to front then front equal front arrow.
+Next, now front is pointing to null.
+
+00:20:19.000 --> 00:20:23.000
+Now I'm going to say if front equal to
+null
+
+00:20:23.000 --> 00:20:30.000
+which is like making sure that is this uh
+a queue with
+
+00:20:30.000 --> 00:20:35.000
+only one node. If after the the operation
+of saying front equal front
+
+00:20:35.000 --> 00:20:41.000
+next the front becomes null then I'm sure
+that this was a queue with only one
+
+00:20:41.000 --> 00:20:46.000
+node single node. So what I'm going to do
+is
+
+00:20:46.000 --> 00:20:52.000
+before saying delete temp I'm going to
+adjust the value of the back by saying
+
+00:20:52.000 --> 00:21:00.000
+okay back is also equal null and then
+delete temp. Okay. Now what if the Q is
+
+00:21:00.000 --> 00:21:04.000
+simply a Q with set of elements not only
+one
+
+00:21:04.000 --> 00:21:10.000
+element. So dequeue is basically delete
+the first element. So I'm going to come up
+
+00:21:10.000 --> 00:21:14.000
+with a temporary pointer. Let's call it
+temp.
+
+00:21:14.000 --> 00:21:19.000
+And then we're going to extract this value
+by saying value equal temp arrow
+
+00:21:19.000 --> 00:21:26.000
+data. Now I ask then I make front equal
+front arrow next. So the front pointer
+
+00:21:26.000 --> 00:21:30.000
+is pointing to the next node. Now I'm
+going to make sure is front arrow next
+
+00:21:30.000 --> 00:21:34.000
+equal to null. In our case, front or next
+does not equal to null. Which means
+
+00:21:34.000 --> 00:21:39.000
+that this is a queue with set of elements,
+not only one element.
+
+00:21:39.000 --> 00:21:44.000
+Which means that do not deal with the
+back, only deal with the front.
+
+00:21:44.000 --> 00:21:52.000
+Now we are ready to remove our uh front
+node by saying delete temp. Okay. So
+
+00:21:53.000 --> 00:21:57.000
+after deleting temp, this is the form of
+the queue and of course the size must be
+
+00:21:57.000 --> 00:22:03.000
+decremented by one. So basically whenever
+you perform dequeue it's equivalent
+
+00:22:03.000 --> 00:22:08.000
+to remove first and inorder to remove
+first first you need to make sure that
+
+00:22:08.000 --> 00:22:13.000
+this is not empty. Now whenever you want
+to remove you're going to remove the
+
+00:22:13.000 --> 00:22:19.000
+front node so you only deal with the front
+do not deal with the back
+
+00:22:19.000 --> 00:22:24.000
+by coming up with a pointer let's call it
+temp will be equal to front because
+
+00:22:24.000 --> 00:22:28.000
+this is the front node that I'm going to
+remove front equal front row. Next let's
+
+00:22:28.000 --> 00:22:36.000
+move the front one step ahead. Now first
+make sure that this node if this I mean
+
+00:22:37.000 --> 00:22:43.000
+this Q is does not uh is not Q with only
+one node. If after saying front equal
+
+00:22:43.000 --> 00:22:50.000
+front arrow next the front becomes null
+then it means that this Q has only one
+
+00:22:50.000 --> 00:22:56.000
+node then we need to adjust the value of
+the back. Other than that, I mean, if
+
+00:22:56.000 --> 00:23:01.000
+the front after saying front equal front
+arrow next is not null, then go ahead
+
+00:23:01.000 --> 00:23:08.000
+and delete temp. And of course, we're
+going to return the value. So basically,
+
+00:23:08.000 --> 00:23:14.000
+whenever you want to remove, just make
+sure that it's not empty and
+
+00:23:14.000 --> 00:23:19.000
+the basic operations perform the basic
+operation. Make sure that to adjust the
+
+00:23:19.000 --> 00:23:24.000
+value of the back only if it happens to be
+that you are removing
+
+00:23:24.000 --> 00:23:30.000
+a node the only node in this queue. Other
+than that just deal with the front
+
+00:23:30.000 --> 00:23:34.000
+pointer and of course the size is minus
+minus and this function returns the
+
+00:23:34.000 --> 00:23:40.000
+value. So basically this is enqueue and
+dequeue. Now if
+
+00:23:40.000 --> 00:23:44.000
+we're going to deal with big three we're
+going to move really quickly which is
+
+00:23:44.000 --> 00:23:48.000
+the destructor the copy constructor and
+the copy assignment operator. I mean
+
+00:23:48.000 --> 00:23:54.000
+they are basically similar to the
+constructor and copy constructor and
+
+00:23:54.000 --> 00:23:59.000
+copy assignment operator and the
+destructor of the linked list.
+
+00:23:59.000 --> 00:24:03.000
+For the destructor we're going to I mean
+we have a helping
+
+00:24:03.000 --> 00:24:07.000
+function which is called clear. It's the
+same one that is declared in the stack
+
+00:24:07.000 --> 00:24:15.000
+and in the link test and clear will go
+will destruct this uh queue by deleting
+
+00:24:17.000 --> 00:24:23.000
+each node one by one starting from the
+front node until the last node. Now in
+
+00:24:23.000 --> 00:24:26.000
+order to do that it's going to perform an
+iteration
+
+00:24:26.000 --> 00:24:32.000
+and in this iteration it will always
+perform the process of delete front.
+
+00:24:32.000 --> 00:24:36.000
+Okay. Now inorder to delete the front node
+we need a helping pointer let's
+
+00:24:36.000 --> 00:24:41.000
+call it temp and temp is always pointing
+to front arrow next. Why is that?
+
+00:24:41.000 --> 00:24:46.000
+Because after we delete front I don't want
+to lose the rest of the linked list.
+
+00:24:46.000 --> 00:24:52.000
+That's why I need to keep holding on the
+rest of the linked list whenever I delete
+
+00:24:52.000 --> 00:24:59.000
+the front node. So by saying okay while
+front does not equal null pointer temp
+
+00:24:59.000 --> 00:25:05.000
+is equal front arrow next delete front
+then make front pointing to the temp and
+
+00:25:05.000 --> 00:25:11.000
+then repeat this operation temp is equal
+front arrow next delete front and then
+
+00:25:11.000 --> 00:25:16.000
+move front one step ahead. We're going to
+keep doing that deleting each node
+
+00:25:16.000 --> 00:25:23.000
+one by one until the front is finally
+pointing to null. In this case, I'm
+
+00:25:23.000 --> 00:25:28.000
+going to say okay, make the back is also
+pointing to null and size is equal to
+
+00:25:28.000 --> 00:25:34.000
+zero. So basically the destructor is the
+opposite of the constructor. The
+
+00:25:34.000 --> 00:25:40.000
+destructor will take a a Q already
+created, initialized and has element and
+
+00:25:40.000 --> 00:25:47.000
+it will put it back into its initial form
+as it as it as if it is just newly
+
+00:25:47.000 --> 00:25:52.000
+constructed. front is equal to null, back
+is equal to null and size is equal
+
+00:25:52.000 --> 00:25:59.000
+to zero. Now for the copy constructor is
+whenever for example you say okay I'm
+
+00:25:59.000 --> 00:26:07.000
+going to create a Q2 of type uh uh integer
+Q and I want it to be a copy of
+
+00:26:09.000 --> 00:26:17.000
+Q1. Now Q2 is the one that um I just
+declared. Okay. and Q1 is another Q that
+
+00:26:19.000 --> 00:26:23.000
+is already declared and initialized and it
+has its own element. So let's assume
+
+00:26:23.000 --> 00:26:31.000
+that Q1 okay has four elements. So Q1 is
+the other that is already declared and
+
+00:26:32.000 --> 00:26:39.000
+initialized and has its own member. So I
+will make copy or replica of Q1 and
+
+00:26:39.000 --> 00:26:45.000
+assign it to Q2. inorder to do that, what
+we're going to do is we're going to
+
+00:26:45.000 --> 00:26:52.000
+perform deep copy and deep copy in the
+linked list word or which is like a queue
+
+00:26:52.000 --> 00:26:58.000
+is basically a linked list. It's going to
+start from the front until the back. go
+
+00:26:58.000 --> 00:27:06.000
+to each node one by one and create or
+insert
+
+00:27:06.000 --> 00:27:10.000
+uh this node to the
+
+00:27:10.000 --> 00:27:17.000
+uh end of Q2. So what I'm going to do is I
+mean for the copy constructor we're
+
+00:27:17.000 --> 00:27:21.000
+going to come up with current pointer
+current monitor is initially front.
+
+00:27:21.000 --> 00:27:28.000
+We're gonna move all the way until current
+equal null. And each time
+
+00:27:28.000 --> 00:27:33.000
+uh we're gonna incue current arrow data.
+So first the current will be at this
+
+00:27:33.000 --> 00:27:41.000
+node that contains 9. So what we're going
+to do is we're going to encue
+
+00:27:41.000 --> 00:27:46.000
+9 to Q2 and then the current will move to
+the
+
+00:27:46.000 --> 00:27:52.000
+next node. We're going to inq3 to Q2 and
+then we're going to inq5 to Q2 and then
+
+00:27:52.000 --> 00:28:00.000
+we're going to inq7 and enqueue is basically
+inserting at last. So at the end after
+
+00:28:00.000 --> 00:28:05.000
+performing this iteration we will have q2
+
+00:28:05.000 --> 00:28:12.000
+declared and initialized with the same
+element of q1. The complexity is big O
+
+00:28:12.000 --> 00:28:17.000
+of N because we have to make an iteration
+that itates through all the
+
+00:28:17.000 --> 00:28:21.000
+element. And of course for the destructor
+the complexity is O of N
+
+00:28:21.000 --> 00:28:27.000
+because we need to make an iteration and
+we need to repeat the process of delete.
+
+00:28:27.000 --> 00:28:33.000
+Here we are repeating the process of
+insert first which is basically enqueue.
+
+00:28:33.000 --> 00:28:39.000
+Now for the copy assignment operator when
+uh overloading the assignment
+
+00:28:39.000 --> 00:28:42.000
+operator it's basically similar to the
+copy
+
+00:28:42.000 --> 00:28:50.000
+constructor except now when I say Q1 is
+equal to Q2 Q1 both Q1 and Q2 are
+
+00:28:50.000 --> 00:28:55.000
+already declared and initialized and each
+one has its own data.
+
+00:28:55.000 --> 00:29:03.000
+Okay. So what we need to do is inorder to
+make Q Q1 equivalent to Q2. So which
+
+00:29:04.000 --> 00:29:08.000
+part is that I mean the Q that we're going
+to change is Q1.
+
+00:29:08.000 --> 00:29:16.000
+And the value or the elements of the Q1 is
+going to be a replica of Q2.
+
+00:29:16.000 --> 00:29:22.000
+And I mean this operation triggers the
+copy assignment operator. So for
+
+00:29:22.000 --> 00:29:27.000
+example, let's assume that this is Q2
+which is the other and it contains four
+
+00:29:27.000 --> 00:29:33.000
+elements and this is Q1 which contains
+three elements. Both are declared and
+
+00:29:33.000 --> 00:29:40.000
+initialized. So if I say Q1 is equal to
+Q2, what I need to do first? Now the
+
+00:29:40.000 --> 00:29:48.000
+process involves putting Q1 into its
+initial form
+
+00:29:48.000 --> 00:29:53.000
+clearing the contents of Q1. Why is that?
+because I'm going to accept a new
+
+00:29:53.000 --> 00:30:00.000
+contents from Q2. So I need to clear my
+space. Now before doing that first we
+
+00:30:00.000 --> 00:30:03.000
+need to make sure that it is not self
+assignment.
+
+00:30:03.000 --> 00:30:07.000
+Okay. We need to avoid self assignment. If
+it is self assignment we're not going
+
+00:30:07.000 --> 00:30:13.000
+to do anything. Okay. Now why do we need
+to make sure that it's not not self
+
+00:30:13.000 --> 00:30:19.000
+assignment? Because the copy assignment
+operator involves clearing the space of
+
+00:30:19.000 --> 00:30:26.000
+Q1. If I say Q1 is equal to Q1 and clear
+the space of Q1 then simply I'm going to
+
+00:30:26.000 --> 00:30:32.000
+lose the information that will be copied
+later. So first avoid the self
+
+00:30:32.000 --> 00:30:39.000
+assignment by saying if this does not
+equal other. So here the other is Q2 and
+
+00:30:39.000 --> 00:30:45.000
+this is Q1. We are in the space of Q1. So
+first what we're going to do is we're
+
+00:30:45.000 --> 00:30:52.000
+going to clear Q1 and if you remember
+clear Q1 it will go make an iteration
+
+00:30:52.000 --> 00:30:59.000
+and delete each node of Q1. It will delete
+the front element node by node.
+
+00:30:59.000 --> 00:31:06.000
+It will delete the uh the front node. It
+will make an iteration and delete each
+
+00:31:06.000 --> 00:31:12.000
+node one by one starting from front until
+the end of the this uh linked list.
+
+00:31:12.000 --> 00:31:20.000
+So after clearing the space of Q1 okay the
+front the back of Q1 is uh is equal
+
+00:31:20.000 --> 00:31:28.000
+to zero now and size is equal to zero okay
+I mean both front and back is
+
+00:31:28.000 --> 00:31:33.000
+pointing to null which is basically zero
+and the size is equal to zero. Now we
+
+00:31:33.000 --> 00:31:39.000
+have cleared the space of Q1 because we
+are now inorder to get ourself ready to
+
+00:31:39.000 --> 00:31:46.000
+accept uh the nodes from Q2 or the accept
+the
+
+00:31:46.000 --> 00:31:53.000
+inputs from Q2. So let's say that this is
+Q2 which contains like four elements.
+
+00:31:53.000 --> 00:31:59.000
+We're going to repeat the the same
+iteration that was in the copy
+
+00:31:59.000 --> 00:32:05.000
+constructor by like inserting. We're going
+to start from the front until the
+
+00:32:05.000 --> 00:32:08.000
+end of the linked list. We're going to
+come up with a pointer. Let's call it
+
+00:32:08.000 --> 00:32:12.000
+current. And current is basically at the
+first time it's pointing to the front
+
+00:32:12.000 --> 00:32:16.000
+node. So what we're going to do is we're
+going
+
+00:32:16.000 --> 00:32:22.000
+to enqueue current arrow data. We're going
+to in Q9 into this Q1 which we have just
+
+00:32:22.000 --> 00:32:26.000
+cleared. Then we're going to in Q3. Then
+we're going to in Q5. Then we're going
+
+00:32:26.000 --> 00:32:34.000
+to enqueue uh seven. And at the end the
+space of Q1 will be a replica of Q2. So
+
+00:32:35.000 --> 00:32:41.000
+basically in the copy assignment operator
+what we're going to do is first
+
+00:32:41.000 --> 00:32:49.000
+avoid self assignment then clear the space
+of the left side which is in this
+
+00:32:49.000 --> 00:32:52.000
+example Q1 then
+
+00:32:52.000 --> 00:33:00.000
+uh copy all the elements from Q2 to Q1
+simply by inserting the elements of Q2
+
+00:33:00.000 --> 00:33:07.000
+one by one to the end of Q1 by saying in
+view of current arrow data. Okay. Now
+
+00:33:07.000 --> 00:33:12.000
+what is the complexity big of and why is
+that? Because first it's called the
+
+00:33:12.000 --> 00:33:17.000
+clear function. Now this iteration
+
+00:33:17.000 --> 00:33:25.000
+uh took of size of Q1 because it clears
+Q1. Then the iteration the complexity is
+
+00:33:27.000 --> 00:33:32.000
+the size of Q2 because we're going through
+each element of Q2 and insert it
+
+00:33:32.000 --> 00:33:39.000
+at the end of Q1. So basically it's big O
+of N. Let's assume that the size of Q1
+
+00:33:39.000 --> 00:33:47.000
+is M and the size of Q2 is N. So it's
+basically N + M which is O of N. Now the
+
+00:33:47.000 --> 00:33:54.000
+other operations are simply it's an
+accessors. Okay,
+
+00:33:54.000 --> 00:33:59.000
+if I want to pick the front element, just
+make sure that the Q is not empty
+
+00:33:59.000 --> 00:34:03.000
+because if it's empty, we're going to
+throw an an exception saying empty Q.
+
+00:34:03.000 --> 00:34:08.000
+Other than that, return front arrow data.
+If I want to pick the or see the
+
+00:34:08.000 --> 00:34:13.000
+back element, make sure that it's not
+empty and return back arrow data. If I
+
+00:34:13.000 --> 00:34:20.000
+want to return the size just return the
+size and empty
+
+00:34:20.000 --> 00:34:27.000
+simply it returns true if size is
+equivalent to zero false otherwise okay
+
+00:34:27.000 --> 00:34:32.000
+and each of these operations requires O of
+one
+
+00:34:32.000 --> 00:34:37.000
+because there is no uh iteration nothing
+so basically all the operations the
+
+00:34:37.000 --> 00:34:45.000
+basic operations of the Q which is enqueue
+dequeue front back size empty they are all
+
+00:34:45.000 --> 00:34:52.000
+cost of one I mean unless okay we have uh
+the
+
+00:34:52.000 --> 00:34:56.000
+constructor the clear the copy constructor
+it will cost of and and
+
+00:34:56.000 --> 00:35:00.000
+we're not going to consider these
+operations because we're going to focus
+
+00:35:00.000 --> 00:35:04.000
+on the basic operations of the cube next
+we're going to discuss circular link
+
+00:35:04.000 --> 00:35:10.000
+list which is also a special or a
+variation of linked list basically the
+
+00:35:10.000 --> 00:35:16.000
+circular linked list has a feature where
+back arrow next or tail arrow next
+
+00:35:16.000 --> 00:35:22.000
+will go and point to the head element
+instead of like usually the tail arrow
+
+00:35:22.000 --> 00:35:27.000
+next or back arrow next is equal to null
+now back arrow next is pointing to head
+
+00:35:27.000 --> 00:35:33.000
+we're going to discuss this uh next time
+inshallah so until that uh have a good

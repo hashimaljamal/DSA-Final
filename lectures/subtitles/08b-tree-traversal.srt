@@ -1,0 +1,2139 @@
+1
+00:00:02,000 --> 00:00:08,000
+Welcome back. So today we're going to
+continue our discussion regarding tree
+
+2
+00:00:08,000 --> 00:00:13,000
+and uh last time we talked about the basic
+concepts vocabulary of the tree
+
+3
+00:00:13,000 --> 00:00:18,000
+and today we're going to move directly to
+the binary tree which is like a
+
+4
+00:00:18,000 --> 00:00:25,000
+special uh a special form of a tree. So
+let's start it.
+
+5
+00:00:25,000 --> 00:00:30,000
+Mhm. So uh a binary tree is basically a
+tree
+
+6
+00:00:30,000 --> 00:00:35,000
+such that every node has at most two
+children.
+
+7
+00:00:35,000 --> 00:00:43,000
+Now having said that so any node is either
+identified as like if it is not a
+
+8
+00:00:44,000 --> 00:00:51,000
+root the root node it's either left child
+or a right child. So basically if
+
+9
+00:00:51,000 --> 00:00:55,000
+you remember we talk about the degree of
+the tree.
+
+10
+00:00:55,000 --> 00:01:00,000
+So the binary tree is basically a tree
+with a degree that is equal to two to
+
+11
+00:01:00,000 --> 00:01:07,000
+two meaning that any node in the tree can
+have either zero children, one child
+
+12
+00:01:07,000 --> 00:01:12,000
+or two children maximum and these two
+children
+
+13
+00:01:12,000 --> 00:01:18,000
+in general are identified as left child
+and right child. Now if the tree does
+
+14
+00:01:18,000 --> 00:01:25,000
+not have or if the node does not have left
+child then it will have right child
+
+15
+00:01:25,000 --> 00:01:33,000
+and null for the left or it can have like
+null for the um right and uh uh
+
+16
+00:01:33,000 --> 00:01:38,000
+node for the left and so on. If it is a
+leaf node then it will have null for the
+
+17
+00:01:38,000 --> 00:01:44,000
+right and null for the left. Now these are
+examples of binary tree.
+
+18
+00:01:44,000 --> 00:01:48,000
+Okay, I mean we have different shapes and
+different forms of binary tree. Any
+
+19
+00:01:48,000 --> 00:01:56,000
+tree where the maximum number of children
+is two can be a binary tree.
+
+20
+00:01:57,000 --> 00:02:02,000
+Okay. Now having studied this uh form of
+the
+
+21
+00:02:02,000 --> 00:02:06,000
+binary tree, there is a recursive
+relationship or a recursive definition
+
+22
+00:02:06,000 --> 00:02:12,000
+of the tree. And this recursive definition
+actually help us build uh
+
+23
+00:02:12,000 --> 00:02:17,000
+functions that are related to binary tree
+using recursive approach.
+
+24
+00:02:17,000 --> 00:02:23,000
+Like if you stop at any root node, okay,
+assuming that we are starting from the
+
+25
+00:02:23,000 --> 00:02:30,000
+root node A. Now a binary tree is either
+empty. So we can either reach empty
+
+26
+00:02:30,000 --> 00:02:37,000
+node, node that does not have anything or
+a pointer that is pointing to null or
+
+27
+00:02:37,000 --> 00:02:45,000
+a pointer that is pointing to a node and
+this node is consisting of three fields.
+
+28
+00:02:45,000 --> 00:02:53,000
+uh a data in the root or uh the root node
+that stores the elements and uh a
+
+29
+00:02:54,000 --> 00:02:58,000
+pointer that is pointing to the left sub
+tree and another pointer that is
+
+30
+00:02:58,000 --> 00:03:04,000
+pointing to the right sub tree. Now if you
+go to uh here to a pointer that is
+
+31
+00:03:04,000 --> 00:03:09,000
+pointing to the left sub tree, you're
+going to repeat the same idea again. So
+
+32
+00:03:09,000 --> 00:03:17,000
+in this pointer you are starting a new
+tree rooted at B where the node consists
+
+33
+00:03:17,000 --> 00:03:24,000
+of a data element that contains B and a
+pointer that is pointing to the left sub
+
+34
+00:03:24,000 --> 00:03:28,000
+tree and another pointer that is pointing
+to the right sub tree and so
+
+35
+00:03:28,000 --> 00:03:33,000
+on. If it is not empty then we're going to
+keep doing the same thing. So
+
+36
+00:03:33,000 --> 00:03:41,000
+basically I mean if we start from the root
+node A. Okay. Now the left of a is
+
+37
+00:03:42,000 --> 00:03:48,000
+which is uh a pointer that is pointing to
+the left sub tree. So the left sub
+
+38
+00:03:48,000 --> 00:03:54,000
+tree which consists of b rooted at b which
+consists of b and everything that
+
+39
+00:03:54,000 --> 00:04:02,000
+is descendant of b is considered left of a
+and all I mean the sub tree rooted at
+
+40
+00:04:02,000 --> 00:04:10,000
+c with all its descendant are considered
+right of a. Now if you go to lift of a
+
+41
+00:04:10,000 --> 00:04:16,000
+this is a lift sub tree but it's basically
+act as a tree. So we have the
+
+42
+00:04:16,000 --> 00:04:21,000
+root is b and the left sub tree rooted at
+d is
+
+43
+00:04:21,000 --> 00:04:27,000
+considered left of b and the right sub
+tree which is uh a tree rooted at f is
+
+44
+00:04:27,000 --> 00:04:34,000
+considered the right of b and so on. So
+any node or when you reach any location
+
+45
+00:04:34,000 --> 00:04:42,000
+in the binary tree, it's either empty or
+null or it's a node that contains data
+
+46
+00:04:43,000 --> 00:04:48,000
+element pointer that is pointing to the
+left and the pointer that is pointing to
+
+47
+00:04:48,000 --> 00:04:53,000
+the left will actually starting a root of
+a new sub tree or pointer that is
+
+48
+00:04:53,000 --> 00:04:58,000
+pointing to the right which is actually a
+pointer that is pointing to the root
+
+49
+00:04:58,000 --> 00:05:03,000
+of the right sub tree and so on. Okay. So
+as you as you can see there is a
+
+50
+00:05:03,000 --> 00:05:09,000
+recursive relationship in the binary tree.
+Now
+
+51
+00:05:09,000 --> 00:05:14,000
+uh there are a lot of implementation or
+application on a binary tree. Some of
+
+52
+00:05:14,000 --> 00:05:19,000
+these application or one of these
+application is applying uh arithmetic
+
+53
+00:05:19,000 --> 00:05:25,000
+expression. Okay. So as you can see we can
+implement a totally or a new arith
+
+54
+00:05:25,000 --> 00:05:31,000
+or a whole arithmetic expression in the
+tree which is called expression tree. In
+
+55
+00:05:31,000 --> 00:05:38,000
+expression tree the internal nodes as you
+can see contains the operators which
+
+56
+00:05:38,000 --> 00:05:44,000
+is the plus minus multiplication and the
+external nodes are called the opberants
+
+57
+00:05:44,000 --> 00:05:48,000
+and the operants are either the variables
+or the literal or their
+
+58
+00:05:48,000 --> 00:05:52,000
+contents. Okay, we also have another
+application of
+
+59
+00:05:52,000 --> 00:05:58,000
+binary tree which is decision tree. And
+decision tree is basically uh a tree
+
+60
+00:05:58,000 --> 00:06:04,000
+that represent number of different
+outcomes that can result from answering
+
+61
+00:06:04,000 --> 00:06:10,000
+series of questions. Okay, for example, uh
+I mean if we start at the root, are
+
+62
+00:06:10,000 --> 00:06:16,000
+you nervous? If the answer is yes, then
+we're going to move to uh a certain
+
+63
+00:06:16,000 --> 00:06:21,000
+decision. If the answer is no, then we're
+going to go to a new sub tree and
+
+64
+00:06:21,000 --> 00:06:27,000
+so on. So the internal nodes in this
+decision tree are basically the
+
+65
+00:06:27,000 --> 00:06:33,000
+questions and the external nodes are the
+decisions.
+
+66
+00:06:33,000 --> 00:06:40,000
+Now in any binary tree depending on the
+structure which is like the relationship
+
+67
+00:06:40,000 --> 00:06:45,000
+or the formation of the nodes in the
+binary tree we can classify some kinds
+
+68
+00:06:45,000 --> 00:06:53,000
+of uh binary tree as perfect complete full
+skewed. Okay.
+
+69
+00:06:54,000 --> 00:07:01,000
+Now let's start with full binary tree. a
+full binary tree and again these uh
+
+70
+00:07:01,000 --> 00:07:08,000
+properties or these special types of
+binary tree are based on the structure
+
+71
+00:07:08,000 --> 00:07:14,000
+of this binary tree. So the full binary
+tree is basically a binary tree where
+
+72
+00:07:14,000 --> 00:07:21,000
+each internal node is a full node meaning
+that every internal node must
+
+73
+00:07:21,000 --> 00:07:28,000
+have two children. In another word, it's a
+binary tree where each node can have
+
+74
+00:07:28,000 --> 00:07:35,000
+either two children exactly or none or if
+you are if you are not a leaf node
+
+75
+00:07:35,000 --> 00:07:43,000
+then you must have two children exactly.
+So the degree basically in for any node
+
+76
+00:07:43,000 --> 00:07:49,000
+in the full binary in the full binary tree
+is either two or zero. we cannot
+
+77
+00:07:49,000 --> 00:07:55,000
+have a node of degree that is one. So this
+is basically the definition of full
+
+78
+00:07:55,000 --> 00:08:02,000
+binary tree. Now the perfect binary tree
+is a full binary tree meaning that every
+
+79
+00:08:02,000 --> 00:08:08,000
+internal node has exactly two children
+except for the leaves and in addition to
+
+80
+00:08:08,000 --> 00:08:13,000
+that condition all the leaf nodes must be
+at the same level which is the last
+
+81
+00:08:13,000 --> 00:08:17,000
+level. So as you can see every perfect
+binary
+
+82
+00:08:17,000 --> 00:08:23,000
+tree is basically by default a full binary
+tree but not every full binary
+
+83
+00:08:23,000 --> 00:08:30,000
+tree is a perfect binary tree. Okay. So
+the full binary tree are the best I mean
+
+84
+00:08:30,000 --> 00:08:35,000
+the perfect binary tree are the best
+binary tree because they have every
+
+85
+00:08:35,000 --> 00:08:41,000
+level is considered a full level. They
+have the maximum number of nodes any
+
+86
+00:08:41,000 --> 00:08:47,000
+binary tree can have. And the the height
+is the minimum height any tree can have
+
+87
+00:08:47,000 --> 00:08:53,000
+which is I mean the basic uh or the the
+best or the optimal condition for any
+
+88
+00:08:53,000 --> 00:09:00,000
+tree is to have the maximum number of
+nodes and the minimum uh heights. Okay.
+
+89
+00:09:00,000 --> 00:09:06,000
+Now uh the perfect binary tree is also
+called balanced binary tree because if
+
+90
+00:09:06,000 --> 00:09:12,000
+you fill the left you must fill the right.
+Okay. Now we have another type of
+
+91
+00:09:12,000 --> 00:09:17,000
+binary tree which is called complete
+binary tree. Now complete binary tree is
+
+92
+00:09:17,000 --> 00:09:24,000
+a binary tree that satisfy these two
+conditions which is all the levels
+
+93
+00:09:24,000 --> 00:09:30,000
+up to the level before the last level are
+completely full filled. All the
+
+94
+00:09:30,000 --> 00:09:34,000
+levels are completely filled except
+possibly the last level. So the last
+
+95
+00:09:34,000 --> 00:09:41,000
+level can be either also full level or it
+can have some emptiness okay or some
+
+96
+00:09:41,000 --> 00:09:48,000
+null spaces. The other condition in
+addition to that condition is that
+
+97
+00:09:48,000 --> 00:09:54,000
+filling the last level should be strictly
+left to right. Okay. So it's
+
+98
+00:09:54,000 --> 00:10:00,000
+like a binary tree that is if it is not I
+mean the complete binary
+
+99
+00:10:00,000 --> 00:10:05,000
+tree is it's like a binary that is saying
+if it is not
+
+100
+00:10:05,000 --> 00:10:11,000
+uh a perfect then at least so the
+similarities between the complete binary
+
+101
+00:10:11,000 --> 00:10:16,000
+tree and the perfect binary is that all
+levels
+
+102
+00:10:16,000 --> 00:10:22,000
+are completely filled except the last
+level. The last level if it is full
+
+103
+00:10:22,000 --> 00:10:28,000
+level also then this complete binary tree
+can also be called perfect.
+
+104
+00:10:28,000 --> 00:10:35,000
+If the last level has emptiness then
+filling this last level should be
+
+105
+00:10:35,000 --> 00:10:40,000
+strictly from left to right. So as you can
+see on the left this is not complete
+
+106
+00:10:40,000 --> 00:10:46,000
+binary tree because we have to fill the
+left of the C before the right of the C.
+
+107
+00:10:46,000 --> 00:10:51,000
+Okay. Now this is considered complete
+binary tree. So filling the last level
+
+108
+00:10:51,000 --> 00:10:56,000
+should be strictly left to right. Left to
+right.
+
+109
+00:10:56,000 --> 00:11:00,000
+Now these are samples of binary tree.
+Okay. As you can see the first one is
+
+110
+00:11:00,000 --> 00:11:04,000
+considered perfect binary tree and it also
+can be
+
+111
+00:11:04,000 --> 00:11:09,000
+considered a complete. It's perfect and
+complete. I mean the perfect binary tree
+
+112
+00:11:09,000 --> 00:11:15,000
+and the complete binary tree are called
+balanced binary tree. Now the second
+
+113
+00:11:15,000 --> 00:11:22,000
+it's not perfect because in inorder to be
+perfect all levels must be full level
+
+114
+00:11:22,000 --> 00:11:29,000
+and the leaves must be at the last level.
+Okay. All internal nodes must be
+
+115
+00:11:29,000 --> 00:11:34,000
+uh full nodes and all the leaf nodes must
+be at the same level. So it's not
+
+116
+00:11:34,000 --> 00:11:41,000
+perfect. Is it complete? Yes, it's
+complete because every level is filled
+
+117
+00:11:41,000 --> 00:11:46,000
+except the last level and the filling of
+the last level level is strictly from
+
+118
+00:11:46,000 --> 00:11:52,000
+left to right. So if we can have spaces
+all the spaces or the emptiness should
+
+119
+00:11:52,000 --> 00:11:57,000
+be at the rightmost. Now this one is
+considered full because
+
+120
+00:11:57,000 --> 00:12:03,000
+all the internal nodes are full nodes.
+Okay? But it's not perfect because the
+
+121
+00:12:03,000 --> 00:12:09,000
+last level is not filled completely
+filled. It's not complete because
+
+122
+00:12:09,000 --> 00:12:15,000
+I mean the last level is has emptiness but
+the fillness okay is
+
+123
+00:12:15,000 --> 00:12:22,000
+not strictly from left to right. So it's
+not complete. It's just full.
+
+124
+00:12:22,000 --> 00:12:28,000
+These are another examples of full perfect
+and uh complete binary trees. I
+
+125
+00:12:28,000 --> 00:12:33,000
+mean also based on the shape or the
+structure of the binary tree the binary
+
+126
+00:12:33,000 --> 00:12:38,000
+tree can be skewed. I mean it can be left
+skewed or right skewed. Like if
+
+127
+00:12:38,000 --> 00:12:44,000
+we have every node has only left child in
+the binary tree. So it's going to be
+
+128
+00:12:44,000 --> 00:12:50,000
+left left. It's called left skewed. Or if
+every node has right child so it's going
+
+129
+00:12:50,000 --> 00:12:56,000
+to be right right. So it's called right
+skewed. And these are the worst I mean
+
+130
+00:12:56,000 --> 00:13:02,000
+the worst in in terms of uh tree
+optimization because
+
+131
+00:13:02,000 --> 00:13:09,000
+like every level has only one node and it
+has the highest I mean the
+
+132
+00:13:09,000 --> 00:13:17,000
+largest uh tree height. If you remember
+the perfect binary tree has the maximum
+
+133
+00:13:17,000 --> 00:13:24,000
+number of nodes any binary tree can have
+and every level is a full level. Okay.
+
+134
+00:13:24,000 --> 00:13:30,000
+But and it uh I mean the height is the
+lowest height or the minimum height. But
+
+135
+00:13:30,000 --> 00:13:36,000
+for the skewed binary tree whether it is
+left or right skewed as you can see every
+
+136
+00:13:36,000 --> 00:13:44,000
+level has only one node and it has the the
+largest or the maximum height any
+
+137
+00:13:44,000 --> 00:13:50,000
+binary tree can have. Now going back to uh
+properties of
+
+138
+00:13:50,000 --> 00:13:55,000
+binary tree and the relationship between
+the level or the depth of the node and
+
+139
+00:13:55,000 --> 00:14:00,000
+the number of nodes at any level. So
+basically let's say that we have this
+
+140
+00:14:00,000 --> 00:14:06,000
+tree and as you can see this tree is a
+perfect binary tree.
+
+141
+00:14:06,000 --> 00:14:14,000
+Now the maximum as you can see okay the
+root lies or sits at level zero as you
+
+142
+00:14:14,000 --> 00:14:20,000
+can see the maximum number of nodes at any
+level or if I'm going to consider
+
+143
+00:14:20,000 --> 00:14:24,000
+that this level is a full level which
+means that it has the maximum number of
+
+144
+00:14:24,000 --> 00:14:30,000
+nodes the number of nodes is equivalent to
+2 to the power the level number so 2
+
+145
+00:14:30,000 --> 00:14:37,000
+to the^ 0 is one meaning that this level
+has only one node 2 to the^ 1 is two
+
+146
+00:14:37,000 --> 00:14:43,000
+meaning that this level which is level one
+has two nodes. I mean at level two
+
+147
+00:14:43,000 --> 00:14:49,000
+if this level is full level the number of
+nodes need to be 2 ^ 2 which is four
+
+148
+00:14:49,000 --> 00:14:55,000
+and so on. Now that's why for the perfect
+binary
+
+149
+00:14:55,000 --> 00:15:01,000
+tree okay the number of nodes at any level
+is equal to 2 to the power this
+
+150
+00:15:01,000 --> 00:15:06,000
+level number. Now what is the total number
+of nodes which is the maximum
+
+151
+00:15:06,000 --> 00:15:11,000
+number of nodes any binary tree can have
+which also exists in the perfect binary
+
+152
+00:15:11,000 --> 00:15:19,000
+tree is equivalent to if you sum these
+values 2 ^ 0 + 2 ^ 1 + 2 ^ 2 up 2 ^ k
+
+153
+00:15:19,000 --> 00:15:27,000
+where k is the height of the binary tree
+is equivalent to 2 ^ k + 1 all minus one
+
+154
+00:15:27,000 --> 00:15:32,000
+assuming k is the height of the binary
+tree or here in this slide h is the
+
+155
+00:15:32,000 --> 00:15:36,000
+height of the binary tree. So which means
+that
+
+156
+00:15:36,000 --> 00:15:42,000
+uh if I provide you with a a perfect
+binary tree with height that is equal
+
+157
+00:15:42,000 --> 00:15:48,000
+let's say three then the total number of
+roots okay in this binary tree is
+
+158
+00:15:48,000 --> 00:15:55,000
+equivalent to 2 to the power 3 + 1 all - 1
+which is 2 ^ 4
+
+159
+00:15:55,000 --> 00:16:03,000
+- 1 which is 16 - 1 which is 15. I mean
+any binary tree the maximum
+
+160
+00:16:05,000 --> 00:16:10,000
+number of nodes any binary tree can have.
+If the height of this binary tree
+
+161
+00:16:10,000 --> 00:16:17,000
+is three is 15. What if this binary tree
+is a perfect binary tree then this
+
+162
+00:16:17,000 --> 00:16:24,000
+perfect binary tree has the maximum number
+of node nodes which is 15.
+
+163
+00:16:24,000 --> 00:16:30,000
+Now these are some properties. On the
+other hand, I mean, if you want to find
+
+164
+00:16:30,000 --> 00:16:35,000
+the height of this binary tree, which is
+the number of total number of edges from
+
+165
+00:16:35,000 --> 00:16:43,000
+the root up to the last um uh up to uh
+yeah up to the the maximum uh length
+
+166
+00:16:44,000 --> 00:16:49,000
+from the root up to a leaf uh is basically
+
+167
+00:16:49,000 --> 00:16:54,000
+log n and exactly it's log n + one or
+minus
+
+168
+00:16:54,000 --> 00:17:00,000
+one. I mean for for example if you take a
+look at this tree it's a perfect kiner
+
+169
+00:17:00,000 --> 00:17:08,000
+tree the number of node is 15 which is 2 ^
+4 - 1 because the height of
+
+170
+00:17:09,000 --> 00:17:15,000
+this tree is three now if I told you that
+I have a perfect binary tree with
+
+171
+00:17:15,000 --> 00:17:23,000
+height that is equal to three I then the
+number of nodes is 15. If I ask you
+
+172
+00:17:23,000 --> 00:17:29,000
+about uh if I told you that I have a
+perfect binary tree with 15 nodes, what
+
+173
+00:17:29,000 --> 00:17:36,000
+is the height? Then the height is log 15 +
+1 all - 1 which is log 16 - 1 which is
+
+174
+00:17:36,000 --> 00:17:43,000
+I mean log 16 is 4 - 1 3. So the height is
+three.
+
+175
+00:17:43,000 --> 00:17:49,000
+So ba basically these are some rules that
+you can find in binary tree whether
+
+176
+00:17:49,000 --> 00:17:56,000
+it is perfect binary tree or general
+binary tree. Now in general the height
+
+177
+00:17:56,000 --> 00:18:04,000
+of the perfect binary tree is basically
+log n + 1 all minus one and the number
+
+178
+00:18:04,000 --> 00:18:11,000
+of nodes in the perfect binary tree is 2 ^
+h + 1 all minus one. Now in general
+
+179
+00:18:11,000 --> 00:18:17,000
+any binary tree whether it is perfect or
+not the height of this binary tree
+
+180
+00:18:17,000 --> 00:18:23,000
+varies between log n + one all minus one
+which is if this binary tree is a
+
+181
+00:18:23,000 --> 00:18:27,000
+perfect and n minus one which is if if
+this
+
+182
+00:18:27,000 --> 00:18:33,000
+binary tree is a squ and for the number of
+nodes the number of nodes varied
+
+183
+00:18:33,000 --> 00:18:40,000
+between h + one which is like in the case
+if the binary tree is square binary
+
+184
+00:18:40,000 --> 00:18:48,000
+tree or 2 ^ h + 1 or minus one which is if
+the binary tree is a perfect. Okay.
+
+185
+00:18:50,000 --> 00:18:55,000
+Now these are examples of uh binary tree
+along with the height and the number of
+
+186
+00:18:55,000 --> 00:19:01,000
+nodes. So as you can see the perfect
+binary tree has the maximum number of
+
+187
+00:19:01,000 --> 00:19:06,000
+node and the minimum height and the skewed
+binary tree has the minimum number
+
+188
+00:19:06,000 --> 00:19:12,000
+of nodes and the maximum height. Now let's
+go to another important topic
+
+189
+00:19:12,000 --> 00:19:18,000
+which is tree traversal. Now tree
+traversal means if I want to visit each
+
+190
+00:19:18,000 --> 00:19:23,000
+node in the tree only once. I mean what is
+the purpose of traversal? The purpose
+
+191
+00:19:23,000 --> 00:19:31,000
+of traversal is anything. If you want to
+for example search uh a certain f want
+
+192
+00:19:31,000 --> 00:19:35,000
+to find any node, if you want to search
+for anything inside of the tree, if you
+
+193
+00:19:35,000 --> 00:19:41,000
+want to increment the content of each uh
+value of the tree or or print the
+
+194
+00:19:41,000 --> 00:19:47,000
+element of the tree, I mean the traversal
+can be for any purpose. So if
+
+195
+00:19:47,000 --> 00:19:52,000
+I want to do tree traversal which is which
+means visiting each node exactly
+
+196
+00:19:52,000 --> 00:19:57,000
+once for binary tree we have inorder
+
+197
+00:19:57,000 --> 00:20:04,000
+preorder and postorder. Okay or we can do
+level order which is equivalent to
+
+198
+00:20:04,000 --> 00:20:09,000
+breadth-first search. Now inorder preorder
+postorder are specifically
+
+199
+00:20:09,000 --> 00:20:14,000
+for binary tree. Now if I have general
+tree not necessarily binary tree like
+
+200
+00:20:14,000 --> 00:20:19,000
+terary tree or tree in general whether it
+is binary or
+
+201
+00:20:19,000 --> 00:20:25,000
+non-binary we can always go with the
+general form which is breadth-first search
+
+202
+00:20:25,000 --> 00:20:31,000
+or level order. Now let's start with the
+algorithms that
+
+203
+00:20:31,000 --> 00:20:36,000
+are specifically built for the binary tree
+which is inorder preorder post
+
+204
+00:20:36,000 --> 00:20:42,000
+order. Now before starting the inorder
+preorder or postorder let's go back
+
+205
+00:20:42,000 --> 00:20:47,000
+and make sure that we understand the
+recursive binary tree definition which
+
+206
+00:20:47,000 --> 00:20:52,000
+is like if you are starting standing at
+the root which is a.
+
+207
+00:20:52,000 --> 00:20:59,000
+Now the left of a which is the left sub
+tree rooted at b is considered all left
+
+208
+00:20:59,000 --> 00:21:06,000
+of a and the right sub tree rooted at c is
+all considered right of a. Now if you
+
+209
+00:21:06,000 --> 00:21:14,000
+are standing at B then the left sub tree B
+arrow left okay which is the left sub
+
+210
+00:21:14,000 --> 00:21:19,000
+tree rooted at D are is considered the
+left of B and the right of B is
+
+211
+00:21:19,000 --> 00:21:25,000
+basically another subree rooted at F and
+so on.
+
+212
+00:21:25,000 --> 00:21:31,000
+Okay. So having understood this basic uh
+formula it's not going to be hard for
+
+213
+00:21:31,000 --> 00:21:39,000
+you to understand the inorder preorder or
+postorder. Now if you want to
+
+214
+00:21:39,000 --> 00:21:45,000
+implement the abstract data type of any
+binary tree it's basically
+
+215
+00:21:45,000 --> 00:21:49,000
+the content of the binary tree are
+basically nodes. So we need a nested
+
+216
+00:21:49,000 --> 00:21:54,000
+class called node for the for the binary
+tree class and the node basically
+
+217
+00:21:54,000 --> 00:21:58,000
+consists of three basic fields. The data
+field which contains the data. It can be
+
+218
+00:21:58,000 --> 00:22:03,000
+integer, character, real, anything, string
+and a pointer that points to the
+
+219
+00:22:03,000 --> 00:22:08,000
+left sub tree and another pointer that
+points to the right sub tree. And
+
+220
+00:22:08,000 --> 00:22:12,000
+initially the default constructor for this
+node is
+
+221
+00:22:12,000 --> 00:22:16,000
+basically uh gonna add value to this sub
+tree uh
+
+222
+00:22:16,000 --> 00:22:23,000
+to this node and null to the left and null
+to the right. Now the class binary
+
+223
+00:22:23,000 --> 00:22:29,000
+tree basically in addition to this node
+can
+
+224
+00:22:29,000 --> 00:22:36,000
+consist basically of uh a root which is a
+pointer.
+
+225
+00:22:36,000 --> 00:22:42,000
+This pointer is supposed to point at the
+root node but initially it's pointing to
+
+226
+00:22:42,000 --> 00:22:48,000
+a null and the size is initially equal to
+a zero. Okay. So this is initially
+
+227
+00:22:48,000 --> 00:22:56,000
+the default constructor of the uh binary
+tree. Now let's start with the inorder.
+
+228
+00:22:56,000 --> 00:23:04,000
+Now in pre and post these namings are
+basically due to the arrangement. I mean
+
+229
+00:23:05,000 --> 00:23:10,000
+if you are standing at the root note.
+Okay.
+
+230
+00:23:10,000 --> 00:23:15,000
+Which one do you visit first? Do you visit
+the root then the left then the
+
+231
+00:23:15,000 --> 00:23:20,000
+right or do you visit the right the left
+then the root then the right or you
+
+232
+00:23:20,000 --> 00:23:27,000
+visit the left then the right then the
+root. This is I mean depending on the
+
+233
+00:23:27,000 --> 00:23:31,000
+timing where you visit the root nodes
+you're going to call it inorder
+
+234
+00:23:31,000 --> 00:23:38,000
+preorder and postorder. So in or in
+inorder if you are at any time standing at
+
+235
+00:23:38,000 --> 00:23:44,000
+any root visit the left then you can visit
+the root then visit the right this
+
+236
+00:23:44,000 --> 00:23:49,000
+is called inorder as you can see the root
+node is in between the left and the
+
+237
+00:23:49,000 --> 00:23:57,000
+right for the uh let's go directly to the
+uh
+
+238
+00:23:57,000 --> 00:24:01,000
+okay I'm going to go to the
+
+239
+00:24:01,000 --> 00:24:08,000
+postorder. So in the postorder first visit
+the left then visit the
+
+240
+00:24:08,000 --> 00:24:14,000
+right then make visiting the root at the
+end that's why we call it postorder and
+
+241
+00:24:14,000 --> 00:24:19,000
+in preorder visit the root first then go
+to the left
+
+242
+00:24:19,000 --> 00:24:25,000
+then go to the right so as you can see
+it's always left then right. You have to
+
+243
+00:24:25,000 --> 00:24:31,000
+visit the left then the right. Now if
+visiting the root is in between the left
+
+244
+00:24:31,000 --> 00:24:36,000
+and the right then it is inorder. If
+visiting the root is after visiting the
+
+245
+00:24:36,000 --> 00:24:41,000
+left and the right then it is postorder.
+If visiting the root is before
+
+246
+00:24:41,000 --> 00:24:46,000
+the left and the right then it is
+preorder. So let's go back and start
+
+247
+00:24:46,000 --> 00:24:53,000
+with the inorder. So inorder to visit this
+tree using inorder starting at the
+
+248
+00:24:53,000 --> 00:24:59,000
+root node. Now the rule says left, root,
+right. So I'm going to go to the left.
+
+249
+00:24:59,000 --> 00:25:05,000
+Okay. So I have to visit this left sub
+tree with all the notes that are in this
+
+250
+00:25:05,000 --> 00:25:12,000
+left sub tree. Now inorder to visit two,
+it's recursive formula. I have to
+
+251
+00:25:12,000 --> 00:25:17,000
+visit the left of two, then two, then the
+right. Now inorder
+
+252
+00:25:17,000 --> 00:25:23,000
+to visit four, I have to visit the left.
+The left is null. Now I can visit four
+
+253
+00:25:23,000 --> 00:25:29,000
+and then the right is null. So I have
+visited the left of two. Now I can visit
+
+254
+00:25:29,000 --> 00:25:34,000
+two and now it's time to visit the right
+of two. Now inorder to visit the right
+
+255
+00:25:34,000 --> 00:25:38,000
+of two which is like a new sub tree rooted
+at
+
+256
+00:25:38,000 --> 00:25:46,000
+five. Left of five is null. Visit five.
+Right of five is null. Now you have
+
+257
+00:25:46,000 --> 00:25:52,000
+complete completely visited five. Now I
+have completely visited this left sub3
+
+258
+00:25:52,000 --> 00:25:58,000
+rooted at two. Now I can visit one because
+I have finished visiting all the
+
+259
+00:25:58,000 --> 00:26:04,000
+left of one and then I'm going to go to
+the right of one. Now the right of one
+
+260
+00:26:04,000 --> 00:26:12,000
+is a new sub tree rooted at three. Left is
+null three right is null. So this is
+
+261
+00:26:12,000 --> 00:26:20,000
+how you visit the tree using inorder
+traversal. always left node right. So
+
+262
+00:26:21,000 --> 00:26:28,000
+basically I mean the the the C++ code is
+basically
+
+263
+00:26:28,000 --> 00:26:33,000
+you are accepting a pointer that is
+pointing to the root node. If this
+
+264
+00:26:33,000 --> 00:26:39,000
+pointer is equal null then directly return
+else inorder
+
+265
+00:26:39,000 --> 00:26:44,000
+left which is basically a recursive
+function tells you to visit the left
+
+266
+00:26:44,000 --> 00:26:50,000
+first then visit this node assuming that
+the purpose of visiting is for printing.
+
+267
+00:26:50,000 --> 00:26:55,000
+So visit node arrow data then inorder of
+right.
+
+268
+00:26:55,000 --> 00:27:00,000
+Now let's go to the postorder. In most
+order inorder to visit any node you
+
+269
+00:27:00,000 --> 00:27:05,000
+have to visit all the lifts and the sub
+tree rooted at right then you can visit
+
+270
+00:27:05,000 --> 00:27:12,000
+the root. So starting from the root node.
+Now we must not visit one. First
+
+271
+00:27:12,000 --> 00:27:18,000
+we have to visit the left of one. Okay
+which is two sub3 rooted at two. We
+
+272
+00:27:18,000 --> 00:27:22,000
+cannot visit two. We have to visit the
+left of two which is sub three rooted at
+
+273
+00:27:22,000 --> 00:27:29,000
+four. Now left is null. Right is null. Now
+we can visit four.
+
+274
+00:27:29,000 --> 00:27:34,000
+Now I have visited the left of two. Now I
+need to visit the right of two which
+
+275
+00:27:34,000 --> 00:27:41,000
+is five. Left is null. Right of is null.
+We can visit five. So far I have visited
+
+276
+00:27:41,000 --> 00:27:46,000
+the left of two and the right of two. Now
+I can visit two. Then now I have
+
+277
+00:27:46,000 --> 00:27:52,000
+visited all the left of one. I need to
+visit the right of one which is three.
+
+278
+00:27:52,000 --> 00:27:59,000
+Now I can visit one which is one. So in
+the postorder traversal as you can see
+
+279
+00:27:59,000 --> 00:28:05,000
+first visit all the left then the right
+then you can visit the node. So usually
+
+280
+00:28:05,000 --> 00:28:10,000
+the root node all the time must be the
+last node to be visited.
+
+281
+00:28:10,000 --> 00:28:17,000
+Okay in inorder traversal the root node is
+somewhere in the middle. I mean I'm
+
+282
+00:28:17,000 --> 00:28:25,000
+sure that two four and three must be at
+the left. Sorry. 2, four, and five must
+
+283
+00:28:25,000 --> 00:28:30,000
+be at the left and the right sub tree,
+which is three, must be at the right.
+
+284
+00:28:30,000 --> 00:28:34,000
+Now, let's go to preorder. In preorder,
+
+285
+00:28:34,000 --> 00:28:39,000
+visit the node, then go to the left, then
+go to the right. So, if you are
+
+286
+00:28:39,000 --> 00:28:46,000
+standing at the node that contains one,
+visit one, then go to the left of one.
+
+287
+00:28:46,000 --> 00:28:54,000
+Visit two, then go to the left of two. Now
+visit four. Then the left of four is
+
+288
+00:28:54,000 --> 00:28:59,000
+null. The right of four is null. Now I
+have visited two and the left of two. I
+
+289
+00:28:59,000 --> 00:29:04,000
+can visit the right of two which is five.
+Now I have visited the left of one
+
+290
+00:29:04,000 --> 00:29:10,000
+and the left of one. I can visit the right
+of one which is three. Okay. And
+
+291
+00:29:10,000 --> 00:29:18,000
+as you can see when it comes to the coding
+for the preorder traversal it's
+
+292
+00:29:18,000 --> 00:29:23,000
+just like it's the similar to the inorder
+but we put the visiting at the
+
+293
+00:29:23,000 --> 00:29:28,000
+beginning. So if we reach null then return
+other than that visit the node
+
+294
+00:29:28,000 --> 00:29:34,000
+then preorder to the left then preorder to
+the right. For postorder
+
+295
+00:29:34,000 --> 00:29:40,000
+it's similar the same function but we put
+the visiting at the end. So post
+
+296
+00:29:40,000 --> 00:29:45,000
+order if node is equal to null return
+other than that postorder left post
+
+297
+00:29:45,000 --> 00:29:53,000
+order right then visit them I mean these
+are another examples
+
+298
+00:29:53,000 --> 00:30:00,000
+you should practice them now let's go to
+the breadth-first search or
+
+299
+00:30:00,000 --> 00:30:05,000
+what is called level order traversal now
+inorder to visit using level order
+
+300
+00:30:05,000 --> 00:30:11,000
+traversal basically you need to understand
+the idea of level and you
+
+301
+00:30:11,000 --> 00:30:16,000
+need to draw the hierarchical the exact
+hierarchical structure of the tree level
+
+302
+00:30:16,000 --> 00:30:22,000
+by level. So for this tree inorder to
+visit it level by level or which is
+
+303
+00:30:22,000 --> 00:30:29,000
+basically depth first search. So basically
+the visiting can should be a b
+
+304
+00:30:29,000 --> 00:30:37,000
+c d f n h i j k p l o. Now how can we
+magically do that?
+
+305
+00:30:39,000 --> 00:30:44,000
+we're going to need the help of a que. So
+basically we're going to what we're
+
+306
+00:30:44,000 --> 00:30:48,000
+going to do is inorder to visit any node
+we're going
+
+307
+00:30:48,000 --> 00:30:56,000
+to need the help of a Q data structure and
+we're going to perform the visit
+
+308
+00:30:56,000 --> 00:31:01,000
+using this method. So this is the
+algorithm basically first initialize the
+
+309
+00:31:01,000 --> 00:31:07,000
+queue with the root because we're going to
+start from the root.
+
+310
+00:31:07,000 --> 00:31:15,000
+Now while the Q is not empty, what we're
+going to do is we're going to pop an
+
+311
+00:31:15,000 --> 00:31:20,000
+element from the Q using dequeue and
+dequeue will remove the first element
+
+312
+00:31:20,000 --> 00:31:26,000
+and insert all of this uh node children.
+So we're going to
+
+313
+00:31:26,000 --> 00:31:34,000
+remove or dequeue a node from the queue
+and insert all of its children. And us uh
+
+314
+00:31:34,000 --> 00:31:39,000
+usually deletion is from the beginning of
+the queue and insertion is at the end
+
+315
+00:31:39,000 --> 00:31:45,000
+of the que. We're going to repeat this
+process. Remove the first element from
+
+316
+00:31:45,000 --> 00:31:51,000
+the queue using dequeue. Now the removed node is
+considered visited or you can visit
+
+317
+00:31:51,000 --> 00:31:56,000
+this node and then insert all its
+children.
+
+318
+00:31:56,000 --> 00:32:03,000
+Then repeat this process until no more
+nodes in the queue. Let's see. So
+
+319
+00:32:03,000 --> 00:32:08,000
+assuming that this is our tree. So we're
+going to keep track of the visited nodes
+
+320
+00:32:08,000 --> 00:32:13,000
+so far and the contents of the queue. So
+basically we're going to initialize our
+
+321
+00:32:13,000 --> 00:32:19,000
+queue with the roots A. Now we're going to
+repeat the process of removing a node
+
+322
+00:32:19,000 --> 00:32:24,000
+and the remove node is considered visited
+and insert its children. So
+
+323
+00:32:24,000 --> 00:32:30,000
+we're going to remove A. Now A is visited.
+Insert its children B, G, and
+
+324
+00:32:30,000 --> 00:32:37,000
+C. And remember remove uh inorder to
+remove the from the queue
+
+325
+00:32:37,000 --> 00:32:41,000
+using dequeue we're going to remove the first
+element and when when it comes to insert
+
+326
+00:32:41,000 --> 00:32:47,000
+we're going to insert uh uh to the last or
+to the end of the
+
+327
+00:32:47,000 --> 00:32:55,000
+queue and let's uh arrange them uh in
+alphabetical order. So uh we have
+
+328
+00:32:55,000 --> 00:33:02,000
+removed a A is visited and we have
+inserted B G and C. Now we need to
+
+329
+00:33:02,000 --> 00:33:08,000
+remove we need to perform dequeue. dequeue will
+remove B. So B is visited and we need to
+
+330
+00:33:08,000 --> 00:33:14,000
+insert its children D and G sorry D and F.
+Then we're going to remove the first
+
+331
+00:33:14,000 --> 00:33:19,000
+element of the queue which is G and insert
+
+332
+00:33:19,000 --> 00:33:24,000
+children which is in this case N. So we're
+going to each time remove element.
+
+333
+00:33:24,000 --> 00:33:30,000
+Consider this element is visited and
+insert the children of this element. Now
+
+334
+00:33:30,000 --> 00:33:37,000
+remove C. C is visited and insert its
+children which is H. Now the turn is on
+
+335
+00:33:37,000 --> 00:33:44,000
+D. Remove D. D is visited. Insert its
+children. J. Remove F. F is visited.
+
+336
+00:33:44,000 --> 00:33:51,000
+Insert K and L. Remove N. N is visited.
+Insert. We're not going to insert
+
+337
+00:33:51,000 --> 00:33:55,000
+anything. We're going to insert null
+because like n does not have any
+
+338
+00:33:55,000 --> 00:34:01,000
+children. Then it's time for H. Remove H.
+Insert its children which is only one
+
+339
+00:34:01,000 --> 00:34:08,000
+child. O. Then we're going to go back to
+the queue. Remove J and insert. I mean J
+
+340
+00:34:08,000 --> 00:34:14,000
+does not have any children. It's going to
+be only remove and visit. Remove and
+
+341
+00:34:14,000 --> 00:34:20,000
+visit K. Remove and visit L. remove and
+visit O
+
+342
+00:34:20,000 --> 00:34:26,000
+the que is empty now we have visited every
+node level by level so this is
+
+343
+00:34:26,000 --> 00:34:31,000
+basically breadth-first search the tree
+version
+
+344
+00:34:31,000 --> 00:34:37,000
+which is like an algorithm that's accepted
+like you can use it on any kind
+
+345
+00:34:37,000 --> 00:34:44,000
+of tree whether it is binary tree turnary
+tree any kind of tree okay
+
+346
+00:34:44,000 --> 00:34:50,000
+now let's talk about uh representation of
+tree. Now how do we represent this
+
+347
+00:34:50,000 --> 00:34:55,000
+tree? Now I mean we have two
+representation link representation and
+
+348
+00:34:55,000 --> 00:34:59,000
+array based. And for the link
+representation we we have just spoke uh
+
+349
+00:34:59,000 --> 00:35:04,000
+we have just uh explained link
+representation basically what we're
+
+350
+00:35:04,000 --> 00:35:08,000
+going to do is we're going to use the node
+and the pointer structure. We're
+
+351
+00:35:08,000 --> 00:35:13,000
+going to use node as a nested class and
+the node basically consists of three
+
+352
+00:35:13,000 --> 00:35:19,000
+fields. the element field or the data
+field and uh pointer to the left that
+
+353
+00:35:19,000 --> 00:35:23,000
+will point to the left sub tree and
+pointer to the right that will point to
+
+354
+00:35:23,000 --> 00:35:28,000
+the right sub tree. So for example, if I'm
+going to represent this tree, it's
+
+355
+00:35:28,000 --> 00:35:35,000
+going to be this way. It's going to be 1 2
+3 4 five nodes and the left of each
+
+356
+00:35:35,000 --> 00:35:41,000
+internal node will point directly to a new
+sub tree. And for the external nodes
+
+357
+00:35:41,000 --> 00:35:47,000
+the left and the right are pointing to a
+null and the size is equivalent to five
+
+358
+00:35:47,000 --> 00:35:51,000
+and the root always point to the root
+node.
+
+359
+00:35:51,000 --> 00:35:57,000
+Now we also can represent the binary tree
+using an array.
+
+360
+00:35:57,000 --> 00:36:03,000
+I mean array is basically uh a linear
+structure.
+
+361
+00:36:03,000 --> 00:36:08,000
+A tree or a binary tree is hierarchical
+structure. But for the binary tree just
+
+362
+00:36:08,000 --> 00:36:14,000
+for the binary tree we can represent the
+binary tree using area. How's that? I
+
+363
+00:36:14,000 --> 00:36:20,000
+mean the basic idea is put the root
+element at index zero. Then use this
+
+364
+00:36:20,000 --> 00:36:28,000
+formula for any node at any index. Let's
+call it index k or i. The left should be
+
+365
+00:36:28,000 --> 00:36:36,000
+at index 2 * i + 1 and the right is at
+index 2 * i + 2.
+
+366
+00:36:37,000 --> 00:36:42,000
+This is if you want to know where is uh
+your left child at and where is your
+
+367
+00:36:42,000 --> 00:36:49,000
+right child at. So for example the node f
+is at location or at index 4. So if I
+
+368
+00:36:49,000 --> 00:36:56,000
+want to know the left of f the left of f
+is at location 2 * 4 8 + 1 9. So it
+
+369
+00:36:56,000 --> 00:37:03,000
+should be at location 9. and the right of
+f which is h it should be at location
+
+370
+00:37:03,000 --> 00:37:11,000
+2 * 4 + 2 okay which is 10 now if I am a
+child whether left child or right child
+
+371
+00:37:12,000 --> 00:37:20,000
+so as you can see the left and the right I
+mean usually the right is uh one plus
+
+372
+00:37:20,000 --> 00:37:24,000
+the left okay and we need formulas formula
+for the left and formula for the
+
+373
+00:37:24,000 --> 00:37:30,000
+right now if I am a child whether left
+child or right child. My parent is at
+
+374
+00:37:30,000 --> 00:37:37,000
+location I -1 / 2 and this is integer
+division. We're going to take the floor.
+
+375
+00:37:37,000 --> 00:37:44,000
+I mean the the result of the division is
+either an integer number or.5 number. So
+
+376
+00:37:44,000 --> 00:37:51,000
+always take the integer. For example, uh h
+as is at location 10. So the parent of
+
+377
+00:37:51,000 --> 00:37:59,000
+H should be at location 10 - 1 9 9 / 2
+4.5. So we're going to take four. Now 9
+
+378
+00:38:00,000 --> 00:38:06,000
+is at location uh sorry G G is at location
+9. Now the
+
+379
+00:38:06,000 --> 00:38:14,000
+parent of G is at location 9 - 1 8 / 24.
+So it should be at location four.
+
+380
+00:38:16,000 --> 00:38:24,000
+Now generally I mean uh implementing a
+binary tree using array representation
+
+381
+00:38:24,000 --> 00:38:29,000
+is something good because the array is
+simple uh easy to implement
+
+382
+00:38:29,000 --> 00:38:34,000
+but there are some restriction. If this
+binary tree happens to be a perfect
+
+383
+00:38:34,000 --> 00:38:41,000
+binary tree or a complete binary tree,
+then it's a good idea to represent this
+
+384
+00:38:41,000 --> 00:38:45,000
+binary tree using array representation
+because there will be no empty space at
+
+385
+00:38:45,000 --> 00:38:52,000
+all. But okay and as you can see here the
+binary
+
+386
+00:38:52,000 --> 00:38:57,000
+tree here is a perfect so there are no
+empty spaces at all and the binary tree
+
+387
+00:38:57,000 --> 00:39:03,000
+here is a complete. So there actually
+there are some empty spaces but the good
+
+388
+00:39:03,000 --> 00:39:08,000
+thing is that the null spaces or the empty
+spaces are contiguous and at the
+
+389
+00:39:08,000 --> 00:39:14,000
+very end so they will not affect the the
+array because array is filled left to
+
+390
+00:39:14,000 --> 00:39:21,000
+right. Okay. Now what if the array is not
+perfect or not complete? then in
+
+391
+00:39:21,000 --> 00:39:26,000
+this case we're going to uh be left with
+empty or null spaces and this is not
+
+392
+00:39:26,000 --> 00:39:32,000
+good for any area. So basically sequential
+representation or array
+
+393
+00:39:32,000 --> 00:39:40,000
+representation is good only if the tree is
+perfect or complete. If it is perfect
+
+394
+00:39:40,000 --> 00:39:44,000
+there will be no empty spaces at all. If
+it is complete there will be empty
+
+395
+00:39:44,000 --> 00:39:49,000
+spaces but the good thing is that the
+empty spaces are contiguous and at the
+
+396
+00:39:49,000 --> 00:39:55,000
+very end but if it is not perfect or
+complete then it's I mean the rare
+
+397
+00:39:55,000 --> 00:40:01,000
+representation will be left with a lot of
+null spaces and the worst thing is I
+
+398
+00:40:01,000 --> 00:40:08,000
+mean if the tree is screwed whether left
+or right sked there will be a waste of
+
+399
+00:40:08,000 --> 00:40:15,000
+spaces and the wasted spaces can grow in
+exponential manner.
+
+400
+00:40:15,000 --> 00:40:22,000
+So these are uh abstract data type for the
+binary tree. As we said earlier, if
+
+401
+00:40:22,000 --> 00:40:26,000
+I want to represent this binary tree using
+linkage representation. So
+
+402
+00:40:26,000 --> 00:40:32,000
+basically we need a node because the basic
+form or the basic element of the
+
+403
+00:40:32,000 --> 00:40:39,000
+tree is a node which is basically consist
+of data left and right and
+
+404
+00:40:39,000 --> 00:40:44,000
+initially the empty tree consists of a
+pointer called root that is initially
+
+405
+00:40:44,000 --> 00:40:52,000
+empty and then later if you want to insert
+a new node or uh as we insert a
+
+406
+00:40:53,000 --> 00:40:57,000
+nodes we're going to just basically create
+a new node and make the root
+
+407
+00:40:57,000 --> 00:41:04,000
+pointer point the left or the right point
+to this new node. Uh these are
+
+408
+00:41:04,000 --> 00:41:09,000
+examples. For example, if you want to
+count the height of the binary tree,
+
+409
+00:41:09,000 --> 00:41:14,000
+count how many leaves in the binary tree,
+search for element in the binary
+
+410
+00:41:14,000 --> 00:41:19,000
+tree. As you see, contains is basically
+search and in this manner we are using
+
+411
+00:41:19,000 --> 00:41:23,000
+postorder traversal. So we're looking for
+node arrow data. if it's equivalent
+
+412
+00:41:23,000 --> 00:41:29,000
+to value. If it is not then search the
+left and the right. Uh this is the in
+
+413
+00:41:29,000 --> 00:41:34,000
+order preorder postorder as we discussed
+earlier. If I want to add
+
+414
+00:41:34,000 --> 00:41:40,000
+elements uh and this is the uh preorder or
+level
+
+415
+00:41:40,000 --> 00:41:45,000
+order traversal which we have discussed
+also earlier which is basically what
+
+416
+00:41:45,000 --> 00:41:50,000
+it's going to do it's gonna uh use a Q
+data structure.
+
+417
+00:41:50,000 --> 00:41:56,000
+the Q is initially empty then it's going
+to uh insert the root element or the
+
+418
+00:41:56,000 --> 00:42:01,000
+root node to the que and it's basically
+going to repeat
+
+419
+00:42:01,000 --> 00:42:08,000
+these operations which is remove element
+from the queue and I mean all the time
+
+420
+00:42:08,000 --> 00:42:11,000
+if you want to remove any element from the
+queue it's going to be uh it's going
+
+421
+00:42:11,000 --> 00:42:19,000
+to remove the first element visit this
+element then go ahead and push all
+
+422
+00:42:20,000 --> 00:42:27,000
+uh the children of this node to the queue
+and when you push to the queue or
+
+423
+00:42:27,000 --> 00:42:33,000
+basically you perform enqueue it's going
+to add them to the end. I mean in this
+
+424
+00:42:33,000 --> 00:42:41,000
+specific uh I'm using the um the default Q
+which is uh used uh which is uh in the
+
+425
+00:42:42,000 --> 00:42:50,000
+standard uh template library of C++. I
+mean if we declare a Q uh push and pop
+
+426
+00:42:51,000 --> 00:42:55,000
+basically in the queue push will insert at
+the end and pop will remove from the
+
+427
+00:42:55,000 --> 00:43:01,000
+first. It's equivalent to enqueue and dequeue.
+Next we're going to uh start uh we're
+
+428
+00:43:01,000 --> 00:43:05,000
+going to talk about binary search tree. So
+um
+
+429
+00:43:05,000 --> 00:43:11,000
+I hope you enjoy this lecture. See you
+next time inshallah.

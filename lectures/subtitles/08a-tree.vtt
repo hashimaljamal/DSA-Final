@@ -1,0 +1,982 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:08.000
+Welcome back. CMP 305 data structure and
+algorithms. Today we're going to uh
+
+00:00:08.000 --> 00:00:15.000
+go over uh three which is in chapter four.
+
+00:00:15.000 --> 00:00:20.000
+So uh basically uh in this session we're
+going to go over some basic concepts and
+
+00:00:20.000 --> 00:00:25.000
+terminology and in the next session
+inshallah we're going to go through uh
+
+00:00:25.000 --> 00:00:29.000
+binary tree and tree traversal. So let's
+start
+
+00:00:29.000 --> 00:00:37.000
+now. So far we have uh discussed uh
+various types of uh abstra uh of data
+
+00:00:37.000 --> 00:00:42.000
+structure like um lists, vectors, array,
+stacks, cues
+
+00:00:42.000 --> 00:00:47.000
+and the common thing about these data type
+are that they are all linear
+
+00:00:47.000 --> 00:00:54.000
+structure which means that we can arrange
+the elements of this data
+
+00:00:54.000 --> 00:01:00.000
+structure in a row okay or in a or in a
+single line. Now in the next few
+
+00:01:00.000 --> 00:01:04.000
+chapters we're going to discuss different
+types of data structure where
+
+00:01:04.000 --> 00:01:11.000
+the elements are arranged in different
+form of lines. So they are either
+
+00:01:11.000 --> 00:01:17.000
+hierarchical structure like the tree or a
+random structure like in the graph. So
+
+00:01:17.000 --> 00:01:23.000
+in tree data structure or abstract data
+type basically it's going to be uh a
+
+00:01:23.000 --> 00:01:30.000
+hierarchical structure. Now uh at the
+beginning as I said before
+
+00:01:30.000 --> 00:01:35.000
+we're going to go through basic concepts
+and terminology or simply tree
+
+00:01:35.000 --> 00:01:39.000
+vocabulary. So let's start by the
+definition of the
+
+00:01:39.000 --> 00:01:47.000
+tree. Now tree basically is a connected
+graph with no cycles. Okay. Now it's a
+
+00:01:47.000 --> 00:01:50.000
+data structure. Basically it involves or
+it's a
+
+00:01:50.000 --> 00:01:58.000
+collection of nodes and these nodes are uh
+connected with edges and they are
+
+00:01:58.000 --> 00:02:04.000
+formed or organized in a hierarchical
+structure uh form
+
+00:02:04.000 --> 00:02:10.000
+where there is a root a special node
+called root node. And this root node is
+
+00:02:10.000 --> 00:02:17.000
+uh sitting at the peak of this tree and
+all the other nodes are originated from
+
+00:02:17.000 --> 00:02:23.000
+this root node or they are all descendant
+of this root node.
+
+00:02:23.000 --> 00:02:30.000
+So basically the tree is a connected graph
+with no cycles. A special node is
+
+00:02:30.000 --> 00:02:37.000
+called root node is sitting at the peak of
+this tree. And this is the node that
+
+00:02:37.000 --> 00:02:43.000
+all other nodes are originated from. And
+uh
+
+00:02:43.000 --> 00:02:49.000
+if the tree has n number of nodes then
+definitely the number of edges will be n
+
+00:02:49.000 --> 00:02:56.000
+minus one. So if we have a tree with 10
+nodes then the number of edges
+
+00:02:56.000 --> 00:03:03.000
+are directly 10 minus one which is nine. I
+mean you can never have a tree with
+
+00:03:03.000 --> 00:03:11.000
+nodes and n edges. The edges should be
+always one less than
+
+00:03:11.000 --> 00:03:17.000
+the the number of nodes. Any addition of
+any new edge in the tree will directly
+
+00:03:17.000 --> 00:03:23.000
+create a cycle. And when a cycle is
+created then this structure is no longer
+
+00:03:23.000 --> 00:03:28.000
+a tree. You can call it anything but a
+tree. Okay.
+
+00:03:28.000 --> 00:03:34.000
+Now uh as I said we're going to go through
+the basic concepts vocabulary of
+
+00:03:34.000 --> 00:03:39.000
+the tree. So as I said earlier there is a
+special node which is called the root
+
+00:03:39.000 --> 00:03:45.000
+node and each tree has only one root node
+where every tree must have this
+
+00:03:45.000 --> 00:03:52.000
+root node and basically it's the origin of
+this uh data structure. It's like all
+
+00:03:52.000 --> 00:03:58.000
+the other nodes are descendant of this
+root node. As we say here uh if you see
+
+00:03:58.000 --> 00:04:03.000
+if you take a look at this picture or this
+tree a is considered the root node.
+
+00:04:03.000 --> 00:04:07.000
+Okay. Now any tree in in general in any
+tree
+
+00:04:07.000 --> 00:04:15.000
+any node can be either a parent or a
+child. Okay. Now a child node is a node
+
+00:04:16.000 --> 00:04:22.000
+which is descendant from any other node.
+So if you look at B, B
+
+00:04:22.000 --> 00:04:30.000
+is considered child. It's a child of A. C
+is a child of A as well. E is a child
+
+00:04:30.000 --> 00:04:37.000
+of B. F is a child of B as well. Now we
+have like two concepts. We have
+
+00:04:37.000 --> 00:04:42.000
+parent and child. I mean the relationship
+between any nodes or
+
+00:04:42.000 --> 00:04:48.000
+between the nodes in the tree are parent
+and children. Okay. Now originally
+
+00:04:48.000 --> 00:04:55.000
+parent are the node which is a predecessor
+of u of
+
+00:04:55.000 --> 00:05:01.000
+any node and the child are considered the
+successor. So any node in the tree
+
+00:05:01.000 --> 00:05:09.000
+can play two roles. Okay. It can be uh
+parent only like the root. The root can
+
+00:05:09.000 --> 00:05:14.000
+always be parent only because it does not
+have any parent the root node
+
+00:05:14.000 --> 00:05:18.000
+because all other nodes are originated or
+descendant from this node. So A does
+
+00:05:18.000 --> 00:05:26.000
+not have uh a parent and uh it can be uh a
+child. Any node can be a child node.
+
+00:05:27.000 --> 00:05:35.000
+For example, B is a child for A. G is a
+child for C. E is a child for G. J is a
+
+00:05:35.000 --> 00:05:42.000
+child of uh E. Or the note can be a child
+uh sorry uh
+
+00:05:42.000 --> 00:05:49.000
+or the note can be a parent. So B is a
+parent of E. Uh B is a parent of F as
+
+00:05:49.000 --> 00:05:55.000
+well. A is a parent of C. Okay. And
+sometimes you can find nodes that does
+
+00:05:55.000 --> 00:06:02.000
+not have children. they are only child
+nodes. So the bottom line is that in the
+
+00:06:02.000 --> 00:06:10.000
+tree we have nodes that acts as a parent
+and nodes that acts as a children. Okay.
+
+00:06:11.000 --> 00:06:18.000
+And nodes that can act both parent and uh
+child at the same time. So as you if
+
+00:06:18.000 --> 00:06:25.000
+you look at B is a parent of D, E and F
+and at the same time it's child of A.
+
+00:06:25.000 --> 00:06:30.000
+And this is how the hierarchical structure
+of the tree comes from like
+
+00:06:30.000 --> 00:06:36.000
+the relationship between the nodes in the
+tree are parent child relationship.
+
+00:06:36.000 --> 00:06:43.000
+Now we have special nodes that can only be
+parent. They can never be a children
+
+00:06:43.000 --> 00:06:48.000
+which is one node which is the root node.
+Okay? It does not have any parents
+
+00:06:48.000 --> 00:06:54.000
+because it's the it's like every other
+nodes in the tree are originated from A.
+
+00:06:54.000 --> 00:07:02.000
+So definitely it cannot have any parent
+and there are some nodes in the tree
+
+00:07:02.000 --> 00:07:09.000
+they do not have children they act o only
+as a ch child for example d
+
+00:07:09.000 --> 00:07:14.000
+it's only a child okay it's it does not
+have uh so it's it's cannot act as a
+
+00:07:14.000 --> 00:07:21.000
+parent so the note can be either parent
+only or child only or it sometimes can
+
+00:07:21.000 --> 00:07:28.000
+play both parts can be parent and child at
+the same time. Okay.
+
+00:07:28.000 --> 00:07:33.000
+Now, uh this is we I mean we talked about
+that like if you if you take a
+
+00:07:33.000 --> 00:07:39.000
+look at B, B is a parent of E, C is a
+parent of G, A is a parent of B and C
+
+00:07:39.000 --> 00:07:47.000
+and like the parent nodes are not which is
+predecessor of any other node. Okay.
+
+00:07:48.000 --> 00:07:54.000
+Now the leaf nodes are the nodes that does
+not have any children. Okay.
+
+00:07:54.000 --> 00:08:01.000
+Like D, I J, F, K, H in this tree, they do
+not have any ch they does not have
+
+00:08:01.000 --> 00:08:05.000
+any each one of them does not have any uh
+children. So they are considered
+
+00:08:05.000 --> 00:08:13.000
+leaf. We can call them leaves, terminal or
+or sometimes external nodes. Yeah.
+
+00:08:13.000 --> 00:08:20.000
+Now the siblings are the nodes that
+belongs to one parent. For example, B
+
+00:08:20.000 --> 00:08:26.000
+and C are siblings because they have one
+common parent A. D, E, and F, they are
+
+00:08:26.000 --> 00:08:31.000
+siblings because they have one common
+parent B.
+
+00:08:31.000 --> 00:08:38.000
+Now, the degree of just a second. Uh
+
+00:08:38.000 --> 00:08:42.000
+yeah, so we talked about leaf nodes, uh
+
+00:08:42.000 --> 00:08:47.000
+siblings, degree. Now before talking about
+the degree I
+
+00:08:47.000 --> 00:08:55.000
+want to talk about uh other concept which
+is internal and
+
+00:08:55.000 --> 00:09:01.000
+external nodes. Okay. So tree terminology
+we have root,
+
+00:09:01.000 --> 00:09:09.000
+child, parent, leaf. Uh now before going
+uh further we have
+
+00:09:10.000 --> 00:09:16.000
+something or we have external nodes and
+internal nodes. Okay. Now if you look at
+
+00:09:16.000 --> 00:09:22.000
+if you take a look at any tree the tree is
+divided into two types of nodes
+
+00:09:22.000 --> 00:09:29.000
+external and internal. The internal nodes
+are all the nodes in the tree that
+
+00:09:29.000 --> 00:09:35.000
+can act as a parent. They have children.
+So they called internal nodes including
+
+00:09:35.000 --> 00:09:41.000
+the root. So the root is an internal node.
+So any node that can act as a
+
+00:09:41.000 --> 00:09:47.000
+parent is called internal. Now the
+external nodes
+
+00:09:47.000 --> 00:09:54.000
+are the nodes that are the leaf nodes.
+Okay, the nodes that cannot act as a
+
+00:09:54.000 --> 00:10:00.000
+parent. They can only act as a child
+nodes. So as if you look at this tree,
+
+00:10:00.000 --> 00:10:05.000
+the leaf nodes are also called terminal
+nodes or they
+
+00:10:05.000 --> 00:10:11.000
+called external nodes because they are at
+the very end of this tree. They are
+
+00:10:11.000 --> 00:10:17.000
+external. They are leaves. They are
+terminal. D I J F K H they are leaf
+
+00:10:17.000 --> 00:10:22.000
+nodes they cannot act as a parent okay so
+they
+
+00:10:22.000 --> 00:10:28.000
+are external nodes so in general the tree
+have internal nodes and external
+
+00:10:28.000 --> 00:10:33.000
+nodes I mean how do you discriminate
+between internal and externals like
+
+00:10:33.000 --> 00:10:38.000
+external nodes are the leaf nodes the
+nodes that does not have any children
+
+00:10:38.000 --> 00:10:43.000
+any other node that is not leaf is
+considered internal node including
+
+00:10:43.000 --> 00:10:48.000
+including the root. Okay. Now let's go to
+the degree and the
+
+00:10:48.000 --> 00:10:53.000
+degree in the tree. The degree of a node
+in the tree is different from the
+
+00:10:53.000 --> 00:10:58.000
+definition of the degree of the node in
+the graph. Now the degree of a node in
+
+00:10:58.000 --> 00:11:04.000
+the tree is basically the number of its
+children. So the degree of A is two. The
+
+00:11:04.000 --> 00:11:12.000
+degree of C is two. The degree of G is
+one. The degree of H is zero. And
+
+00:11:12.000 --> 00:11:17.000
+usually the leaf nodes they have degree
+that is equal to zero. Now the degree of
+
+00:11:17.000 --> 00:11:24.000
+the tree in general is the highest degree
+of a node among all the nodes in
+
+00:11:24.000 --> 00:11:29.000
+the tree. So if you take a look at this
+tree, the highest degree is the degree
+
+00:11:29.000 --> 00:11:34.000
+of P which is three. So this tree is
+considered turnary tree which means that
+
+00:11:34.000 --> 00:11:42.000
+the degree of the tree is three. Now for
+the levels I mean the levels are
+
+00:11:43.000 --> 00:11:47.000
+uh implicitly comes from the hierarchical
+definition of the tree.
+
+00:11:47.000 --> 00:11:53.000
+Okay. Now starting from the root which
+sits at the beak of the tree. The root
+
+00:11:53.000 --> 00:11:58.000
+sits at level zero. Then the children of
+the roots are at level one. Then the
+
+00:11:58.000 --> 00:12:04.000
+children of the children of the roots are
+at level two and so on. So this is
+
+00:12:04.000 --> 00:12:10.000
+how the tree have its hierarchical
+structure. So there is uh I mean how can
+
+00:12:10.000 --> 00:12:17.000
+you discriminate or find the level of any
+node? You just need to know which
+
+00:12:17.000 --> 00:12:21.000
+node is considered the root node. If you
+know the node that is considered the
+
+00:12:21.000 --> 00:12:27.000
+root node then you can draw the tree and
+you can figure out the level of each
+
+00:12:27.000 --> 00:12:33.000
+node because the root node sit at sits at
+level zero. And from this root node
+
+00:12:33.000 --> 00:12:38.000
+you can know the levels of all the other
+nodes.
+
+00:12:38.000 --> 00:12:46.000
+Now uh for the bath bath is uh it's a like
+um it's a known term which means
+
+00:12:47.000 --> 00:12:53.000
+the sequence of nodes from the starting or
+
+00:12:53.000 --> 00:12:58.000
+from the source to destination. So the
+path between any two nodes is basically
+
+00:12:58.000 --> 00:13:02.000
+a sequence of nodes from the starting
+point of this path until the ending
+
+00:13:02.000 --> 00:13:09.000
+point of this path. Okay. So for example
+uh the path between A and J is the
+
+00:13:09.000 --> 00:13:17.000
+sequence of node A B E J. Okay. Now
+usually in the tree the bath is either
+
+00:13:17.000 --> 00:13:24.000
+from a node going up to the uh toward the
+root or starting from the root and
+
+00:13:24.000 --> 00:13:31.000
+going down toward any other node. Okay.
+Now the path length is basically the
+
+00:13:31.000 --> 00:13:37.000
+number of edges in this path. And there is
+like a
+
+00:13:37.000 --> 00:13:44.000
+a known fact that if then the bath has
+nodes then the bath length is always n
+
+00:13:44.000 --> 00:13:50.000
+minus one. Now the height okay now we need
+to
+
+00:13:50.000 --> 00:13:55.000
+understand the idea of path because the
+height and the depth of any node or in
+
+00:13:55.000 --> 00:14:00.000
+any tree is basically depends on our
+understanding of the path and the bath
+
+00:14:00.000 --> 00:14:07.000
+length. Now we have two terms height and
+depth. Now height is a property that can
+
+00:14:07.000 --> 00:14:12.000
+be connected to the tree in general or can
+be connected to a certain node in
+
+00:14:12.000 --> 00:14:17.000
+the tree. Now let's start with the height
+of a certain node. The height of
+
+00:14:17.000 --> 00:14:24.000
+the certain node is the longest path and
+by the long I mean by the path okay or
+
+00:14:24.000 --> 00:14:30.000
+the the path length is basically the
+number of edges. It's the longest path
+
+00:14:30.000 --> 00:14:38.000
+from this node to leaf. Okay. Now,
+
+00:14:38.000 --> 00:14:43.000
+for example, let's say that I want to know
+the the height of B. So, inorder
+
+00:14:43.000 --> 00:14:49.000
+to know the height of B, I'm going to take
+the longest path from B to any leaf
+
+00:14:49.000 --> 00:14:54.000
+that belongs to B. So, I can go to D. D is
+considered a leaf. F is considered a
+
+00:14:54.000 --> 00:15:01.000
+leaf. I is considered a leaf. and J is
+considered a leaf if I start from B. But
+
+00:15:01.000 --> 00:15:06.000
+I'm not interested in any path. I'm
+interested in the longest path. So the
+
+00:15:06.000 --> 00:15:14.000
+height of B is going to be two which is
+from B E I or B E and G. Okay, one of
+
+00:15:15.000 --> 00:15:22.000
+them because the the height of any of any
+node is the length of the longest
+
+00:15:22.000 --> 00:15:29.000
+path starting from this node down to any
+leaf.
+
+00:15:29.000 --> 00:15:36.000
+Now let's say that I want the height of C.
+Now the height of C, I can go from C
+
+00:15:36.000 --> 00:15:42.000
+toward K or from C toward H. But I'm
+interested in the longest path. So I'm
+
+00:15:42.000 --> 00:15:47.000
+going to take from C toward K and the long
+the length of this path is equal to
+
+00:15:47.000 --> 00:15:52.000
+two. So the height of C is equal to two.
+Now what about the height of the root?
+
+00:15:52.000 --> 00:15:57.000
+It's the same declaration. It's the length
+of the longest path starting from
+
+00:15:57.000 --> 00:16:01.000
+the root down to its
+
+00:16:01.000 --> 00:16:07.000
+uh any leaf. Okay. But I am interested in
+the longest path. So the longest path
+
+00:16:07.000 --> 00:16:15.000
+starting from A to any of its leaves is
+basically three. Okay. Now the height of
+
+00:16:15.000 --> 00:16:20.000
+the tree in general is basically
+equivalent to the height of the root.
+
+00:16:20.000 --> 00:16:27.000
+And if you can if you I mean focus you can
+see that if I'm trying to find the
+
+00:16:27.000 --> 00:16:35.000
+levels so the level of A is zero. The
+level of C is uh one. the level of uh
+
+00:16:35.000 --> 00:16:43.000
+and as well as B. The level of H I J uh
+sorry H
+
+00:16:44.000 --> 00:16:52.000
+G F E D is two and the level of the last
+nodes the leaf nodes K
+
+00:16:52.000 --> 00:16:58.000
+uh J I is three and there is a connection
+between the height of the
+
+00:16:58.000 --> 00:17:04.000
+tree and the last the number of the last
+level that any tree can reach they are
+
+00:17:04.000 --> 00:17:11.000
+equivalent. Okay. So basically the height
+of the tree is the length of the
+
+00:17:11.000 --> 00:17:18.000
+maximum length. Okay. Or the maximum bath
+or the longest bath starting from
+
+00:17:18.000 --> 00:17:25.000
+the root down to any of its leaves. Or
+simply I can go ahead and find the last
+
+00:17:25.000 --> 00:17:31.000
+level that this tree can reach and it's
+basically also equivalent to the height.
+
+00:17:31.000 --> 00:17:36.000
+Now the height of the leaf nodes are
+always zero because according to the
+
+00:17:36.000 --> 00:17:42.000
+definition the starting from a leaf node
+
+00:17:42.000 --> 00:17:46.000
+moving down until another leaf I mean the
+leaf node does not have children. So
+
+00:17:46.000 --> 00:17:51.000
+the height of all the leaf nodes are zero.
+
+00:17:51.000 --> 00:17:57.000
+Now let's go to another concept which is
+the depth. So, as we said, the height of
+
+00:17:57.000 --> 00:18:03.000
+any node is that you're going to start
+from this node and move down to any
+
+00:18:03.000 --> 00:18:07.000
+leaves. But I'm not going to take any
+leaf. I'm going to take the path that
+
+00:18:07.000 --> 00:18:13.000
+takes me to the I mean I'm going to take
+the longest path. Okay. Now, in the
+
+00:18:13.000 --> 00:18:19.000
+depth, the depth of also is a bulb that is
+that can be connected to either a
+
+00:18:19.000 --> 00:18:25.000
+node or the tree in general. Let's start
+with the depth of a node. Now the depth
+
+00:18:25.000 --> 00:18:32.000
+of a node is the path length which is
+basically the number of edges from this
+
+00:18:32.000 --> 00:18:38.000
+node up to the root. Okay? Or from the
+root down to this node.
+
+00:18:38.000 --> 00:18:44.000
+Now here I'm not going to take like
+longest or shortest because the path
+
+00:18:44.000 --> 00:18:50.000
+length from this node up to the root or
+from the root down to this node is
+
+00:18:50.000 --> 00:18:58.000
+always unique path. I mean the path from E
+toward the root is E B A. There is no
+
+00:18:59.000 --> 00:19:05.000
+other path. So the length of this path is
+two. Now the path
+
+00:19:05.000 --> 00:19:13.000
+from K up to the root or from A which is
+the root down to K is the same A C G K.
+
+00:19:17.000 --> 00:19:22.000
+Okay. So that's why we're not going to
+take in the depth maximum or min
+
+00:19:22.000 --> 00:19:30.000
+minimum. We're going to start from this
+node go up to the root. Okay. And find
+
+00:19:30.000 --> 00:19:35.000
+the length of this path. So it's the path
+length from this node up to the
+
+00:19:35.000 --> 00:19:40.000
+root. Okay? Or from the root uh down to
+this node.
+
+00:19:40.000 --> 00:19:48.000
+So the depth of f is two because like if
+we start from f f b a. So the depth of f
+
+00:19:49.000 --> 00:19:56.000
+is two. Now also there's a connection
+between the depth of any node and the
+
+00:19:56.000 --> 00:20:03.000
+level where this node lies at. I mean h
+lies at level two and the depth of h is
+
+00:20:03.000 --> 00:20:11.000
+two. K lies at level three and the depth
+of k is three. Okay.
+
+00:20:11.000 --> 00:20:17.000
+So the depth is basically equivalent to
+the level. Now let's talk about the
+
+00:20:17.000 --> 00:20:23.000
+depth of the roots. I mean the depth of
+any node as we said from definition it's
+
+00:20:23.000 --> 00:20:28.000
+the path length from this node to the
+root. Now the bath length for the the
+
+00:20:28.000 --> 00:20:33.000
+root to itself is zero. So the depth of
+the root is zero. Now what about the
+
+00:20:33.000 --> 00:20:39.000
+depth of the tree in general? The depth of
+the tree in general
+
+00:20:39.000 --> 00:20:47.000
+is the longest path from the root to any
+leaf which is basically it remind us of
+
+00:20:47.000 --> 00:20:53.000
+the definition of the depth of I mean the
+height of the root which is also
+
+00:20:53.000 --> 00:20:59.000
+equivalent to the height of the tree. So
+basically the height of the tree is
+
+00:20:59.000 --> 00:21:04.000
+equivalent to the height of the root and
+it's also equivalent to the depth of the
+
+00:21:04.000 --> 00:21:11.000
+tree in general. Okay. Now what is the
+depth of any leaf? It depends on the bat
+
+00:21:11.000 --> 00:21:16.000
+length from this leaf up to the root. But
+the depth of the root is zero. The
+
+00:21:16.000 --> 00:21:20.000
+depth of the tree is equivalent to the
+height of the tree which is equivalent
+
+00:21:20.000 --> 00:21:27.000
+to the height of the root which is
+equivalent to the last level. any uh
+
+00:21:27.000 --> 00:21:34.000
+uh this tree can reach. Yeah. Now there is
+another concept which is
+
+00:21:34.000 --> 00:21:40.000
+called sub tree. Now sub tree of a tree is
+that you take a whole branch of this
+
+00:21:40.000 --> 00:21:46.000
+tree. So for example the sub tree rooted
+at I mean you should you must provide me
+
+00:21:46.000 --> 00:21:51.000
+with the root the new root. So sub tree
+rooted at B is basically as if that you
+
+00:21:51.000 --> 00:21:57.000
+are taking the whole branch starting from
+B and and taking all descendant of
+
+00:21:57.000 --> 00:22:04.000
+B. So it's B with its children and
+grandchildren and grandchildren and so
+
+00:22:04.000 --> 00:22:11.000
+on. Now sub tree rooted at C is basically
+C and its children G and H and
+
+00:22:11.000 --> 00:22:17.000
+grandchildren and so on. sub tree rooted
+at E is basically you're going to take
+
+00:22:17.000 --> 00:22:23.000
+the whole tree. You're going to start from
+this root and take everything that
+
+00:22:23.000 --> 00:22:27.000
+is descendant from this root. So sub tree
+rooted at E, you're going to take
+
+00:22:27.000 --> 00:22:34.000
+this root E and everything below E. Now
+sub tree rooted at A, it's basically the
+
+00:22:34.000 --> 00:22:39.000
+whole tree. Now we have also two terms
+descendant
+
+00:22:39.000 --> 00:22:44.000
+and ancestors. Now the ancestors
+
+00:22:44.000 --> 00:22:52.000
+okay it's like the eldest okay the
+ancestors of any node is basically the
+
+00:22:52.000 --> 00:22:57.000
+parent and the grandparents and the
+grandparents until you reach the
+
+00:22:57.000 --> 00:23:04.000
+original. Okay. Or simply they are the
+nodes that you are going to face if you
+
+00:23:04.000 --> 00:23:11.000
+start from any node and move through the p
+the path up to the root. Like for
+
+00:23:11.000 --> 00:23:16.000
+example, so the ancestor of a node is any
+node in the path from that node to
+
+00:23:16.000 --> 00:23:23.000
+the root. For example, I'm looking for the
+ancestors of K. So the ancestors of
+
+00:23:23.000 --> 00:23:31.000
+K if I start at K they are G C A. So I'm
+going to take all the nodes
+
+00:23:31.000 --> 00:23:39.000
+in the way or that are in my way in my
+path up to uh the root like the ancestor
+
+00:23:40.000 --> 00:23:48.000
+of E are basically B and A. So I'm going
+to take the bath from E up to the root
+
+00:23:48.000 --> 00:23:53.000
+and I'm going to mention all the notes
+that are facing me
+
+00:23:53.000 --> 00:23:58.000
+or the uh any notes that are in the bath
+through this journey. So these are the
+
+00:23:58.000 --> 00:24:03.000
+ancestors. Now the descendants
+
+00:24:03.000 --> 00:24:09.000
+are the opposite of the ancestors. The
+descendant of the node are all the nodes
+
+00:24:09.000 --> 00:24:14.000
+in the sub tree rooted at this node. For
+example, I want the descendant of B. The
+
+00:24:14.000 --> 00:24:19.000
+descendant of B like imagine that you are
+taking this sub tree rooted at B. So
+
+00:24:19.000 --> 00:24:23.000
+the descendant of B are uh
+
+00:24:23.000 --> 00:24:30.000
+the children, the grandchildren, the
+grandchildren and so on.
+
+00:24:30.000 --> 00:24:35.000
+Um just a second. So I mentioned that the
+ancestor are the parent and the
+
+00:24:35.000 --> 00:24:40.000
+grandparents and the grandparents and so
+on. Now the opposite the descendants are
+
+00:24:40.000 --> 00:24:44.000
+the children and the children of these
+children and the children of these
+
+00:24:44.000 --> 00:24:52.000
+children and so on. So the descendant of B
+are D, E, F, I and J. The descendant
+
+00:24:52.000 --> 00:24:57.000
+of C are all the basically all the notes
+in
+
+00:24:57.000 --> 00:25:05.000
+the sub tree rooted at C and they are G, H
+and K. Descendant of E are I and J.
+
+00:25:07.000 --> 00:25:13.000
+Now forest is another term which is
+basically a set of disjoint tree like if
+
+00:25:13.000 --> 00:25:20.000
+you have three four five set of trees each
+one that has its own root and they
+
+00:25:20.000 --> 00:25:25.000
+are all belong to one data structure. So
+we call this a forest.
+
+00:25:25.000 --> 00:25:31.000
+Now this is it for uh the basic terms or
+the basic vocabulary of the tree in
+
+00:25:31.000 --> 00:25:37.000
+general. Next we're going to start talking
+about binary tree.

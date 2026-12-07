@@ -1,0 +1,1810 @@
+WEBVTT
+
+00:00:03.000 --> 00:00:06.000
+Welcome back data structure and
+algorithms.
+
+00:00:06.000 --> 00:00:13.000
+Uh my name is Dr. Ameera Jaradat and today we're
+going to uh continue our um discussion
+
+00:00:13.000 --> 00:00:20.000
+on uh an analysis of algorithms. So this
+is part two of this lecture.
+
+00:00:20.000 --> 00:00:27.000
+So last time we uh we explained
+algorithms, the meaning of algorithms,
+
+00:00:27.000 --> 00:00:33.000
+algorithm uh design and analysis. We
+mentioned some major uh algorithm design
+
+00:00:33.000 --> 00:00:38.000
+techniques and the major factors that
+affects the
+
+00:00:38.000 --> 00:00:43.000
+algorithm design which uh is correctness
+and efficiency. And when it comes to
+
+00:00:43.000 --> 00:00:49.000
+efficiency, we have two important uh
+issues. It's the space and the
+
+00:00:49.000 --> 00:00:56.000
+complexity and both space and complexity
+we need to consider both
+
+00:00:56.000 --> 00:01:01.000
+because they represent the basic computing
+resources in any computer
+
+00:01:01.000 --> 00:01:07.000
+system and inorder to perform analysis on
+a certain uh on a certain computer
+
+00:01:07.000 --> 00:01:13.000
+algorithm. So we are not going to do um
+we're not going to measure the exact
+
+00:01:13.000 --> 00:01:20.000
+running time in seconds. Instead we uh I
+mean because
+
+00:01:20.000 --> 00:01:28.000
+the algorithm analysis is independent of
+the computer hardware or architecture or
+
+00:01:28.000 --> 00:01:33.000
+configuration. So what we're going to do
+is we're going
+
+00:01:33.000 --> 00:01:41.000
+to depend on the growth rate. Okay. Now
+how are we going to do that?
+
+00:01:41.000 --> 00:01:45.000
+We're going to count the number of
+operations whether it is assignment,
+
+00:01:45.000 --> 00:01:50.000
+comparison, arithmetic. We're going to
+count the total number of operations
+
+00:01:50.000 --> 00:01:57.000
+that is performed by this algorithm. Then
+express that count as a function of
+
+00:01:57.000 --> 00:02:05.000
+input size which is n. So we're going to
+have this function. Let's say f of n is
+
+00:02:05.000 --> 00:02:13.000
+equal to n + 5. So n is the al the input
+size and f of n here it represents the
+
+00:02:14.000 --> 00:02:20.000
+total number of operations and actually it
+represents the time
+
+00:02:20.000 --> 00:02:25.000
+for this algorithm. Then what we're going
+to do is we're going to measure
+
+00:02:25.000 --> 00:02:31.000
+the order of growth of this function using
+the asymptotic notation. And
+
+00:02:31.000 --> 00:02:37.000
+usually we're going to use big notation.
+Why are we going to use asymptotic
+
+00:02:37.000 --> 00:02:43.000
+analysis? Because after finding this
+function, we are interested in the
+
+00:02:43.000 --> 00:02:48.000
+growth rate of this function. We are
+interested in the scalability of this
+
+00:02:48.000 --> 00:02:55.000
+function. Meaning we need to know how does
+this function grow as the input
+
+00:02:55.000 --> 00:03:02.000
+size grows and goes to toward infinity.
+And this is the basic idea of algorithm
+
+00:03:02.000 --> 00:03:08.000
+or complexity analysis. Now during
+analyzing any certain
+
+00:03:08.000 --> 00:03:14.000
+algorithms uh some algorithms have best
+case, worst case and average cases case
+
+00:03:14.000 --> 00:03:20.000
+case like for example when uh discussing
+the complexity anal analysis of linear
+
+00:03:20.000 --> 00:03:27.000
+search. Linear search which basically
+linear search is we're going to uh input
+
+00:03:27.000 --> 00:03:34.000
+is a list and target element x. Linear
+search it involves like starting from
+
+00:03:34.000 --> 00:03:38.000
+the first element or the the element at
+the first index until the last element.
+
+00:03:38.000 --> 00:03:42.000
+We're going to do a loop. Each time in
+this loop, we're
+
+00:03:42.000 --> 00:03:47.000
+going to compare if there is a match
+between the target element and the
+
+00:03:47.000 --> 00:03:53.000
+element of the array. And as soon that
+match as soon as a match is found, we're
+
+00:03:53.000 --> 00:03:57.000
+going to go out and say that item is
+found. Other than that, we're going to
+
+00:03:57.000 --> 00:04:02.000
+go until the end of the list and then
+declare that item is not found. Now,
+
+00:04:02.000 --> 00:04:10.000
+linear search we have best case is when I
+mean it happens that the target
+
+00:04:11.000 --> 00:04:17.000
+element or the key element happens to be
+exist at the very beginning of the list.
+
+00:04:17.000 --> 00:04:23.000
+So, this is considered a best uh case
+because we're not going to do loop.
+
+00:04:23.000 --> 00:04:28.000
+We're not going to continue it the
+iteration. Okay, we're gonna find it at
+
+00:04:28.000 --> 00:04:33.000
+the very beginning and will cost big O of
+one because it will cost one
+
+00:04:33.000 --> 00:04:39.000
+comparison. Now the worst case is when we
+iterate through all over the array
+
+00:04:39.000 --> 00:04:45.000
+and finally find that the item is not
+found. In this case the complexity will
+
+00:04:45.000 --> 00:04:52.000
+be the number of iterations which is n and
+the order of uh this function is a
+
+00:04:52.000 --> 00:04:59.000
+linear. So sometimes I mean we have a it's
+going to be like some algorithms
+
+00:04:59.000 --> 00:05:03.000
+does not have best case, worst case,
+average case and some algorithms might
+
+00:05:03.000 --> 00:05:09.000
+have best case and worst case. Okay. Now
+we have asymptotic notation. During the
+
+00:05:09.000 --> 00:05:15.000
+asymptotic I mean when we perform asymptotic
+analysis we sometimes use asymptotic
+
+00:05:15.000 --> 00:05:20.000
+notations. They are basically the big or
+notation the big omega and the big
+
+00:05:20.000 --> 00:05:24.000
+theta. But usually we are interested in
+the big omega notation which represents
+
+00:05:24.000 --> 00:05:28.000
+the the upper bound of this algorithm
+meaning the worst case of this
+
+00:05:28.000 --> 00:05:35.000
+algorithm. Okay big omega it represents
+the lower bound which is basically the
+
+00:05:35.000 --> 00:05:43.000
+base case the best case. So we are
+interested in the worst case and big
+
+00:05:43.000 --> 00:05:49.000
+theta which is the tight bound it's like
+it gives you the order the
+
+00:05:49.000 --> 00:05:54.000
+order exactly with tighter bound and we
+can use that especially with the
+
+00:05:54.000 --> 00:05:59.000
+algorithms that does not have best case or
+worst case or average case all cases
+
+00:05:59.000 --> 00:06:04.000
+are identical. Okay. Now
+
+00:06:04.000 --> 00:06:09.000
+usually when we uh evaluate the efficiency
+of a certain algorithm as we
+
+00:06:09.000 --> 00:06:16.000
+said earlier we end up with a function.
+Now this function represent the count
+
+00:06:16.000 --> 00:06:23.000
+of the operations that this algorithm
+perform and it's going to be a function
+
+00:06:23.000 --> 00:06:29.000
+of input size. Now we are not interested
+in the exact function. We are interested
+
+00:06:29.000 --> 00:06:36.000
+in the growth rate of this function. So
+for example, if I have 19 n cub + 17 n²
+
+00:06:36.000 --> 00:06:44.000
++ 3 n what uh the growth rate of this
+function is big o of n cube. Why is
+
+00:06:44.000 --> 00:06:51.000
+that? Because the leading term is 19 n cq
+and usually we ignore or we lose the
+
+00:06:51.000 --> 00:06:56.000
+constant which leaves us with big o of n
+cube.
+
+00:06:56.000 --> 00:07:01.000
+Now basically usually when we calculate or
+find the efficiency or the growth
+
+00:07:01.000 --> 00:07:07.000
+rate of the algorithm we end up with one
+of these seven main functions. I mean if
+
+00:07:07.000 --> 00:07:13.000
+you study advanced algorithm these
+functions can be can be expanded
+
+00:07:13.000 --> 00:07:16.000
+but so far we're we're going to
+concentrate on this these seven main
+
+00:07:16.000 --> 00:07:23.000
+functions which are the uh constant
+logarithmic linear
+
+00:07:23.000 --> 00:07:30.000
+linear logarithmic polynomial which I mean
+polynomial usually represented by n to the
+
+00:07:30.000 --> 00:07:37.000
+power b now n represents the input size
+and b is a constant greater than what
+
+00:07:37.000 --> 00:07:45.000
+like the square or quadratic the cubic
+then b will grow like uh b might be
+
+00:07:46.000 --> 00:07:51.000
+equal to then it's square when b is equal
+to 3 then the function is cubic
+
+00:07:51.000 --> 00:07:58.000
+then b equal 4 5 6 until we reach the
+point where
+
+00:07:58.000 --> 00:08:04.000
+we reach the I mean this is the word of
+polynomial then comes the exponential the
+
+00:08:04.000 --> 00:08:12.000
+exponential is represented by b to the
+power n. Now as you can see n here which
+
+00:08:12.000 --> 00:08:18.000
+is the input size is the exponent and b is
+a constant greater than one. Now as
+
+00:08:18.000 --> 00:08:23.000
+soon as we reach the word of exponential
+okay which will be followed by the
+
+00:08:23.000 --> 00:08:29.000
+factorial which is n factorial. This I
+mean these functions represent the
+
+00:08:29.000 --> 00:08:34.000
+highest growth rate of any function. So
+they are ordered from the lowest growth
+
+00:08:34.000 --> 00:08:40.000
+rate until the highest growth rate. Why do
+we need to study the growth rate of
+
+00:08:40.000 --> 00:08:44.000
+these functions or what is the
+relationship between the function growth
+
+00:08:44.000 --> 00:08:49.000
+rate and the complexity or the efficiency
+of the algorithm
+
+00:08:49.000 --> 00:08:56.000
+as I mean when the algorithm have has a
+low growth rate like the logarithmic the
+
+00:08:56.000 --> 00:09:02.000
+logarithmic function grow this way if you
+can see this green line. Okay, this
+
+00:09:02.000 --> 00:09:09.000
+is how the logarithmic function grows.
+Okay, it grows very slowly. Then this
+
+00:09:09.000 --> 00:09:14.000
+algorithm, the algorithm that works in the
+order of local n we consider it very
+
+00:09:14.000 --> 00:09:19.000
+efficient algorithm. Why do we consider it
+very efficient algorithm? Because the
+
+00:09:19.000 --> 00:09:24.000
+growth rate of the function that express
+
+00:09:24.000 --> 00:09:30.000
+the complexity of this algorithm is
+logarithmic and it's very low. And this
+
+00:09:30.000 --> 00:09:38.000
+function if you remember this function is
+represents the time and we uh I mean
+
+00:09:39.000 --> 00:09:44.000
+inorder to consider this algorithm to be
+an efficient algorithm it must uh
+
+00:09:44.000 --> 00:09:51.000
+work with a very little amount of time. So
+as n goes to infinity this is what we
+
+00:09:51.000 --> 00:09:59.000
+are interested in. We are interested in
+the functions that uh no matter how the
+
+00:10:01.000 --> 00:10:07.000
+input size grows the growth rate of the
+algorithm of this
+
+00:10:07.000 --> 00:10:14.000
+function or the order of this function
+stays slow. Okay.
+
+00:10:14.000 --> 00:10:19.000
+So for example log n is very efficient. I
+mean the the function growth rate is
+
+00:10:19.000 --> 00:10:26.000
+very slow but the algorithm here is very
+efficient. I mean then comes the linear
+
+00:10:26.000 --> 00:10:32.000
+the growth the growth rate is a bit larger
+than log n but it's slower than
+
+00:10:32.000 --> 00:10:39.000
+the polynomial so it's also considered
+efficient and and so on. Okay.
+
+00:10:39.000 --> 00:10:45.000
+So what is the relationship between the
+growth rate of the function and the the
+
+00:10:45.000 --> 00:10:50.000
+efficiency of the algorithm? It's a
+contrary relationship. Whenever the
+
+00:10:50.000 --> 00:10:56.000
+growth rate is very high, it means that
+this algorithm is very slow. Why is
+
+00:10:56.000 --> 00:11:01.000
+that? Because when the growth rate of this
+function is very high, it means
+
+00:11:01.000 --> 00:11:07.000
+that the time increases dramatically. it
+in it increases in a
+
+00:11:07.000 --> 00:11:15.000
+faster way which is which is the thing
+that we don't want to happen. I mean
+
+00:11:15.000 --> 00:11:23.000
+I want the algorithm that if you give it
+large input size it will stay uh I mean
+
+00:11:23.000 --> 00:11:31.000
+the time stays uh as small as uh possible.
+Okay. Now um as I mentioned we
+
+00:11:31.000 --> 00:11:36.000
+talked about asymptotic analysis. So we
+measure the time using asymptotic
+
+00:11:36.000 --> 00:11:41.000
+analysis. When it comes to space
+complexity, space complexity, we're
+
+00:11:41.000 --> 00:11:46.000
+going to do the same thing as time
+complexity, but we are counting the
+
+00:11:46.000 --> 00:11:52.000
+memory unit. We are not counting the uh
+the number of operations or the
+
+00:11:52.000 --> 00:11:57.000
+repetition of the operations. So in this
+case it depends I mean we're going to
+
+00:11:57.000 --> 00:12:02.000
+count the memory unit other than the
+input. So we're not we're going to count
+
+00:12:02.000 --> 00:12:10.000
+any auxiliary storage that we need to
+reserve or we need to use other than the
+
+00:12:10.000 --> 00:12:16.000
+input inorder to accomplish this
+algorithm. And usually the auxiliary
+
+00:12:16.000 --> 00:12:20.000
+storage is either uh
+
+00:12:20.000 --> 00:12:26.000
+we can do it without have having to use
+tables and by tables I mean array. So if
+
+00:12:26.000 --> 00:12:31.000
+we perform the procedure without the need
+to use any tables whether it is
+
+00:12:31.000 --> 00:12:35.000
+one-dimensional or two dimensional then
+the space complexity is always big of
+
+00:12:35.000 --> 00:12:43.000
+one. If we have to use a table and it
+happens to be one-dimensional array then
+
+00:12:43.000 --> 00:12:51.000
+the space complexity is big O of N. If we
+have to use a two-dimensional array,
+
+00:12:51.000 --> 00:12:56.000
+okay, then the space complexity will be O
+of N².
+
+00:12:56.000 --> 00:13:01.000
+So I mean usually the space complexity is
+not a big issue to us. It's the time
+
+00:13:01.000 --> 00:13:08.000
+complexity that is our main concern. Now
+let's start part two of analyzing this
+
+00:13:08.000 --> 00:13:14.000
+the time and space complexity. Let's start
+with this simple example. So
+
+00:13:14.000 --> 00:13:21.000
+as you can see this is uh uh basically a
+procedure that uh input
+
+00:13:21.000 --> 00:13:29.000
+is an array of n elements and we need to
+find the summation of these elements.
+
+00:13:29.000 --> 00:13:37.000
+So we have if we are interested in uh so
+the input is a table or an array with
+
+00:13:37.000 --> 00:13:41.000
+elements the output is the summation. Now
+let's start with the time
+
+00:13:41.000 --> 00:13:46.000
+complexity. If you look statement number
+one, two
+
+00:13:46.000 --> 00:13:52.000
+and seven, they only require one because
+there is no repetition, no
+
+00:13:52.000 --> 00:14:00.000
+function call. So it requires one. Now
+let's move just a quick reminder. So
+
+00:14:00.000 --> 00:14:05.000
+what we're going to do is we're going to
+start took down from first operation,
+
+00:14:05.000 --> 00:14:10.000
+second operation and so on. Each operation
+will cost one memory uh one
+
+00:14:10.000 --> 00:14:18.000
+one time unit. If this operation is part
+of a loop then we have to find how many
+
+00:14:18.000 --> 00:14:24.000
+times does this loop iterates inorder to
+find how many time do we have to
+
+00:14:24.000 --> 00:14:29.000
+execute this statement or repeat this
+operation. If this statement involves a
+
+00:14:29.000 --> 00:14:36.000
+function called then we have to go and see
+how long does this function cost us
+
+00:14:36.000 --> 00:14:43.000
+and then we're going to express the uh
+complexity of this statement based on
+
+00:14:43.000 --> 00:14:48.000
+the cost of this function. Now as you can
+see here as we mentioned statement 1
+
+00:14:48.000 --> 00:14:54.000
+2 and seven they cost one. Let's go to
+statement three five and six they are
+
+00:14:54.000 --> 00:14:58.000
+part of a loop. Now inorder to figure out
+how many times do we have to repeat
+
+00:14:58.000 --> 00:15:03.000
+this loop, we're going to go to the
+starting point. So this loop is it the
+
+00:15:03.000 --> 00:15:09.000
+iterator is I. I starts from zero. I ends
+at N because it starts from zero
+
+00:15:09.000 --> 00:15:14.000
+and whenever I is less than N, we're going
+to enter the body. And the
+
+00:15:14.000 --> 00:15:21.000
+increment decrement part is I is equal to
+I + 1. These are the major concerns
+
+00:15:21.000 --> 00:15:27.000
+when counting how many times a loop
+iterates. The starting point, the ending
+
+00:15:27.000 --> 00:15:34.000
+point and the increment decrement part. So
+it appears that statement number five
+
+00:15:34.000 --> 00:15:42.000
+and number six will be executed n times.
+Now statement number three also is going
+
+00:15:42.000 --> 00:15:46.000
+to be executed n times. In fact, if you
+want to be more specific, you're going
+
+00:15:46.000 --> 00:15:53.000
+to say, "Okay, this comparison operation
+will be executed n + one times." Why is
+
+00:15:53.000 --> 00:16:00.000
+that? Because the last operation when I is
+equals to n exactly, we started from
+
+00:16:00.000 --> 00:16:05.000
+zero. So when I is equal to n exactly,
+we're going to discover that this uh
+
+00:16:05.000 --> 00:16:11.000
+iterator is out of range and we're going
+to go out of the loop. But if I put just
+
+00:16:11.000 --> 00:16:18.000
+n without the one, it's perfectly true.
+Why is that? Because we have n and we
+
+00:16:18.000 --> 00:16:22.000
+have one. And eventually when we calculate
+the
+
+00:16:22.000 --> 00:16:28.000
+or when the growth of this function or uh
+when you find the asymptotic analysis
+
+00:16:28.000 --> 00:16:35.000
+uh of this function of this u function one
+will disappear. So you can just put
+
+00:16:35.000 --> 00:16:41.000
+here n and it's okay if you put n plus one
+is okay if you put just n also it's
+
+00:16:41.000 --> 00:16:48.000
+okay. So now we are ready to find the
+total. Okay the total is 3 n + 4 which
+
+00:16:48.000 --> 00:16:54.000
+is a linear function. So the asymptotic
+notation it's big o of n which is a
+
+00:16:54.000 --> 00:16:59.000
+linear function. Now this is another
+simple example
+
+00:16:59.000 --> 00:17:05.000
+and it's basically the same but here we we
+are using four statement. So as you
+
+00:17:05.000 --> 00:17:12.000
+can see statement uh like statement number
+one, statement number two and
+
+00:17:12.000 --> 00:17:17.000
+statement number six will be executed only
+once.
+
+00:17:17.000 --> 00:17:23.000
+Now we have this for loop okay that starts
+inorder to measure how many time
+
+00:17:23.000 --> 00:17:31.000
+it starts from i equal to zero until i is
+equal to n and the step is i ++. So
+
+00:17:31.000 --> 00:17:36.000
+it seems that the body of the loop will be
+executed n times. So statement number
+
+00:17:36.000 --> 00:17:42.000
+five statement number four is going to be
+executed
+
+00:17:42.000 --> 00:17:48.000
+n times. And for this line I mean or for
+statement number three we can say n +
+
+00:17:48.000 --> 00:17:54.000
+one or we can say n. Why is that? Because
+when we calculate the final
+
+00:17:54.000 --> 00:18:00.000
+function and we find the asintotic
+notation we have n + one. So since we
+
+00:18:00.000 --> 00:18:06.000
+have n and the one which is bigger n is
+bigger than one. So we're going to like
+
+00:18:06.000 --> 00:18:12.000
+eventually one will disappear. So it's
+okay if we say n. So now the complexity
+
+00:18:12.000 --> 00:18:19.000
+will be 3 n + 3. So the final the the
+asymptotic analysis
+
+00:18:19.000 --> 00:18:24.000
+the growth rate of this function is big o
+of n which means that this function is
+
+00:18:24.000 --> 00:18:28.000
+a linear. This is an another example
+example
+
+00:18:28.000 --> 00:18:34.000
+three. In this example we're trying to
+find the maximum element in an array. So
+
+00:18:34.000 --> 00:18:40.000
+inorder let's say that this array uh
+contains n elements starting from let's
+
+00:18:40.000 --> 00:18:46.000
+say zero until n minus one. So here I'm
+assuming that the first element which is
+
+00:18:46.000 --> 00:18:50.000
+a of zero is the maximum element and I'm
+going to iterate through all the
+
+00:18:50.000 --> 00:18:57.000
+elements starting from the index one until
+n minus one. So i is less than n.
+
+00:18:57.000 --> 00:19:04.000
+So the last time I'm going to enter the
+body of the loop is n minus one. And the
+
+00:19:04.000 --> 00:19:08.000
+uh the increment decrement part is plus
+plus i. And each time I'm going to
+
+00:19:08.000 --> 00:19:13.000
+perform one single operation which is I'm
+going to ask if a of i greater than
+
+00:19:13.000 --> 00:19:18.000
+max then max equal a of i. So simply I'm
+going to assume that the first element
+
+00:19:18.000 --> 00:19:23.000
+is the maximum element then I'm going to
+iterate through all over the array. If
+
+00:19:23.000 --> 00:19:29.000
+each time I found I find an element which
+is greater than the maximum then
+
+00:19:29.000 --> 00:19:34.000
+I'm going to switch the value of the
+maximum to be this array element and so
+
+00:19:34.000 --> 00:19:41.000
+on. So it seems that statement number one
+is going to be executed and
+
+00:19:41.000 --> 00:19:47.000
+statement number seven will be executed
+one times each. Now let's go to
+
+00:19:47.000 --> 00:19:53.000
+statement number three, four and five. As
+you can see number three will be
+
+00:19:53.000 --> 00:19:59.000
+executed. I mean if I want to be exact.
+Okay
+
+00:19:59.000 --> 00:20:03.000
+plus plus I will be executed in minus one.
+
+00:20:03.000 --> 00:20:08.000
+And this loop statement number four I mean
+it's going to be executed in minus
+
+00:20:08.000 --> 00:20:16.000
+one. But but as I mentioned earlier n we
+have n okay which is linear and one
+
+00:20:16.000 --> 00:20:20.000
+which is constant. So eventually we're
+going to lose the one. So it's okay if I
+
+00:20:20.000 --> 00:20:28.000
+say that this uh line which is line three
+is repeated n times. Now let's go
+
+00:20:28.000 --> 00:20:33.000
+to the uh execution. The if statement will
+be
+
+00:20:33.000 --> 00:20:41.000
+executed n times because we have to ask
+each time. Okay. And the true part is
+
+00:20:42.000 --> 00:20:48.000
+when this statement is true, we're going
+to say max equal to a uh a of i. it's
+
+00:20:48.000 --> 00:20:54.000
+going to be executed in fact it can be
+executed zero times or one I I mean
+
+00:20:54.000 --> 00:21:02.000
+between uh zero times or uh or n times why
+is that okay so I'm going to try if
+
+00:21:03.000 --> 00:21:11.000
+we have best case worst case here let's
+assume that the the list is sorted in a
+
+00:21:11.000 --> 00:21:17.000
+descending order or the maximum element
+happens to be the first element in the
+
+00:21:17.000 --> 00:21:24.000
+list Will that make the loop uh I mean
+reduce the number of
+
+00:21:24.000 --> 00:21:28.000
+iteration? Let's see. So assuming that the
+first element is the maximum
+
+00:21:28.000 --> 00:21:33.000
+element, we have to iterate through all
+the elements. And each time I'm going to
+
+00:21:33.000 --> 00:21:40.000
+ask is this element greater than max? But
+if the first element which I assumed
+
+00:21:40.000 --> 00:21:46.000
+that it is the maximum element happens to
+be also the maximum element then
+
+00:21:46.000 --> 00:21:51.000
+statement five will never get to execute
+because each time I'm going to figure
+
+00:21:51.000 --> 00:21:58.000
+out that there is no element greater than
+the max. So this is considered best
+
+00:21:58.000 --> 00:22:04.000
+case. But will this best case affect the
+final complexity? The answer is no.
+
+00:22:04.000 --> 00:22:09.000
+Okay. So the function will be linear. I
+mean in the best case the function will
+
+00:22:09.000 --> 00:22:14.000
+be linear. The only difference is that
+statement six will be executed. Uh I
+
+00:22:14.000 --> 00:22:21.000
+mean step six sorry it's step five. It's a
+step number five. Uh there is
+
+00:22:21.000 --> 00:22:27.000
+like here mismatch between uh the
+numbering I guess. Um, I should have
+
+00:22:27.000 --> 00:22:34.000
+started the numbering from uh, yeah, let
+me fix that really quickly
+
+00:22:34.000 --> 00:22:39.000
+because the numbering does not match the
+actual. So, I'm going to remove the
+
+00:22:39.000 --> 00:22:43.000
+numbering here because it does not
+represent. I'm going to start the
+
+00:22:43.000 --> 00:22:47.000
+numbering from here. Okay. And go back
+inorder to be more
+
+00:22:47.000 --> 00:22:54.000
+consistent. So, statement.
+
+00:22:54.000 --> 00:23:01.000
+Yeah. It's still so statement number one
+
+00:23:01.000 --> 00:23:07.000
+I guess there is okay yeah here I should
+put statement
+
+00:23:07.000 --> 00:23:15.000
+number five is the one yeah okay I guess I
+I made let me go
+
+00:23:15.000 --> 00:23:21.000
+back and fix this error okay just
+
+00:23:21.000 --> 00:23:28.000
+so here the one that that is different is
+statement number five actually
+
+00:23:28.000 --> 00:23:34.000
+because statement I mean uh statement
+number one will be executed once
+
+00:23:34.000 --> 00:23:39.000
+statement number two will be executed
+once. Now the loop iterates from
+
+00:23:39.000 --> 00:23:44.000
+statement number three until
+
+00:23:44.000 --> 00:23:52.000
+five. Okay. So statement number five is
+the one that's going to be
+
+00:23:52.000 --> 00:24:00.000
+uh a little bit different. Okay. Four. And
+this is statement number
+
+00:24:00.000 --> 00:24:04.000
+three. And this is statement number. Sorry
+for
+
+00:24:04.000 --> 00:24:10.000
+the confusion. It seems that I I made like
+a symbol mistake.
+
+00:24:10.000 --> 00:24:14.000
+Yeah. In the numbering. I don't want to
+
+00:24:14.000 --> 00:24:19.000
+confuse you. So statement number five
+which is
+
+00:24:19.000 --> 00:24:24.000
+setting a new value for the maximum. Here
+in the best case we never execute
+
+00:24:24.000 --> 00:24:30.000
+the statement but is the algorithm bounded
+by the statement? No. The
+
+00:24:30.000 --> 00:24:35.000
+complexity of the algorithm is bounded by
+the repetition the loop. So it's not
+
+00:24:35.000 --> 00:24:40.000
+going to affect the algorithm still
+linear. Now what is the worst case? The
+
+00:24:40.000 --> 00:24:47.000
+worst case is assume assume that uh the uh
+the list is sorted in ascending order
+
+00:24:47.000 --> 00:24:52.000
+meaning that the first element is the
+smallest element the second element is
+
+00:24:52.000 --> 00:24:57.000
+the second smallest element and so on. So
+what what will happen here is that
+
+00:24:57.000 --> 00:25:02.000
+we're going to assume that a of zero
+happens to be the maximum element and
+
+00:25:02.000 --> 00:25:06.000
+we're going to iterate through all over
+the rest of the elements and each time
+
+00:25:06.000 --> 00:25:11.000
+when we ask this question the answer will
+be true and we will have to switch
+
+00:25:11.000 --> 00:25:16.000
+or change the value of the maximum here
+statement number five will be executed n
+
+00:25:16.000 --> 00:25:22.000
+times. So the function here will be
+instead of 2 n will be 3 n. But at the
+
+00:25:22.000 --> 00:25:27.000
+end of the day the best case and the worst
+case
+
+00:25:27.000 --> 00:25:34.000
+the growth rate of this function or the as
+asymptotic they are similar they are
+
+00:25:34.000 --> 00:25:40.000
+both linear function. So does this
+algorithm have best case worst case
+
+00:25:40.000 --> 00:25:45.000
+average case? No. All cases are the same.
+The best case is linear. the worst
+
+00:25:45.000 --> 00:25:49.000
+case is linear and the average case is
+linear.
+
+00:25:49.000 --> 00:25:56.000
+Okay. Now this is another example which
+deals with the linear search and we have
+
+00:25:56.000 --> 00:26:00.000
+talk uh I mean we have explained this
+algorithm. So I'm not going to go
+
+00:26:00.000 --> 00:26:04.000
+through this algorithm again. Simply
+
+00:26:04.000 --> 00:26:11.000
+it's an a loop a for loop that iterates
+through all over the array trying to
+
+00:26:11.000 --> 00:26:17.000
+find a m a match. So in the last or in
+these four examples what you are seeing
+
+00:26:17.000 --> 00:26:25.000
+is uh a loop whether it is while loop or
+for loop and the body of this loop is
+
+00:26:25.000 --> 00:26:31.000
+simply a simple statement. Okay, a simple
+operation either uh comparison
+
+00:26:31.000 --> 00:26:38.000
+operation to find a match or uh to find
+which is bigger or increment decrement
+
+00:26:38.000 --> 00:26:44.000
+operation or whatever. So here in this
+case what we are concentrating on we are
+
+00:26:44.000 --> 00:26:51.000
+concentrating the the complexity of the
+algorithm is bounded by the loop. Okay.
+
+00:26:51.000 --> 00:26:56.000
+If the loop does not exist in this
+algorithm for example then the
+
+00:26:56.000 --> 00:27:01.000
+complexity of this algorithm will be big
+of one because it's going to be a bunch
+
+00:27:01.000 --> 00:27:07.000
+of statements each each one will will be
+repeated once but the existence of the
+
+00:27:07.000 --> 00:27:11.000
+loop here whether it is the for loop here
+
+00:27:11.000 --> 00:27:18.000
+uh uh or here or here okay the existence
+of the loop makes the complexity of the
+
+00:27:18.000 --> 00:27:25.000
+algorithm becomes big O of So, so far we
+have tried and see how uh
+
+00:27:25.000 --> 00:27:30.000
+I mean how we find the complexity of a
+certain algorithm. Let's go a little bit
+
+00:27:30.000 --> 00:27:35.000
+and find the space complexity of these
+algorithms. If you remember the space
+
+00:27:35.000 --> 00:27:39.000
+complexity is the extra the auxiliary
+storage that you're going to need in
+
+00:27:39.000 --> 00:27:45.000
+order to solve a certain problem other
+than the input. So in in the linear
+
+00:27:45.000 --> 00:27:51.000
+search you are given a table. Now did we
+need another table? No. So the space
+
+00:27:51.000 --> 00:27:57.000
+complexity is big O of one because what we
+require is set of variables H of one.
+
+00:27:57.000 --> 00:28:03.000
+I mean I mean variable for X variable for
+uh place for I. So it's cost one.
+
+00:28:03.000 --> 00:28:08.000
+Here in the finding maximum also like I am
+given the list which contains the
+
+00:28:08.000 --> 00:28:15.000
+element. I need did I need or did my
+algorithm requires another table to find
+
+00:28:15.000 --> 00:28:21.000
+the the maximum? No. So the uh space
+complexity is of one we did not have to
+
+00:28:21.000 --> 00:28:28.000
+use. So the space complexity is the extra
+space if you uh inorder to
+
+00:28:28.000 --> 00:28:33.000
+accomplish your procedure and this extra
+space if it is array then the complexity
+
+00:28:33.000 --> 00:28:40.000
+is of n. If it is a two-dimensional array
+then it's n².
+
+00:28:40.000 --> 00:28:45.000
+Now let's take a look at this example.
+It's a sample where the complexity is
+
+00:28:45.000 --> 00:28:50.000
+big o of one. So it's simply one
+statement, two statement, three
+
+00:28:50.000 --> 00:28:56.000
+statement. So f of n is equal to three. So
+the complexity here as you can see
+
+00:28:56.000 --> 00:29:03.000
+it's the function f of n is independent of
+I mean the the the the function is
+
+00:29:03.000 --> 00:29:09.000
+always constant. Okay. Whether it is
+three, four, five. So this is a sample
+
+00:29:09.000 --> 00:29:14.000
+constant function. So the growth rate of
+this constant function is big O of one.
+
+00:29:14.000 --> 00:29:20.000
+Meaning that this function does not have
+any growth rate. No matter what is the
+
+00:29:20.000 --> 00:29:26.000
+size of the input you give, it's always
+going to cost a constant amount of time.
+
+00:29:26.000 --> 00:29:33.000
+Now, what if I provide you with a loop?
+But be careful. This loop iterates from
+
+00:29:33.000 --> 00:29:41.000
+one until C. So, how many times do we have
+to execute this loop C times? Okay.
+
+00:29:42.000 --> 00:29:48.000
+Now assuming or I'm going to give you a
+hint and if you look at the green uh
+
+00:29:48.000 --> 00:29:54.000
+writing here it says that C is a constant.
+So it it does not it has
+
+00:29:54.000 --> 00:29:59.000
+nothing to do with the input size. So the
+algorithm complexity here is
+
+00:29:59.000 --> 00:30:06.000
+independent of the input size. The the
+complexity stays constant
+
+00:30:06.000 --> 00:30:11.000
+constant and the growth rate of this
+function is big O of one.
+
+00:30:11.000 --> 00:30:19.000
+Now, so let's put some rules here. So,
+generally if we have a loop, what we
+
+00:30:19.000 --> 00:30:24.000
+need to do is to know the starting point
+of this loop, the ending point of this
+
+00:30:24.000 --> 00:30:30.000
+loop and the increment decrement part. So
+if we start from a smaller constant
+
+00:30:30.000 --> 00:30:37.000
+like zero or one or even two or three and
+move all the way until n and each
+
+00:30:37.000 --> 00:30:44.000
+time increment this iterator by one then
+the complexity of this loop is big o of
+
+00:30:44.000 --> 00:30:52.000
+n or I mean if the increment decrement
+part is uh plus uh two or three okay as
+
+00:30:54.000 --> 00:30:59.000
+you can see it is a consistent increment
+ment and decrement it does not change
+
+00:30:59.000 --> 00:31:03.000
+each time I'm going to increment by two
+I'm going to increment by two or by
+
+00:31:03.000 --> 00:31:10.000
+three so the complexity will be like 1/2
+of n 1/3 of n but at the end of the day
+
+00:31:10.000 --> 00:31:14.000
+we're going to lose this or ignore this
+constant and the the complexity becomes
+
+00:31:14.000 --> 00:31:20.000
+big o of n which means that it's a linear
+and this is what we care about
+
+00:31:20.000 --> 00:31:26.000
+this is what is what's important in the
+world of complexity and efficiency we
+
+00:31:26.000 --> 00:31:30.000
+are not interested in the exact amount of
+function. We are interested in the
+
+00:31:30.000 --> 00:31:35.000
+growth rate of this function in the order
+of this function. Why we are
+
+00:31:35.000 --> 00:31:39.000
+interested in the order of this function
+or in the growth rate of this function?
+
+00:31:39.000 --> 00:31:45.000
+Because we are assuming that this function
+is does represent the input
+
+00:31:45.000 --> 00:31:52.000
+size as in as the input size goes to
+infinity. So we need to know the
+
+00:31:52.000 --> 00:31:57.000
+scalability of this function. How fast
+does this function grow as n goes to
+
+00:31:57.000 --> 00:32:00.000
+infinity? So that's why we are interested
+in the
+
+00:32:00.000 --> 00:32:08.000
+growth rate rather than uh the exact uh
+amount of each term of this function.
+
+00:32:08.000 --> 00:32:14.000
+And this is the big idea of the asymptotic
+analysis. Okay. Now what if we start
+
+00:32:14.000 --> 00:32:20.000
+from n move all the way toward one or if
+we start and the increment decrement
+
+00:32:20.000 --> 00:32:26.000
+part and the decrement part is minus1 or
+even minus2 okay the complexity stays
+
+00:32:26.000 --> 00:32:33.000
+the same because if you climb the ladder
+from the first step until the last step
+
+00:32:33.000 --> 00:32:39.000
+or if you start from the last step until
+the first step the number of steps are
+
+00:32:39.000 --> 00:32:45.000
+the same. Okay. Now let's take a look at
+this
+
+00:32:45.000 --> 00:32:51.000
+algorithm. It's an example of a nested
+loop. Now as you can see we have a loop
+
+00:32:51.000 --> 00:32:57.000
+and inside of this loop there is another
+loop. Okay for example inorder to do
+
+00:32:57.000 --> 00:33:01.000
+that or to find the complexity of this
+algorithm.
+
+00:33:01.000 --> 00:33:06.000
+As you can see we have the first loop or
+the outer loop. We're going to start by
+
+00:33:06.000 --> 00:33:09.000
+finding the complexity of the outer loop.
+So the outer loop which is uh
+
+00:33:09.000 --> 00:33:17.000
+operated by the iterator I starts from 1
+until n and each time i equal i + 1. So
+
+00:33:17.000 --> 00:33:22.000
+the outer loop okay which contains all the
+statements
+
+00:33:22.000 --> 00:33:28.000
+including uh like which starts from
+statement one until statement four will
+
+00:33:28.000 --> 00:33:36.000
+cost n. So any operation that belongs to
+this loop will be repeated n times. Now
+
+00:33:36.000 --> 00:33:44.000
+as you can see print I is a statement or
+operation that belongs to the for
+
+00:33:44.000 --> 00:33:48.000
+statement or the outer loop. So it's going
+to be repeated n times. So
+
+00:33:48.000 --> 00:33:53.000
+statement number one and statement number
+four will be repeated n times.
+
+00:33:53.000 --> 00:33:59.000
+Now let's go to statement number two and
+three which actually represent the inner
+
+00:33:59.000 --> 00:34:05.000
+loop. Now this inner loop which oper is
+operated by the iterator J starts from
+
+00:34:05.000 --> 00:34:12.000
+one until N and each time J equal J + one.
+Okay. Now inorder to know to know
+
+00:34:12.000 --> 00:34:19.000
+how many times each statements in the
+inner loop iterates
+
+00:34:19.000 --> 00:34:25.000
+as you can see so this at each change like
+when I is equal so
+
+00:34:25.000 --> 00:34:32.000
+let's do a little bit analys of analysis
+like the values of i are either one then
+
+00:34:32.000 --> 00:34:39.000
+it becomes 2 3 4 until we reach the the
+final value of i which is n. So the
+
+00:34:39.000 --> 00:34:44.000
+outer loop will be repeated n times and
+during the execution of this loop the
+
+00:34:44.000 --> 00:34:49.000
+iterator I will be switched from 1 to two
+then from two to three and so on.
+
+00:34:49.000 --> 00:34:56.000
+Now when I is equal to 1 this inner loop
+will be executed n times
+
+00:34:56.000 --> 00:35:02.000
+during that times the iterator j will be 1
+2 3 until n. Then when I is equal to
+
+00:35:02.000 --> 00:35:09.000
+two, this inner loop will restart again
+and will be repeated n times. During
+
+00:35:09.000 --> 00:35:17.000
+that the iterator j will switch from 1 to
+2 to three until n and so on. So at
+
+00:35:17.000 --> 00:35:24.000
+each iteration of the outer loop, the
+inner loop will iterate in time. So as a
+
+00:35:24.000 --> 00:35:32.000
+total when I rates from one until n the
+cost will be n².
+
+00:35:33.000 --> 00:35:40.000
+Okay. So I'm not going to make this a rule
+but um for the simplest cases like
+
+00:35:40.000 --> 00:35:46.000
+this case you can just find the complexity
+of the outer loop and then
+
+00:35:46.000 --> 00:35:52.000
+look at the complexity of the inner loop
+as independent of the outer loop.
+
+00:35:52.000 --> 00:35:56.000
+Find the complexity of the inner loop and
+the complexity of the outer loop.
+
+00:35:56.000 --> 00:36:01.000
+Multiply them by each other and then you
+will have the actual number of iteration
+
+00:36:01.000 --> 00:36:07.000
+for the body of the inner loop. So the
+inner loop will be executed n² at the
+
+00:36:07.000 --> 00:36:15.000
+end. Now we are ready to find the total
+complexity which is n + n² + n² + n
+
+00:36:16.000 --> 00:36:22.000
+which is equal to 2 n + 2 n². So as you
+can see if you look at the inner loop
+
+00:36:22.000 --> 00:36:29.000
+which is for J equal 1 until N J++ if it
+is if you look at it without looking at
+
+00:36:29.000 --> 00:36:36.000
+the outer loop it will be repeated and
+times but since it's inside of this
+
+00:36:36.000 --> 00:36:43.000
+outer loop then at each iteration of the
+outer loop this inner loop will be
+
+00:36:43.000 --> 00:36:49.000
+repeated n times. So n times plus in times
+plus n times it's going to be n
+
+00:36:49.000 --> 00:36:54.000
+square. This is another example. So we
+have an
+
+00:36:54.000 --> 00:37:00.000
+outer loop which is repeated n times. And
+at each iteration of the outer loop,
+
+00:37:00.000 --> 00:37:06.000
+the inner loop is repeated m times. So the
+final complexity of this inner loop
+
+00:37:06.000 --> 00:37:14.000
+will be n * m which is simply n² because n
+and m they represent
+
+00:37:14.000 --> 00:37:20.000
+uh uh input size and as n goes to infinity
+
+00:37:20.000 --> 00:37:23.000
+and as m goes to infinity they're going to
+be the same. So we're going to use
+
+00:37:23.000 --> 00:37:31.000
+n². Usually we prefer to represent the
+complexity with one uh variable which is
+
+00:37:31.000 --> 00:37:38.000
+n as input size. Now let's take a look at
+this example.
+
+00:37:38.000 --> 00:37:45.000
+This is I mean 3° I mean a third degree
+inner loop. So we have outer loop
+
+00:37:45.000 --> 00:37:52.000
+operated by the operator x. it uh this uh
+outer loop uh operated by
+
+00:37:52.000 --> 00:38:00.000
+the outer uh um iterator x which starts
+from one until n. Then uh and inside of
+
+00:38:00.000 --> 00:38:06.000
+it we have print x. Then we start an inner
+loop operated by y and it starts
+
+00:38:06.000 --> 00:38:13.000
+from one until n. And inside of it we have
+print xy. And inside of this inner
+
+00:38:13.000 --> 00:38:20.000
+loop we have also another inner loop that
+is operated by k which starts from
+
+00:38:20.000 --> 00:38:28.000
+1 until n and it has this statement. So
+the outer loop will be repeated n times
+
+00:38:29.000 --> 00:38:35.000
+and any statement that belongs to the
+outer loop will be repeated n times. Now
+
+00:38:35.000 --> 00:38:39.000
+the inner loop here in statement number
+three
+
+00:38:39.000 --> 00:38:44.000
+will be repeated n multiplied by n times.
+So it's going to be repeated n
+
+00:38:44.000 --> 00:38:49.000
+square and every statement that belongs to
+it will repeated be repeated n
+
+00:38:49.000 --> 00:38:57.000
+square. So statement number three and four
+n square. Now this inner loop K
+
+00:38:57.000 --> 00:39:03.000
+which is operated by the operator K will
+be repeated at each
+
+00:39:03.000 --> 00:39:07.000
+uh repetition of the iterator Y. It's
+going
+
+00:39:07.000 --> 00:39:13.000
+to be repeated n time and the iterator Y
+is will be repeated n square time. So
+
+00:39:13.000 --> 00:39:20.000
+it's going to be repeated n multiplied by
+n square which is n cube. Okay. So
+
+00:39:20.000 --> 00:39:25.000
+the statement five and statement 6 will be
+repeated n cube. Now the final
+
+00:39:25.000 --> 00:39:32.000
+function is 2 n + 2n ^ 2 + 2 n cq and the
+order is big o of n cube. So the
+
+00:39:32.000 --> 00:39:38.000
+complexity of this algorithm is bounded by
+the most inner loop which is
+
+00:39:38.000 --> 00:39:44.000
+represented by statement five and six.
+Statements five and six. I
+
+00:39:44.000 --> 00:39:48.000
+mean if we don't have statement five and
+six then the complexity will be in
+
+00:39:48.000 --> 00:39:53.000
+square. Okay.
+
+00:39:53.000 --> 00:39:59.000
+Now let's move to the logarithmic. Okay.
+Usually
+
+00:39:59.000 --> 00:40:04.000
+I'm going to give you a hint or a rule to
+understand how
+
+00:40:04.000 --> 00:40:10.000
+an algorithm or a complexity of an
+algorithm turns out to be algorithmic.
+
+00:40:10.000 --> 00:40:18.000
+If we start from input of size n move all
+the way down to one or zero or even
+
+00:40:18.000 --> 00:40:24.000
+a certain constant and each time we I mean
+here the step it's not increment
+
+00:40:24.000 --> 00:40:30.000
+it's not decrement it's dividing by a
+certain constant like two each time
+
+00:40:30.000 --> 00:40:36.000
+we're going to divide i by two then this
+will cost log n why is that so let's
+
+00:40:36.000 --> 00:40:43.000
+assume that the input size is 16. Okay. So
+what we're going to do is
+
+00:40:43.000 --> 00:40:49.000
+we're going to assume that input size is
+16. We're going to say I is equal to I
+
+00:40:49.000 --> 00:40:54.000
+divided by two. So after the first
+iteration
+
+00:40:54.000 --> 00:41:00.000
+the size of the input drops from 16 to 8.
+Then
+
+00:41:00.000 --> 00:41:06.000
+the input size is now 8. I is equal I
+divided by two. So after the second
+
+00:41:06.000 --> 00:41:09.000
+iteration the
+
+00:41:09.000 --> 00:41:17.000
+uh I mean uh it dropped from 8 to 4. Then
+after the third iteration
+
+00:41:18.000 --> 00:41:24.000
+I is equal to two and after the fourth
+iteration I is equal to 1. So this is
+
+00:41:24.000 --> 00:41:32.000
+how fast. So when the input size is 16 we
+need only four steps to move or to
+
+00:41:33.000 --> 00:41:40.000
+reach the value one. Okay. What if was the
+input size equal 32? Then simply we
+
+00:41:40.000 --> 00:41:48.000
+need five iterations to reach from 30 2
+until uh one.
+
+00:41:48.000 --> 00:41:55.000
+Okay. Okay. What if we are moving from one
+until n and each time
+
+00:41:55.000 --> 00:42:00.000
+we multiply the iterator by a certain
+number like two. So it's basically it's
+
+00:42:00.000 --> 00:42:07.000
+going to be the same. It's like here we
+are uh moving uh down
+
+00:42:07.000 --> 00:42:13.000
+here we are moving up but here each time
+the jump increases or the size of the
+
+00:42:13.000 --> 00:42:18.000
+jump increases or the size of the step
+increases. So the first step we moving
+
+00:42:18.000 --> 00:42:26.000
+from one to two. The second step from two
+until 2 * 2 which is four. The third
+
+00:42:26.000 --> 00:42:31.000
+step will be moving from four until 8. The
+fourth step we're going to move from
+
+00:42:31.000 --> 00:42:39.000
+8 until 16. So it's basically the same. So
+let's make it a rule. If we start
+
+00:42:39.000 --> 00:42:45.000
+from large number n, input size n and move
+all the way down to
+
+00:42:45.000 --> 00:42:50.000
+one or zero or a certain small constant
+and each time we divide it by two then
+
+00:42:50.000 --> 00:42:58.000
+it's logarithmic. Or if we start from one
+move all the way toward n. Okay,
+
+00:42:58.000 --> 00:43:02.000
+even if we start from two or three or
+four, I mean if we start from a constant
+
+00:43:02.000 --> 00:43:09.000
+move all the way toward n and each time we
+multiply the iterator by a certain
+
+00:43:09.000 --> 00:43:14.000
+constant, then this is absolutely
+logarithmic. Now what if we don't divide
+
+00:43:14.000 --> 00:43:22.000
+by two, we divide by three or four or even
+10, the answer is the same. It's
+
+00:43:22.000 --> 00:43:26.000
+going to be logarithmic. The only
+difference is in the base of the
+
+00:43:26.000 --> 00:43:31.000
+logarithmic. If we always divide by two,
+then it be log n to the base 2. If we
+
+00:43:31.000 --> 00:43:36.000
+always divide by three, it will be log n
+to the base 3. If we divide by 10 all
+
+00:43:36.000 --> 00:43:41.000
+the time, it will be log n to the base 10.
+But in the world of algorithm and
+
+00:43:41.000 --> 00:43:48.000
+asymptotic analysis, we do not care or the
+base of the logarithmic does not
+
+00:43:48.000 --> 00:43:55.000
+matter because all logarithmic function
+whether it is to the base two or three
+
+00:43:55.000 --> 00:44:03.000
+or to or even the natural logarithm which
+is to the natural number e or uh
+
+00:44:03.000 --> 00:44:08.000
+or or even to the number 10. All
+logarithmic function grows at the same
+
+00:44:08.000 --> 00:44:15.000
+rate. They start growing and as n goes to
+infinity they become I mean they grow
+
+00:44:15.000 --> 00:44:22.000
+very very slowly. Okay. This is another
+example of consecutive loops. So we have
+
+00:44:22.000 --> 00:44:28.000
+a loop that starts and finishes and after
+that another loop starts and
+
+00:44:28.000 --> 00:44:32.000
+finishes and so on. So what we're going to
+do is we're going to count the number
+
+00:44:32.000 --> 00:44:37.000
+of operation the first loop performs. Then
+we're going to count the number of
+
+00:44:37.000 --> 00:44:42.000
+operation that this loop performs and then
+find the total
+
+00:44:42.000 --> 00:44:48.000
+because this loop which is in line 1 2 and
+three is independent of this loop in
+
+00:44:48.000 --> 00:44:54.000
+line four five and six. So we're going to
+count the number of operation in each
+
+00:44:54.000 --> 00:44:59.000
+loop independently and then find the
+summation. And here we have the first
+
+00:44:59.000 --> 00:45:05.000
+loop starts from one until m and each time
+increment by a certain constant. So
+
+00:45:05.000 --> 00:45:10.000
+definitely this one will the complexity is
+m and here we're going to start from
+
+00:45:10.000 --> 00:45:17.000
+one until n and each time increment by a
+certain constant. So the complexity will
+
+00:45:17.000 --> 00:45:24.000
+be n. So at the end of the day it's m + n
+and as n goes to infinity and as m
+
+00:45:24.000 --> 00:45:31.000
+goes to infinity they become close to each
+other. So it's simply 2 N and 2 N
+
+00:45:31.000 --> 00:45:38.000
+here the order is big O of N. Okay. So
+this is basically how to find the
+
+00:45:38.000 --> 00:45:45.000
+complexity of a certain algorithm. Uh I
+hope you enjoy. So I'll see you
+
+00:45:45.000 --> 00:45:49.205
+next time inshallah.Alam alalayikum.
