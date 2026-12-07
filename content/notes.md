@@ -1674,17 +1674,152 @@ title: insert 1 2 3 4 5 6 7 (sorted) → height 6: O(n)
 
 ### Worked answer: Final practice Q12
 
-**Insert 15, 10, 20, 8, 12, 17, 25, 6, 11, 13, 16** (left tree in the picture).
+Insert 15, 10, 20, 8, 12, 17, 25, 6, 11, 13, 16; give the height and the depth of 13; delete 10, then 15 (predecessor rule); give the final preorder.
 
-- Height = **3** (e.g. 15 → 10 → 8 → 6). Depth of 13 = **3** (15 → 10 → 12 → 13).
-- Check: inorder gives 6 8 10 11 12 13 15 16 17 20 25 (sorted).
-- **Delete 10** (two children): predecessor = max of left subtree = 8. Copy 8 into 10's spot, then delete the old 8 (one child, 6) → 6 moves up.
-- **Delete 15** (root, two children): predecessor = max of left subtree = 13 (8 → 12 → 13). Copy 13 into the root, then delete the old 13 (a leaf).
-- **Preorder of the final tree: 13 8 6 12 11 20 17 16 25.**
+**Step 1: build the tree.** Each new key starts at the root, goes left if smaller and right if larger, and becomes a new leaf where it falls off the tree.
 
-![BST from Final practice Q12: before and after deleting 10 then 15](assets/bst-q12.svg)
+| Insert | Comparisons | Placed as |
+| --- | --- | --- |
+| 15 | tree is empty | root |
+| 10 | 10 < 15 → left | left child of 15 |
+| 20 | 20 > 15 → right | right child of 15 |
+| 8 | 8 < 15 → left; 8 < 10 → left | left child of 10 |
+| 12 | 12 < 15 → left; 12 > 10 → right | right child of 10 |
+| 17 | 17 > 15 → right; 17 < 20 → left | left child of 20 |
+| 25 | 25 > 15 → right; 25 > 20 → right | right child of 20 |
+| 6 | 6 < 15 → left; 6 < 10 → left; 6 < 8 → left | left child of 8 |
+| 11 | 11 < 15 → left; 11 > 10 → right; 11 < 12 → left | left child of 12 |
+| 13 | 13 < 15 → left; 13 > 10 → right; 13 > 12 → right | right child of 12 |
+| 16 | 16 > 15 → right; 16 < 20 → left; 16 < 17 → left | left child of 17 |
 
-Check: the final inorder is 6 8 11 12 13 16 17 20 25, still sorted.
+```bst
+bst: 15
+new: 15
+title: insert 15
+---
+bst: 15 10
+new: 10
+path: 15 10
+title: insert 10
+---
+bst: 15 10 20
+new: 20
+path: 15 20
+title: insert 20
+---
+bst: 15 10 20 8
+new: 8
+path: 15 10 8
+title: insert 8
+```
+
+```bst
+bst: 15 10 20 8 12
+new: 12
+path: 15 10 12
+title: insert 12
+---
+bst: 15 10 20 8 12 17
+new: 17
+path: 15 20 17
+title: insert 17
+---
+bst: 15 10 20 8 12 17 25
+new: 25
+path: 15 20 25
+title: insert 25
+---
+bst: 15 10 20 8 12 17 25 6
+new: 6
+path: 15 10 8 6
+title: insert 6
+```
+
+```bst
+bst: 15 10 20 8 12 17 25 6 11
+new: 11
+path: 15 10 12 11
+title: insert 11
+---
+bst: 15 10 20 8 12 17 25 6 11 13
+new: 13
+path: 15 10 12 13
+title: insert 13
+---
+bst: 15 10 20 8 12 17 25 6 11 13 16
+new: 16
+path: 15 20 17 16
+title: insert 16
+```
+
+**Steps 2–4: the finished tree, its height and the depth of 13.**
+
+```tree
+compare
+nest: 15(10(8(6,-),12(11,13)),20(17(16,-),25))
+path: 15 10 8 6
+labels: 15=0 10=1 20=1 8=2 12=2 17=2 25=2 6=3 11=3 13=3 16=3
+title: height = 3: the longest root-to-leaf path has 3 edges (15 → 10 → 8 → 6); badge = depth
+---
+nest: 15(10(8(6,-),12(11,13)),20(17(16,-),25))
+path: 15 10 12 13
+hl: 13
+title: depth of 13 = 3: three edges from the root (15 → 10 → 12 → 13)
+```
+
+Check: inorder = 6 8 10 11 12 13 15 16 17 20 25 (sorted ✔).
+
+**Step 5: delete 10.** 10 has **two** children (8 and 12), so this is case 3. Use the course's rule: replace it with its **in-order predecessor**, the largest key in its **left** subtree. Go left once (to 8), then right as far as possible: 8 has no right child, so the predecessor is **8**.
+
+```tree
+nest: 15(10(8(6,-),12(11,13)),20(17(16,-),25))
+del: 10
+hl: 8
+path: 10 8
+title: ① find the predecessor: left of 10 is 8; 8 has no right child → 8
+---
+nest: 15(8(8'(6,-),12(11,13)),20(17(16,-),25))
+new: 8
+del: 8'
+title: ② copy the key 8 into 10’s node (8' is the old 8 node, still there)
+---
+nest: 15(8(6,12(11,13)),20(17(16,-),25))
+new: 8 6
+title: ③ remove the old 8: it has one child (6), so 6 takes its place
+```
+
+After deleting 10: inorder 6 8 11 12 13 15 16 17 20 25 (still sorted ✔).
+
+**Step 6: delete 15** (the root). It has two children, so case 3 again. Predecessor = largest key in the left subtree: start at 8, then keep going **right**: 8 → 12 → 13. 13 has no right child, so the predecessor is **13**.
+
+```tree
+nest: 15(8(6,12(11,13)),20(17(16,-),25))
+del: 15
+hl: 13
+path: 15 8 12 13
+title: ① predecessor of 15: left to 8, then right 12 → 13 → 13
+---
+nest: 13(8(6,12(11,13')),20(17(16,-),25))
+new: 13
+del: 13'
+title: ② copy 13 into the root (13' is the old 13 node)
+---
+nest: 13(8(6,12(11,-)),20(17(16,-),25))
+new: 13
+title: ③ remove the old 13: it is a leaf, so 12’s right becomes null
+```
+
+**Step 7: preorder of the final tree** (root, left subtree, right subtree):
+
+```tree
+nest: 13(8(6,12(11,-)),20(17(16,-),25))
+labels: 13=1 8=2 6=3 12=4 11=5 20=6 17=7 16=8 25=9
+title: badge = preorder position
+```
+
+**Final preorder: 13 8 6 12 11 20 17 16 25**
+
+Summary: height **3**, depth of 13 **3**. Only **keys** are copied in case 3: the node that physically disappears is always the predecessor's old node, which has at most one child (a leaf or a one-child node), so removing it is easy.
 
 ### More from the BST lecture
 
