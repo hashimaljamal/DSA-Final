@@ -63,6 +63,7 @@
 
   function goSlide(i, k) {
     stopPlay();
+    if ($('stage')) $('stage').scrollTo(0, 0);
     si = Math.max(0, Math.min(deck.slides.length - 1, i));
     const s = deck.slides[si];
     step = k === undefined ? (store.get('matOpenLast', false) ? s.frames.length - 1 : 0) : Math.max(0, Math.min(s.frames.length - 1, k));
@@ -104,7 +105,7 @@
     strip.hidden = false;
     strip.innerHTML = `<div class="strip-label">All ${s.frames.length} steps of this slide</div><div class="strip-row">` +
       s.frames.map((f, j) => `<button class="strip-item" data-step="${j}" aria-label="Step ${j + 1}">
-        <img loading="lazy" src="${deck.base + f}" alt=""><span>${j + 1}</span></button>`).join('') + '</div>';
+        <img loading="lazy" src="${deck.base + f.replace(/\.webp$/, '.t.webp')}" alt=""><span>${j + 1}</span></button>`).join('') + '</div>';
     strip.querySelectorAll('.strip-item').forEach(b => b.addEventListener('click', () => { stopPlay(); step = Number(b.dataset.step); showFrame(); }));
   }
 
@@ -206,6 +207,14 @@
     else if (e.key === 'Home') goSlide(0);
     else if (e.key === 'End') goSlide(deck.slides.length - 1);
     else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if (e.key === 'z' || e.key === 'Z') setZoom(!$('stage').classList.contains('zoomed'));
+    else if (e.key === 'Escape') setZoom(false);
+  }
+  function setZoom(on) {
+    const st = $('stage');
+    st.classList.toggle('zoomed', on);
+    $('slide-zoom').setAttribute('aria-pressed', String(on));
+    if (!on) st.scrollTo(0, 0);
   }
   function fullscreen() {
     const st = $('stage');
@@ -237,7 +246,21 @@
     $('stage-prev').addEventListener('click', () => { stopPlay(); prev(); });
     $('stage-next').addEventListener('click', () => { stopPlay(); next(); });
     $('slide-full').addEventListener('click', fullscreen);
-    $('stage').addEventListener('dblclick', fullscreen);
+    $('slide-zoom').addEventListener('click', () => setZoom(!$('stage').classList.contains('zoomed')));
+    // in zoom mode, clicking the slide zooms out; dragging pans
+    let drag = null;
+    $('stage').addEventListener('mousedown', e => {
+      if (!$('stage').classList.contains('zoomed') || e.target.closest('button')) return;
+      drag = { x: e.clientX, y: e.clientY, l: $('stage').scrollLeft, t: $('stage').scrollTop, moved: false }; e.preventDefault();
+    });
+    window.addEventListener('mousemove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      $('stage').scrollLeft = drag.l - dx; $('stage').scrollTop = drag.t - dy;
+    });
+    window.addEventListener('mouseup', () => { drag = null; });
+    $('stage').addEventListener('dblclick', e => { if (!$('stage').classList.contains('zoomed')) fullscreen(); });
     const ol = $('open-last');
     ol.checked = store.get('matOpenLast', false);
     ol.addEventListener('change', () => store.set('matOpenLast', ol.checked));

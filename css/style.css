@@ -458,6 +458,11 @@ kbd {
   border: 1px solid var(--border); aspect-ratio: 16 / 9; display: grid; place-items: center; user-select: none;
 }
 .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.stage.zoomed { display: block; overflow: auto; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+.stage.zoomed:active { cursor: grabbing; }
+.stage.zoomed img { width: 200%; height: auto; max-width: none; }
+.stage.zoomed .stage-nav { display: none; }
+.stage.zoomed .stage-badges { position: sticky; float: right; top: 10px; margin: 10px; }
 .stage:fullscreen { background: #000; border: 0; border-radius: 0; aspect-ratio: auto; }
 .stage-nav {
   position: absolute; top: 0; bottom: 0; width: 18%; border: 0; background: transparent; cursor: pointer;
