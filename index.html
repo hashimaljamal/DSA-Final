@@ -24,6 +24,7 @@
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" data-tab="notes" aria-selected="true">Notes</button>
       <button role="tab" data-tab="lectures" aria-selected="false">Lectures</button>
+      <button role="tab" data-tab="materials" aria-selected="false">Materials</button>
       <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
       <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
       <button role="tab" data-tab="cheatsheet" aria-selected="false">Cheat sheet</button>
@@ -91,6 +92,74 @@
           </div>
           <div class="tx-status" id="tx-status"></div>
           <div class="tx-body" id="tx-body" tabindex="0" aria-label="Transcript lines; click a line to jump to it"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="panel" id="panel-materials" role="tabpanel" hidden>
+    <div class="mat-layout">
+      <aside class="lec-list-wrap mat-side" aria-label="Materials">
+        <input type="search" id="mat-search" placeholder="Search all slides…" aria-label="Search all slides">
+        <h2 class="side-title">Slide decks</h2>
+        <ul class="lec-list" id="mat-decks"></ul>
+        <h2 class="side-title">Practice documents</h2>
+        <ul class="lec-list" id="mat-docs"></ul>
+      </aside>
+      <div class="mat-main" id="mat-main">
+        <div class="lec-head">
+          <div>
+            <div class="lec-kicker" id="mat-kicker"></div>
+            <h1 class="lec-title" id="mat-title">Loading…</h1>
+          </div>
+          <div class="lec-links" id="mat-links"></div>
+        </div>
+
+        <!-- deck viewer -->
+        <div id="deck-view">
+          <div class="stage" id="stage">
+            <img id="slide-img" alt="">
+            <button class="stage-nav prev" id="stage-prev" aria-label="Previous">‹</button>
+            <button class="stage-nav next" id="stage-next" aria-label="Next">›</button>
+            <div class="stage-badges" id="stage-badges"></div>
+          </div>
+          <div class="player-bar slide-bar">
+            <div class="bar-group">
+              <button class="btn" id="slide-prev" title="Previous slide (↑ / PgUp)">‹ Slide</button>
+              <span class="slide-count" id="slide-count"></span>
+              <button class="btn" id="slide-next" title="Next slide (↓ / PgDn)">Slide ›</button>
+            </div>
+            <div class="bar-group" id="step-group">
+              <span class="bar-label">Animation</span>
+              <button class="btn" id="step-prev" title="Previous step">‹</button>
+              <span class="step-count" id="step-count"></span>
+              <button class="btn" id="step-next" title="Next step">›</button>
+              <button class="btn toggle" id="step-play" aria-pressed="false" title="Play the animation steps">▶ Play</button>
+              <button class="btn" id="step-last" title="Jump to the last step">Last step</button>
+            </div>
+            <div class="bar-group">
+              <button class="btn" id="slide-full" title="Fullscreen (F)">⛶ Fullscreen</button>
+            </div>
+          </div>
+          <div class="step-strip" id="step-strip" aria-label="All animation steps of this slide"></div>
+          <p class="kbd-help">Keys: <kbd>←</kbd>/<kbd>→</kbd> step through animations like PowerPoint · <kbd>↑</kbd>/<kbd>↓</kbd> previous/next slide · <kbd>F</kbd> fullscreen. Slides with animations are split into steps so nothing covers anything else — the strip shows every step at once.</p>
+          <div class="grid-head">
+            <h2>All slides</h2>
+            <label class="check"><input type="checkbox" id="open-last"> Open slides at their last step</label>
+          </div>
+          <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+
+        <!-- search results -->
+        <div id="search-view" hidden>
+          <div class="tx-status" id="search-status"></div>
+          <div class="thumb-grid" id="search-grid"></div>
+        </div>
+
+        <!-- document viewer -->
+        <div id="doc-view" hidden>
+          <div class="doc-pages" id="doc-pages"></div>
         </div>
       </div>
     </div>
@@ -168,6 +237,7 @@
   <script src="vendor/highlight/highlight.min.js"></script>
   <script src="js/content.js"></script>
   <script src="js/lectures-player.js"></script>
+  <script src="js/materials-view.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

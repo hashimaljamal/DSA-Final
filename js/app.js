@@ -109,7 +109,7 @@
   }
 
   /* ---------- tabs ---------- */
-  const TABS = ['notes', 'lectures', 'practice', 'summary', 'cheatsheet'];
+  const TABS = ['notes', 'lectures', 'materials', 'practice', 'summary', 'cheatsheet'];
   const tabButtons = document.querySelectorAll('.tabs button');
   const rendered = {};
 
@@ -150,6 +150,8 @@
       groupCheatBlocks(body);
     } else if (name === 'practice') {
       initPractice();
+    } else if (name === 'materials') {
+      if (window.initMaterials) window.initMaterials();
     } else if (name === 'lectures') {
       if (window.initLectures) window.initLectures();
     }
@@ -652,11 +654,14 @@
         .find(x => x.textContent.trim().startsWith(prefix));
       if (h) h.scrollIntoView({ behavior: 'auto', block: 'start' });
     },
-    openPractice(lessonKey) {
+    openPractice(lessonKey, sourceKey) {
       showTab('practice', true);
       history.replaceState(null, '', '#practice');
-      P.sources.clear(); META.sources.forEach(x => P.sources.add(x.key));
-      P.lessons.clear(); P.lessons.add(lessonKey);
+      P.sources.clear();
+      if (sourceKey) P.sources.add(sourceKey); else META.sources.forEach(x => P.sources.add(x.key));
+      P.lessons.clear();
+      const keys = String(lessonKey || '').split(',').filter(Boolean);
+      if (keys.length) keys.forEach(k => P.lessons.add(k)); else META.lessons.forEach(x => P.lessons.add(x.key));
       syncChecks(); persist(); renderQuestions();
       window.scrollTo(0, 0);
     }
