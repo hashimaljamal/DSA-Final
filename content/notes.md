@@ -1178,6 +1178,19 @@ Linear structures (arrays, vectors, lists, stacks, queues) arrange data in a sin
 
 **Depth vs height (Final practice Q1):** depth counts edges *down from the root to the node*; height counts edges *from the node down to its deepest leaf*. Depth looks up, height looks down.
 
+```tree
+compare
+nest: A(B(D,E(I,J),F),C(G(K),H))
+hl: A
+labels: A=0 B=1 C=1 D=2 E=2 F=2 G=2 H=2 I=3 J=3 K=3
+title: depth = edges up to the root (badge)
+---
+nest: A(B(D,E(I,J),F),C(G(K),H))
+hl: A
+labels: A=3 B=2 C=2 D=0 E=1 F=0 G=1 H=0 I=0 J=0 K=0
+title: height = longest path down to a leaf (badge)
+```
+
 ### Binary trees
 
 A binary tree is a tree in which every node has **at most 2 children**, each labelled left or right. Recursive definition: a binary tree is either **empty**, or a root node with a left binary subtree and a right binary subtree (either may be empty).
@@ -1197,6 +1210,21 @@ Applications: **expression trees** (leaves = operands, internal nodes = operator
 - The lecture calls perfect and complete trees **balanced**.
 - Perfect = most nodes for its height, lowest height for its nodes. Skewed = fewest nodes for its height, highest height (n − 1).
 
+```tree
+compare
+nest: A(B,C(D,E))
+title: full (0 or 2 children)
+---
+array: A B C D E F G
+title: perfect (full, leaves on one level)
+---
+array: A B C D E F
+title: complete (last level filled from the left)
+---
+nest: A(-,B(-,C(-,D)))
+title: right-skewed (a path)
+```
+
 ### Formulas
 
 | Quantity | Value |
@@ -1212,6 +1240,12 @@ Applications: **expression trees** (leaves = operands, internal nodes = operator
 | Any binary tree with n nodes: max height | n − 1 (skewed) |
 
 **Practice answers:** a perfect tree with 63 nodes has 2^(h+1) − 1 = 63 → h = **5**, and depth 5 holds 2^5 = **32** nodes. A perfect tree of height 3 has 15 nodes, 8 leaves, 7 internal nodes.
+
+```tree
+array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+new: 8 9 10 11 12 13 14 15
+title: perfect tree of height 3: 2⁴ − 1 = 15 nodes, 2³ = 8 leaves (green), 7 internal
+```
 
 ### Representations
 
@@ -1243,7 +1277,19 @@ private:
 
 Example: \[99, 45, 85, 40, 25, 47, 53, 20, 15, 10\] → 99's children are 45 (index 1) and 85 (index 2); 40 (index 3) has children 20 (7) and 15 (8); 25 (index 4) has left child 10 (9).
 
+```heap
+array: 99 45 85 40 25 47 53 20 15 10
+hl: 3
+new: 7 8
+title: index 3 (40): children at 2·3+1 = 7 and 2·3+2 = 8; parent at (3−1)/2 = 1
+```
+
 Array form is simple and ideal for **perfect or complete** trees (no gaps — this is why heaps use it). For sparse or skewed trees it **wastes space**: a right-skewed tree of height h needs 2^(h+1) − 1 slots for only h + 1 nodes.
+
+```heap
+array: A - B - - - C - - - - - - - D
+title: right-skewed tree of height 3: 4 nodes need 15 array slots
+```
 
 ### Depth-first traversals (recursive)
 
@@ -1270,15 +1316,40 @@ void inorder(const Node* node) {
 - Inorder: **4 3 5 2 6 1 8 7 9**
 - Postorder: **4 5 3 6 2 8 9 7 1**
 
+```tree
+compare
+nest: 1(2(3(4,5),6),7(8,9))
+labels: 1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8 9=9
+title: preorder: badge = visit order
+---
+nest: 1(2(3(4,5),6),7(8,9))
+labels: 4=1 3=2 5=3 2=4 6=5 1=6 8=7 7=8 9=9
+title: inorder
+---
+nest: 1(2(3(4,5),6),7(8,9))
+labels: 4=1 5=2 3=3 6=4 2=5 8=6 9=7 7=8 1=9
+title: postorder
+```
+
 **Second example** (A root; B, C children; D, E under B; H under E; F, G under C; I, J under G):
 
 - Preorder: A B D E H C F G I J
 - Inorder: D B H E A F C I G J
 - Postorder: D H E B F I J G C A
 
+```tree
+nest: A(B(D,E(H,-)),C(F,G(I,J)))
+title: second example (H is E’s left child)
+```
+
 Tricks: preorder always starts with the root, postorder always ends with it. In inorder, the root splits the list into the left subtree (before) and right subtree (after). On an expression tree, inorder gives infix, preorder gives prefix, postorder gives postfix.
 
 **Final practice Q11:** if preorder and inorder are identical, "visit root, then left" must equal "left, then root" at every node, which only works when no node has a left child → the tree is **right-skewed** (or a single node).
+
+```tree
+nest: 1(-,2(-,3(-,4)))
+title: right-skewed: preorder = inorder = 1 2 3 4
+```
 
 ### Breadth-first (level-order) traversal
 
@@ -1327,9 +1398,23 @@ int leaves(Node* v) {
 
 Returning −1 for an empty tree makes a leaf's height 1 + max(−1, −1) = 0, matching the definition. Destroying a tree must be **postorder** (delete both children before the parent).
 
+```tree
+nest: A(B(D,E),C(-,F(G,-)))
+labels: A=3 B=1 C=2 D=0 E=0 F=1 G=0
+new: D E G
+title: height() of each node (badge); leaves() = 3 (green); count() = 7
+```
+
 ### More from the tree lectures
 
 **The lecture's example tree** (used for every definition): A is the root with children B and C. B has children D, E, F; E has children I, J. C has children G, H; G has child K.
+
+```tree
+nest: A(B(D,E(I,J),F),C(G(K),H))
+hl: A
+new: D I J F K H
+title: root A (blue) · leaves D, I, J, F, K, H (green) · internal A, B, C, E, G
+```
 
 | Question | Answer |
 | --- | --- |
@@ -1363,6 +1448,11 @@ Returning −1 for an empty tree makes a leaf's height 1 + max(−1, −1) = 0, 
 
 **Small traversal example from the lecture** (1 root; 2 left, 3 right; 4 and 5 under 2):
 
+```tree
+nest: 1(2(4,5),3)
+title: inorder 4 2 5 1 3 · preorder 1 2 4 5 3 · postorder 4 5 2 3 1
+```
+
 - Inorder: 4 2 5 1 3
 - Postorder: 4 5 2 3 1
 - Preorder: 1 2 4 5 3
@@ -1370,6 +1460,12 @@ Returning −1 for an empty tree makes a leaf's height 1 + max(−1, −1) = 0, 
 Inorder, preorder and postorder only make sense for **binary** trees. Level order (BFS) works for any tree (binary, ternary, general).
 
 **Slides' BFS example** (A has children B, G, C; B has D, F; G has N; C has H; D has J; F has K, L; H has O). Step by step:
+
+```tree
+nest: A(B(D(J),F(K,L)),G(N),C(H(O)))
+labels: A=1 B=2 G=3 C=4 D=5 F=6 N=7 H=8 J=9 K=10 L=11 O=12
+title: level order: badge = dequeue order
+```
 
 | Dequeue | Visited so far | Queue after enqueuing children |
 | --- | --- | --- |
@@ -1419,15 +1515,49 @@ A BST is a binary tree ordered so that every key in a node's left subtree is sma
 - Every subtree is itself a BST. (The course's code ignores duplicate keys.)
 - **Inorder traversal of a BST lists the keys in ascending sorted order.** That is why it is called a *search* tree, and it is the fastest way to check your drawn BST.
 
+```tree
+compare
+bst: 50 30 70 20 40 60 80
+title: every key left of 50 is smaller, every key right is larger; inorder 20 30 40 50 60 70 80
+```
+
 ### Predecessor and successor
 
 - **In-order predecessor** of a node = the key just before it in inorder = the **maximum (rightmost) key of its left subtree**.
 - **In-order successor** = the key just after it in inorder = the **minimum (leftmost) key of its right subtree**.
 - **Min of the whole tree** = keep going left from the root. **Max** = keep going right. Only one path is searched.
 
+```tree
+compare
+nest: 7(4(2(-,3),6(5,-)),12(9(8,11),19(15,20)))
+hl: 7
+new: 6 8
+path: 7 4 6
+title: predecessor of 7 = 6 (max of left subtree)
+---
+nest: 7(4(2(-,3),6(5,-)),12(9(8,11),19(15,20)))
+hl: 7
+new: 8
+path: 7 12 9 8
+title: successor of 7 = 8 (min of right subtree)
+```
+
 ### Search
 
 Start at the root. If key == node, found. If key < node go left; if key > node go right. Reaching nullptr means not found.
+
+```tree
+compare
+nest: 7(4(2(-,3),6(5,-)),12(9(8,11),19(15,20)))
+hl: 11
+path: 7 12 9 11
+title: find 11: 11 > 7 right · 11 < 12 left · 11 > 9 right → found
+---
+nest: 7(4(2(-,3),6(5,-)),12(9(8,11),19(15,20)))
+del: 10
+path: 7 12 9 11
+title: find 10: 7 → 12 → 9 → 11, then 11’s left is null → not found
+```
 
 ```cpp
 bool find(const Node* n, const T& key) const {
@@ -1441,6 +1571,16 @@ bool find(const Node* n, const T& key) const {
 ### Insert (and build = insert repeatedly)
 
 Search for the key; where the search falls off the tree (a nullptr), attach the new node as a leaf. Nothing shifts. The **first** value inserted becomes the root, and insertion order decides the shape.
+
+```tree
+bst: 50 30 70 20 40 60 80
+title: before
+---
+bst: 50 30 70 20 40 60 80 35
+new: 35
+path: 50 30 40 35
+title: insert 35: 35 < 50 left · 35 > 30 right · 35 < 40 left → empty, attach
+```
 
 ```cpp
 Node* insert(Node* n, const T& key) {
@@ -1458,6 +1598,38 @@ Node* insert(Node* n, const T& key) {
 | 1 | No children (leaf) | Set the parent's pointer to nullptr and delete it |
 | 2 | One child | Replace the node by its child: the parent now points to the child |
 | 3 | Two children | Copy the **in-order predecessor** (max of left subtree) into the node, then recursively delete that predecessor from the left subtree (it has at most one child, so it is case 1 or 2) |
+
+```tree
+bst: 50 30 70 20 40 60 35
+del: 20
+title: case 1: delete leaf 20
+---
+bst: 50 30 70 40 60 35
+title: 30’s left pointer becomes null
+```
+
+```tree
+bst: 50 30 70 20 40 60 35
+del: 70
+title: case 2: delete 70 (one child, 60)
+---
+bst: 50 30 60 20 40 35
+new: 60
+title: 50 now points straight to 60
+```
+
+```tree
+bst: 50 30 70 20 40 60 35
+del: 50
+hl: 40
+path: 50 30 40
+title: case 3: delete 50; predecessor = max of left subtree = 40
+---
+bst: 40 30 70 20 35 60
+new: 40
+hl: 35
+title: copy 40 into the root, then delete old 40 (case 2: its child 35 moves up)
+```
 
 **Which replacement?** The lecture slides and hand examples use the **predecessor** (largest key in the left subtree): e.g. delete 10 → copy 5 up, delete 5; delete 94 → copy 24 up, then 24 (one child) is replaced by 11; delete 88 → copy 82 up, then 82's one child 76 takes its place. The lecture video states this rule outright, so on the exam always use the predecessor. (One C++ code slide uses the successor instead, but the video never goes through it.)
 
@@ -1491,6 +1663,15 @@ The destructor uses a **postorder** `destroy(n)`: destroy left, destroy right, t
 
 Inserting 1, 2, 3, 4, 5 in order builds a right-skewed BST, which is just a linked list.
 
+```tree
+compare
+bst: 4 2 6 1 3 5 7
+title: insert 4 2 6 1 3 5 7 → height 2: O(log n)
+---
+bst: 1 2 3 4 5 6 7
+title: insert 1 2 3 4 5 6 7 (sorted) → height 6: O(n)
+```
+
 ### Worked answer: Final practice Q12
 
 **Insert 15, 10, 20, 8, 12, 17, 25, 6, 11, 13, 16** (left tree in the picture).
@@ -1515,6 +1696,11 @@ Check: the final inorder is 6 8 11 12 13 16 17 20 25, still sorted.
 
 **The slides' example BST:** 7 is the root. Left: 4, with children 2 (right child 3) and 6 (left child 5). Right: 12, with children 9 (children 8 and 11) and 19 (children 15 and 20). Inorder: 2 3 4 5 6 7 8 9 11 12 15 19 20.
 
+```tree
+nest: 7(4(2(-,3),6(5,-)),12(9(8,11),19(15,20)))
+title: the slides’ example BST (inorder 2 3 4 5 6 7 8 9 11 12 15 19 20)
+```
+
 | Node | Predecessor (max of left subtree) | Successor (min of right subtree) |
 | --- | --- | --- |
 | 7 | 6 | 8 |
@@ -1532,6 +1718,12 @@ Check: the final inorder is 6 8 11 12 13 16 17 20 25, still sorted.
 - 15 left of 20; 13 left of 15.
 - Height 4 (10 → 12 → 20 → 15 → 13). Inorder check: 4 5 7 8 10 12 13 15 20.
 
+```tree
+bst: 10 12 5 4 20 8 7 15 13
+path: 10 12 20 15 13
+title: insert 10, 12, 5, 4, 20, 8, 7, 15, 13 → height 4 (highlighted path)
+```
+
 Building from an array or a queue = take elements one by one (index 0 to n − 1, or dequeue) and call insert on each.
 
 **Deletion examples from the slides (tree: 94 root; 10 and 97 its children; 5 and 24 under 10; 11 under 24; 17 under 11):**
@@ -1544,6 +1736,32 @@ Building from an array or a queue = take elements one by one (index 0 to n − 1
 | 10 | 3 (two children) | Predecessor = max of left subtree = 5; copy 5 into 10's node, then delete the old 5 (a leaf) |
 | 88 (another tree) | 3 | Predecessor 82 is copied up; old 82 has one child, 76, which takes its place under 65 |
 | 94 | 3 | Predecessor = 24 (max of left subtree); copy up; old 24 had one child, so 10 now points directly to 11 |
+
+```tree
+bst: 94 10 97 5 24 11 17
+title: the slides’ tree
+---
+bst: 94 10 97 5 24 11 17
+del: 10
+hl: 5
+title: delete 10 → predecessor 5
+---
+bst: 94 5 97 24 11 17
+new: 5
+title: 5 copied up, old 5 (leaf) removed
+```
+
+```tree
+bst: 94 10 97 5 24 11 17
+del: 94
+hl: 24
+path: 94 10 24
+title: delete 94 → predecessor 24
+---
+bst: 24 10 97 5 11 17
+new: 24 11
+title: 24 copied up; old 24’s child 11 takes its place
+```
 
 In case 3 nothing is physically moved: only the **key value** is copied into the node, then the predecessor's node is removed using case 1 or 2.
 
@@ -1578,6 +1796,20 @@ A priority queue serves the element with the **highest priority first**, not fir
 
 A heap is *not* sorted: there is no ordering between siblings or between left and right subtrees. To check "is this a heap?", first check it is complete, then check every parent against its children.
 
+```tree
+compare
+array: 9 7 8 3 5 6
+title: max-heap: complete, every parent ≥ its children
+---
+array: 9 7 8 3 - 6
+hl: 7
+title: not complete (gap under 7) → not a heap
+---
+array: 9 7 8 10 5 6
+del: 10
+title: complete, but 10 > parent 7 → not a max-heap
+```
+
 ### Array layout (0-based)
 
 |  | Formula |
@@ -1591,6 +1823,17 @@ A heap is *not* sorted: there is no ordering between siblings or between left an
 | Height | ⌊log₂ n⌋ |
 
 Example max-heap: \[99, 45, 85, 40, 25, 47, 53, 20, 15\]. Example min-heap: \[3, 20, 50, 40, 25, 99, 53, 55, 48\].
+
+```heap
+compare
+array: 99 45 85 40 25 47 53 20 15
+hl: 0 1 2 3
+new: 4 5 6 7 8
+title: max-heap, n = 9: internal 0…3 (blue), leaves ⌊9/2⌋ = 4…8 (green)
+---
+array: 3 20 50 40 25 99 53 55 48
+title: min-heap: every parent ≤ its children
+```
 
 ### Shift-up (sift-up / bubble-up)
 
@@ -1636,6 +1879,26 @@ void insert(const T& key) {
 
 Slide example: insert 15 into \[16, 14, 10, 8, 7, 9, 3, 2, 4, 1\] → placed at index 10 (parent index 4 = 7) → swap with 7 → now at index 4 (parent 14) → swap → index 1 (parent 16) stop. Result \[16, 15, 10, 8, 14, 9, 3, 2, 4, 1, 7\].
 
+```heap
+array: 16 14 10 8 7 9 3 2 4 1 15
+new: 10
+title: place 15 at the end (index 10)
+---
+array: 16 14 10 8 7 9 3 2 4 1 15
+hl: 10
+swap: 4 10
+title: 15 > parent 7 → swap
+---
+array: 16 14 10 8 15 9 3 2 4 1 7
+hl: 4
+swap: 1 4
+title: 15 > parent 14 → swap
+---
+array: 16 15 10 8 14 9 3 2 4 1 7
+new: 1
+title: 15 ≤ parent 16 → stop
+```
+
 ### Delete / extractMax — O(log n)
 
 ```cpp
@@ -1656,6 +1919,31 @@ T remove(int i) {
 Removing at an arbitrary index needs **both** calls because the moved-in last element might be bigger than the new parent or smaller than the new children. For extractMax (i = 0) only shift-down can act.
 
 Slide example: delete(0) from \[16, 14, 10, 8, 7, 9, 3, 2, 4, 1\] → 1 moves to the root → shift-down: swap with 14, then 8, then 4 → \[14, 8, 10, 4, 7, 9, 3, 2, 1\].
+
+```heap
+array: 1 14 10 8 7 9 3 2 4
+hl: 0
+title: remove 16; last element 1 fills index 0
+---
+array: 1 14 10 8 7 9 3 2 4
+hl: 0
+swap: 0 1
+title: 1: children 14, 10 → swap with larger 14
+---
+array: 14 1 10 8 7 9 3 2 4
+hl: 1
+swap: 1 3
+title: 1: children 8, 7 → swap with larger 8
+---
+array: 14 8 10 1 7 9 3 2 4
+hl: 3
+swap: 3 8
+title: 1: children 2, 4 → swap with larger 4
+---
+array: 14 8 10 4 7 9 3 2 1
+new: 8
+title: leaf → stop
+```
 
 ### Operation costs
 
@@ -1681,10 +1969,45 @@ Insert 12, 7, 15, 3, 18, 9, 20 into an empty max-heap.
 | 9 | \[18, 15, 12, 3, 7, 9\] | 9 < 12, stays |
 | 20 | \[20, 15, 18, 3, 7, 9, 12\] | 20 > 12 swap, 20 > 18 swap |
 
+```heap
+array: 20 15 18 3 7 9 12
+title: after inserting 12, 7, 15, 3, 18, 9, 20
+```
+
 | Operation | Returns | Array after |
 | --- | --- | --- |
 | deleteMax() | **20** | 12 moves to root → larger child 18 → swap → **\[18, 15, 12, 3, 7, 9\]** |
 | deleteMax() | **18** | 9 moves to root → larger child 15 → swap; 9 > 3 and 7, stop → **\[15, 9, 12, 3, 7\]** |
+
+```heap
+array: 12 15 18 3 7 9
+hl: 0
+title: remove 20; last element 12 fills index 0
+---
+array: 12 15 18 3 7 9
+hl: 0
+swap: 0 2
+title: 12: children 15, 18 → swap with larger 18
+---
+array: 18 15 12 3 7 9
+new: 2
+title: 12 beats its children → stop
+```
+
+```heap
+array: 9 15 12 3 7
+hl: 0
+title: remove 18; last element 9 fills index 0
+---
+array: 9 15 12 3 7
+hl: 0
+swap: 0 1
+title: 9: children 15, 12 → swap with larger 15
+---
+array: 15 9 12 3 7
+new: 1
+title: 9 beats its children → stop
+```
 
 ### Worked answer: Final practice Heap Q3
 
@@ -1693,11 +2016,59 @@ Max-heap \[40, 25, 30, 15, 20, 9, 12\]. The question counts positions **from 1**
 - **(a) 20 → 45** (0-based index 4, an increase → shift-up): parent 25 → swap → \[40, 45, 30, 15, 25, 9, 12\]; parent 40 → swap → **\[45, 40, 30, 15, 25, 9, 12\]**.
 - **(b) root 40 → 10** (a decrease → shift-down): children 25, 30 → swap with 30 → \[30, 25, 10, 15, 20, 9, 12\]; children 9, 12 → swap with 12 → **\[30, 25, 12, 15, 20, 9, 10\]**.
 
+```heap
+array: 10 25 30 15 20 9 12
+hl: 0
+swap: 0 2
+title: 10: children 25, 30 → swap with larger 30
+---
+array: 30 25 10 15 20 9 12
+hl: 2
+swap: 2 6
+title: 10: children 9, 12 → swap with larger 12
+---
+array: 30 25 12 15 20 9 10
+new: 6
+title: leaf → stop
+```
+
+```heap
+array: 40 25 30 15 45 9 12
+hl: 4
+swap: 1 4
+title: 45 > parent 25 → swap
+---
+array: 40 45 30 15 25 9 12
+hl: 1
+swap: 0 1
+title: 45 > parent 40 → swap
+---
+array: 45 40 30 15 25 9 12
+new: 0
+title: reached the root
+```
+
 Rule of thumb for a max-heap: key **goes up → shift-up**, key **goes down → shift-down** (reverse both for a min-heap).
 
 ### Shift-down example from the slides
 
 &#91;16, 4, 10, 14, 7, 9, 3, 2, 8, 1\] with shift-down(1): 4's children are 14 and 7 → swap with 14 → 4 now at index 3, children 2 and 8 → swap with 8 → \[16, 14, 10, 8, 7, 9, 3, 2, 4, 1\].
+
+```heap
+array: 16 4 10 14 7 9 3 2 8 1
+hl: 1
+swap: 1 3
+title: 4: children 14, 7 → swap with larger 14
+---
+array: 16 14 10 4 7 9 3 2 8 1
+hl: 3
+swap: 3 8
+title: 4: children 2, 8 → swap with larger 8
+---
+array: 16 14 10 8 7 9 3 2 4 1
+new: 8
+title: leaf → stop
+```
 
 ### More from the heap lecture
 
@@ -1718,6 +2089,11 @@ Rule of thumb for a max-heap: key **goes up → shift-up**, key **goes down → 
 
 **Checking “is it a heap?”:** first check it is complete (not complete → not a heap, stop). Then check every parent against its children. The slides' tree with 6 at the root, 5 and 3 below, 2 and 4 under 5, and 1 under 3 is complete and a valid max-heap.
 
+```tree
+array: 6 5 3 2 4 1
+title: the slides’ tree: complete, and every parent ≥ its children → valid max-heap
+```
+
 **Getting the max of a max-heap (or the min of a min-heap) is O(1):** return a\[0\]. A heap beats a plain array or vector, where insert and delete cost O(n) because of shifting.
 
 **Max-heap vs min-heap code:** the same, with every > in the comparisons flipped to <.
@@ -1732,6 +2108,29 @@ Rule of thumb for a max-heap: key **goes up → shift-up**, key **goes down → 
 | \[20, 17, 9, 10, 11, 4, 5, 3, 7, 5\] | H\[1\] = 3 | Shift-down: larger child 11 → swap; then only child 5 → swap | \[20, 11, 9, 10, 5, 4, 5, 3, 7, 3\] | 2 |
 | \[16, 14, 10, 8, 7, 9, 3, 2, 4, 1\] | H\[8\] = 15 | Shift-up: swap with 8, then 14; 16 is bigger, stop | \[16, 15, 10, 14, 7, 9, 3, 2, 8, 1\] | 2 |
 | \[4, 14, 7, 2, 8, 1\] (slide) | shift-down(0) | Larger child 14 → swap; 4's children 2 and 8 → swap with 8 | \[14, 8, 7, 2, 4, 1\] | 2 |
+
+First row, drawn: H\[9\] = 25, then shift-up.
+
+```heap
+array: 20 17 9 10 11 4 5 3 7 25
+hl: 9
+swap: 4 9
+title: 25 > parent 11 → swap
+---
+array: 20 17 9 10 25 4 5 3 7 11
+hl: 4
+swap: 1 4
+title: 25 > parent 17 → swap
+---
+array: 20 25 9 10 17 4 5 3 7 11
+hl: 1
+swap: 0 1
+title: 25 > parent 20 → swap
+---
+array: 25 20 9 10 17 4 5 3 7 11
+new: 0
+title: reached the root
+```
 
 The bounds check `l < n` / `r < n` in shift-down stops at a leaf: once 2i + 1 ≥ n the node has no children, so the loop breaks.
 
@@ -1771,6 +2170,25 @@ n = |V| (vertices), m = |E| (edges). Applications: computer networks, flight rou
 | **Complete graph Kₙ** | Every pair of vertices is adjacent |
 | Sparse / dense | m = O(n) / m = O(n²) |
 
+```graph
+compare
+edges: A-B A-C B-C C-D
+pos: A 0 0, B 1.4 0, C 0.7 1, D 2.1 1
+title: undirected
+---
+edges: A>B A>C C>B C>D
+pos: A 0 0, B 1.4 0, C 0.7 1, D 2.1 1
+title: directed (digraph)
+---
+edges: A-B:4 A-C:2 B-C:5 C-D:3
+pos: A 0 0, B 1.4 0, C 0.7 1, D 2.1 1
+title: weighted
+---
+edges: A-A A-B B-C
+pos: A 0 0.5, B 1.2 0, C 1.2 1
+title: self-loop A–A → not simple
+```
+
 ### Edge-count facts
 
 - Undirected complete graph: **m = n(n − 1)/2**. Directed complete: **m = n(n − 1)**. K₄: 6 undirected, 12 directed.
@@ -1779,11 +2197,29 @@ n = |V| (vertices), m = |E| (edges). Applications: computer networks, flight rou
 - A connected graph needs at least **n − 1** edges (exactly n − 1 with no cycle = a tree).
 - For an O(n + m) algorithm: sparse (m ≈ n) → O(n); dense (m ≈ n²) → O(n²).
 
+```graph
+compare
+edges: A-B A-C A-D B-C B-D C-D
+pos: A 0 0, B 1.2 0, C 0 1.2, D 1.2 1.2
+title: K₄ undirected: 4·3/2 = 6 edges
+---
+edges: A>B B>A A>C C>A A>D D>A B>C C>B B>D D>B C>D D>C
+pos: A 0 0, B 1.4 0, C 0 1.4, D 1.4 1.4
+title: K₄ directed: 4·3 = 12 edges
+```
+
 ### Adjacency matrix
 
 A |V| × |V| array: A\[i\]\[j\] = 1 if (i, j) ∈ E, else 0. For an undirected graph the matrix is **symmetric** (A = Aᵀ).
 
 Slide digraph (edges a→b, a→c, a→d, b→c, c→d):
+
+```graph
+edges: a>b a>c a>d b>c c>d
+pos: a 0 0, b 1.4 0, c 1.4 1.2, d 0 1.2
+labels: a=0 b=1 c=2 d=2
+title: out-degree a = 3 (row a); in-degree (badge) = column sums
+```
 
 |  | a | b | c | d |
 | --- | --- | --- | --- | --- |
@@ -1894,6 +2330,13 @@ Depth-first search (DFS) was named in the course overview, but the lecture cover
 
 **Defaults:** if a question doesn't say directed or undirected, assume a **simple undirected** graph. A graph is written as two sets, e.g. V = {a, b, c, d, e} and E = {(a,b), (a,c), (a,d), (b,e), (c,d), (c,e), (d,e)} — 5 vertices, 7 edges. In an undirected graph you list each edge once, and it counts both ways. In a digraph each listed edge is one direction only: E = {(X,Y), (Y,X), (Z,Y)} has Y adjacent to Z but not Z adjacent to Y.
 
+```graph
+edges: a-b a-c a-d b-e c-d c-e d-e
+pos: a 0 0, b 1.5 0, c 0.75 0.8, d 0 1.6, e 1.5 1.6
+hledges: a-b b-e e-d d-a
+title: V = {a, b, c, d, e}, 7 edges; highlighted: simple cycle abeda
+```
+
 **Path examples from the slides** (graph above): abedc is a path; abedce is a path; cdeb is a path; acde is a path; cdec is a closed path (a cycle). bca is **not** a path (no b–c edge), and neither is abec. For cycles: abeda is a simple cycle; abeceda is a cycle but not simple; abedc is not a cycle.
 
 **Connectivity examples:** in a connected graph, 1 can reach 4 through 1–2–3–4 even with no direct edge. If even one vertex can't be reached from another, the graph is disconnected.
@@ -1912,6 +2355,12 @@ Depth-first search (DFS) was named in the course overview, but the lecture cover
 
 Weighted undirected example from the slides (edges A–B 6, A–C 7, A–D 5, B–C 4, C–D 3). The diagonal is 0 and a missing edge is ∞:
 
+```graph
+edges: A-B:6 A-C:7 A-D:5 B-C:4 C-D:3
+pos: A 0 0, B 1.6 0, C 1.6 1.3, D 0 1.3
+title: no B–D edge → ∞ in the matrix
+```
+
 | from \\ to | A | B | C | D |
 | --- | --- | --- | --- | --- |
 | A | 0 | 6 | 7 | 5 |
@@ -1924,6 +2373,15 @@ The directed version of the same picture is not symmetric (e.g. C → A costs 2 
 **Adjacency list details:** an array or vector of size n, where entry i holds either the head of a linked list or a `vector<int>` of i's neighbours. Each inner vector's size is that vertex's (out-)degree and can range from 0 to n − 1. Checking edge (A, D) means jumping to A in O(1), then searching A's list: O(deg A), worst case O(n). Storage O(n + m): O(n) when sparse, O(n²) when dense.
 
 **BFS example from the lecture** (source 2). Adjacency: 2: 8, 1, 4 · 8: 2, 0, 9 · 1: 3, 7, 9, 2 · 4: 2, 3 · 0: 8 · 9: 8, 1 · 3: 4, 5, 1 · 7: 1, 6 · 5: 3 · 6: 7.
+
+```graph
+edges: 2-8 2-1 2-4 8-0 8-9 1-3 1-7 1-9 4-3 3-5 7-6
+pos: 2 2 0, 8 0.6 1, 1 2 1, 4 3.4 1, 0 0 2, 9 1.2 2, 7 2.2 2, 3 3.2 2, 6 2.2 3, 5 3.2 3
+hl: 2
+labels: 2=1 8=2 1=3 4=4 0=5 9=6 3=7 7=8 5=9 6=10
+hledges: 2-8 2-1 2-4 8-0 8-9 1-3 1-7 3-5 7-6
+title: BFS from 2: badge = visit order; highlighted edges = BFS tree
+```
 
 | Dequeue | Newly enqueued (marked visited) | Queue afterwards |
 | --- | --- | --- |

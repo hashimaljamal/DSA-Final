@@ -23,6 +23,70 @@
     - deleteMax() returns **20**: move the last element (12) to the root, then shift down with the larger child 18 → **[18, 15, 12, 3, 7, 9]**
     - deleteMax() returns **18**: move 9 to the root, swap with 15; 9 > 3 and 7, so stop → **[15, 9, 12, 3, 7]**
 
+    ```heap
+    array: 12
+    new: 0
+    title: after insert 12
+    ---
+    array: 12 7
+    new: 1
+    title: after insert 7
+    ---
+    array: 15 7 12
+    new: 0
+    title: after insert 15
+    ---
+    array: 15 7 12 3
+    new: 3
+    title: after insert 3
+    ---
+    array: 18 15 12 3 7
+    new: 0
+    title: after insert 18
+    ---
+    array: 18 15 12 3 7 9
+    new: 5
+    title: after insert 9
+    ---
+    array: 20 15 18 3 7 9 12
+    new: 0
+    title: after insert 20
+    ```
+
+    deleteMax() #1:
+
+    ```heap
+    array: 12 15 18 3 7 9
+    hl: 0
+    title: remove 20; last element 12 fills index 0
+    ---
+    array: 12 15 18 3 7 9
+    hl: 0
+    swap: 0 2
+    title: 12: children 15, 18 → swap with larger 18
+    ---
+    array: 18 15 12 3 7 9
+    new: 2
+    title: 12 beats its children → stop
+    ```
+
+    deleteMax() #2:
+
+    ```heap
+    array: 9 15 12 3 7
+    hl: 0
+    title: remove 18; last element 9 fills index 0
+    ---
+    array: 9 15 12 3 7
+    hl: 0
+    swap: 0 1
+    title: 9: children 15, 12 → swap with larger 15
+    ---
+    array: 15 9 12 3 7
+    new: 1
+    title: 9 beats its children → stop
+    ```
+
 - id: hp-final-q2
   source: final
   lesson: heap
@@ -33,6 +97,18 @@
     In **siftUp** the only possible violation is child vs **parent**: one comparison.
 
     In **siftDown** the node has up to two children. One comparison finds the **larger child**, and a second compares it with the node.
+
+    ```heap
+    compare
+    array: 40 25 30 15 20
+    hl: 0
+    title: shift-down at 40? compare 25 vs 30 (1), then the larger 30 vs the node (2)
+    ---
+    array: 40 25 30 15 50
+    hl: 4
+    swap: 1 4
+    title: shift-up at 50: one comparison with the parent 25
+    ```
 
 - id: hp-final-q3
   source: final
@@ -46,6 +122,11 @@
     (b) Starting again from the initial heap, the key at index 1 is decreased from 40 to 10. Show the heap after restoring it.
 
     (The question counts positions from 1.)
+
+    ```heap
+    array: 40 25 30 15 20 9 12
+    title: the max-heap
+    ```
   a: |
     (a) 20 sits at 0-based index 4. It increased, so **shift-up**: swap with the parent 25 (index 1), then with 40 (index 0).
     **[45, 40, 30, 15, 25, 9, 12]**
@@ -53,16 +134,79 @@
     (b) The root decreased to 10, so **shift-down**: the children are 25 and 30, so swap with 30. Now at index 2, the children are 9 and 12, so swap with 12.
     **[30, 25, 12, 15, 20, 9, 10]**
 
+    (a)
+
+    ```heap
+    array: 40 25 30 15 45 9 12
+    hl: 4
+    swap: 1 4
+    title: 45 > parent 25 → swap
+    ---
+    array: 40 45 30 15 25 9 12
+    hl: 1
+    swap: 0 1
+    title: 45 > parent 40 → swap
+    ---
+    array: 45 40 30 15 25 9 12
+    new: 0
+    title: reached the root
+    ```
+
+    (b)
+
+    ```heap
+    array: 10 25 30 15 20 9 12
+    hl: 0
+    swap: 0 2
+    title: 10: children 25, 30 → swap with larger 30
+    ---
+    array: 30 25 10 15 20 9 12
+    hl: 2
+    swap: 2 6
+    title: 10: children 9, 12 → swap with larger 12
+    ---
+    array: 30 25 12 15 20 9 10
+    new: 6
+    title: leaf → stop
+    ```
+
 - id: hp-lec-shiftup-25
   source: lecture
   lesson: heap
   ref: Slide 17
   q: |
     The max-heap is [20, 17, 9, 10, 11, 4, 5, 3, 7, 5]. H[9] is changed to 25. Restore the heap, give the final array, and count the shift operations.
+
+    ```heap
+    array: 20 17 9 10 11 4 5 3 7 5
+    hl: 9
+    title: H[9] is the highlighted 5
+    ```
   a: |
     Shift-up from index 9: the parent at 4 is 11 → swap; the parent at 1 is 17 → swap; the parent at 0 is 20 → swap.
 
     **[25, 20, 9, 10, 17, 4, 5, 3, 7, 11]**, **3 shifts** (indices 9, 4, 1, 0 changed).
+
+    ```heap
+    array: 20 17 9 10 11 4 5 3 7 25
+    hl: 9
+    swap: 4 9
+    title: 25 > parent 11 → swap
+    ---
+    array: 20 17 9 10 25 4 5 3 7 11
+    hl: 4
+    swap: 1 4
+    title: 25 > parent 17 → swap
+    ---
+    array: 20 25 9 10 17 4 5 3 7 11
+    hl: 1
+    swap: 0 1
+    title: 25 > parent 20 → swap
+    ---
+    array: 25 20 9 10 17 4 5 3 7 11
+    new: 0
+    title: reached the root
+    ```
 
 - id: hp-lec-shiftdown-3
   source: lecture
@@ -70,10 +214,32 @@
   ref: Slide 19
   q: |
     The max-heap is [20, 17, 9, 10, 11, 4, 5, 3, 7, 5]. H[1] is changed to 3. Restore the heap and count the shifts.
+
+    ```heap
+    array: 20 17 9 10 11 4 5 3 7 5
+    hl: 1
+    title: H[1] is the highlighted 17
+    ```
   a: |
     Shift-down from index 1: the children are 10 and 11 → swap with the larger, 11. Now at index 4, the only child is 5 (index 9) → swap.
 
     **[20, 11, 9, 10, 5, 4, 5, 3, 7, 3]**, **2 shifts**.
+
+    ```heap
+    array: 20 3 9 10 11 4 5 3 7 5
+    hl: 1
+    swap: 1 4
+    title: 3: children 10, 11 → swap with larger 11
+    ---
+    array: 20 11 9 10 3 4 5 3 7 5
+    hl: 4
+    swap: 4 9
+    title: 3 < only child 5 → swap
+    ---
+    array: 20 11 9 10 5 4 5 3 7 3
+    new: 9
+    title: leaf → stop
+    ```
 
 - id: hp-lec-insert-15
   source: lecture
@@ -81,10 +247,35 @@
   ref: Slide 23
   q: |
     Insert 15 into the max-heap [16, 14, 10, 8, 7, 9, 3, 2, 4, 1]. Show the steps.
+
+    ```heap
+    array: 16 14 10 8 7 9 3 2 4 1
+    title: the max-heap
+    ```
   a: |
     Place 15 at index 10. Its parent (index 4) is 7 → swap. Now at index 4, its parent (index 1) is 14 → swap. Now at index 1, its parent is 16 → stop.
 
     **[16, 15, 10, 8, 14, 9, 3, 2, 4, 1, 7]** (2 shifts)
+
+    ```heap
+    array: 16 14 10 8 7 9 3 2 4 1 15
+    new: 10
+    title: place 15 at the end (index 10)
+    ---
+    array: 16 14 10 8 7 9 3 2 4 1 15
+    hl: 10
+    swap: 4 10
+    title: 15 > parent 7 → swap
+    ---
+    array: 16 14 10 8 15 9 3 2 4 1 7
+    hl: 4
+    swap: 1 4
+    title: 15 > parent 14 → swap
+    ---
+    array: 16 15 10 8 14 9 3 2 4 1 7
+    new: 1
+    title: 15 ≤ parent 16 → stop
+    ```
 
 - id: hp-lec-delete-0
   source: lecture
@@ -92,10 +283,40 @@
   ref: Slide 25
   q: |
     Perform delete(0) on the max-heap [16, 14, 10, 8, 7, 9, 3, 2, 4, 1].
+
+    ```heap
+    array: 16 14 10 8 7 9 3 2 4 1
+    title: the max-heap
+    ```
   a: |
     Move the last element (1) to the root and shrink the size → [1, 14, 10, 8, 7, 9, 3, 2, 4]. Shift down: swap with 14, then 8, then 4.
 
     **[14, 8, 10, 4, 7, 9, 3, 2, 1]**, returns 16.
+
+    ```heap
+    array: 1 14 10 8 7 9 3 2 4
+    hl: 0
+    title: remove 16; last element 1 fills index 0
+    ---
+    array: 1 14 10 8 7 9 3 2 4
+    hl: 0
+    swap: 0 1
+    title: 1: children 14, 10 → swap with larger 14
+    ---
+    array: 14 1 10 8 7 9 3 2 4
+    hl: 1
+    swap: 1 3
+    title: 1: children 8, 7 → swap with larger 8
+    ---
+    array: 14 8 10 1 7 9 3 2 4
+    hl: 3
+    swap: 3 8
+    title: 1: children 2, 4 → swap with larger 4
+    ---
+    array: 14 8 10 4 7 9 3 2 1
+    new: 8
+    title: leaf → stop
+    ```
 
 - id: hp-lec-exam-style
   source: lecture
@@ -103,10 +324,32 @@
   ref: Heap video (exam hint)
   q: |
     *Exam style.* The array [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] is a max-heap. H[8] is changed to 15. Perform the operations needed to keep the heap property, and say how many shift operations you made.
+
+    ```heap
+    array: 16 14 10 8 7 9 3 2 4 1
+    hl: 8
+    title: H[8] is the highlighted 4
+    ```
   a: |
     Draw the tree first. Index 8 (value 15) has parent index 3 (value 8) → swap. Index 3's parent is index 1 (14) → swap. Index 1's parent is 16 → stop.
 
     **[16, 15, 10, 14, 7, 9, 3, 2, 8, 1]**, **2 shift operations**.
+
+    ```heap
+    array: 16 14 10 8 7 9 3 2 15 1
+    hl: 8
+    swap: 3 8
+    title: 15 > parent 8 → swap
+    ---
+    array: 16 14 10 15 7 9 3 2 8 1
+    hl: 3
+    swap: 1 3
+    title: 15 > parent 14 → swap
+    ---
+    array: 16 15 10 14 7 9 3 2 8 1
+    new: 1
+    title: 15 ≤ parent 16 → stop
+    ```
 
 - id: hp-lec-leaves
   source: lecture
@@ -120,6 +363,19 @@
     - n = 9: leaves **4–8**, internal **0–3**
     - n = 12: leaves **6–11**, internal **0–5**
 
+    ```heap
+    compare
+    array: a b c d e f g h i
+    hl: 0 1 2 3
+    new: 4 5 6 7 8
+    title: n = 9: internal 0–3 (blue), leaves 4–8 (green)
+    ---
+    array: a b c d e f g h i j k l
+    hl: 0 1 2 3 4 5
+    new: 6 7 8 9 10 11
+    title: n = 12: internal 0–5, leaves 6–11
+    ```
+
 - id: hp-lec-properties
   source: lecture
   lesson: heap
@@ -131,6 +387,15 @@
     2. **Order:** for every node x, parent(x) ≥ x.
 
     So the root (index 0) is the **maximum**. For a min-heap the order is reversed, and the root is the minimum.
+
+    ```tree
+    compare
+    array: 90 70 80 20 10 50 60
+    title: max-heap: complete + parent ≥ children; root 90 is the max
+    ---
+    array: 10 20 50 30 40 60 70
+    title: min-heap: parent ≤ children; root 10 is the min
+    ```
 
 - id: hp-new-isheap
   source: new
@@ -144,6 +409,22 @@
     - (b) **Yes**: every parent ≥ its children (80 ≥ 40, 70; 85 ≥ 82, 30).
     - (c) **Yes**: any descending array is a max-heap.
     - (d) **Yes**: duplicates are allowed; 9 ≥ 9 and 9 ≥ 2.
+
+    ```tree
+    compare
+    array: 50 30 40 35 10 45
+    del: 35 45
+    title: (a) no: 35 > 30, 45 > 40
+    ---
+    array: 90 80 85 40 70 82 30
+    title: (b) yes
+    ---
+    array: 10 9 8 7 6 5 4
+    title: (c) yes
+    ---
+    array: 9 9 8 9 2
+    title: (d) yes (duplicates allowed)
+    ```
 
 - id: hp-new-insert-trace
   source: new
@@ -163,11 +444,30 @@
     | 22 | [84, 22, 19, 17, 10, 5, 6, 3] | 2 |
     | 9 | [84, 22, 19, 17, 10, 5, 6, 3, 9] | 0 |
 
+    ```heap
+    array: 84 17 19 3 10 5 6
+    new: 6
+    title: after insert 6
+    ---
+    array: 84 22 19 17 10 5 6 3
+    new: 1
+    title: after insert 22
+    ---
+    array: 84 22 19 17 10 5 6 3 9
+    new: 8
+    title: after insert 9
+    ```
+
 - id: hp-new-extract-3
   source: new
   lesson: heap
   q: |
     Starting from [84, 22, 19, 17, 10, 5, 6, 3, 9], perform deleteMax() three times. Give each returned value and the array after each step.
+
+    ```heap
+    array: 84 22 19 17 10 5 6 3 9
+    title: the starting heap
+    ```
   a: |
     | deleteMax | Returns | Array after | Swaps |
     | --- | --- | --- | --- |
@@ -177,17 +477,54 @@
 
     Each time: move the last element to the root, then shift down by swapping with the larger child.
 
+    ```heap
+    array: 22 17 19 9 10 5 6 3
+    title: after deleteMax → returned 84
+    ---
+    array: 19 17 6 9 10 5 3
+    title: after deleteMax → returned 22
+    ---
+    array: 17 10 6 9 3 5
+    title: after deleteMax → returned 19
+    ```
+
 - id: hp-new-delete-middle
   source: new
   lesson: heap
   q: |
     In the max-heap [100, 50, 90, 20, 45, 85, 80, 10, 15, 42, 44, 70], call `remove(8)` (delete the element at index 8). What happens and why does `remove` call both shift-up and shift-down?
+
+    ```heap
+    array: 100 50 90 20 45 85 80 10 15 42 44 70
+    hl: 8
+    title: index 8 holds 15
+    ```
   a: |
     15 is removed. The last element, 70, moves into index 8 and the size becomes 11. 70 is **bigger** than its parent (20 at index 3) → shift-up: swap with 20, then with 50 (index 1); 100 is bigger, so stop.
 
     **[100, 70, 90, 50, 45, 85, 80, 10, 20, 42, 44]**, 2 shifts.
 
     The element moved in could be too big for its new parent (needs shift-up) or too small for its new children (needs shift-down). You can't know which in advance, so `remove` calls both; one of them does nothing.
+
+    ```heap
+    array: 100 50 90 20 45 85 80 10 70 42 44
+    hl: 8
+    title: remove 15; last element 70 fills index 8
+    ---
+    array: 100 50 90 20 45 85 80 10 70 42 44
+    hl: 8
+    swap: 3 8
+    title: 70 > parent 20 → swap
+    ---
+    array: 100 50 90 70 45 85 80 10 20 42 44
+    hl: 3
+    swap: 1 3
+    title: 70 > parent 50 → swap
+    ---
+    array: 100 70 90 50 45 85 80 10 20 42 44
+    new: 1
+    title: 70 ≤ parent 100 → stop
+    ```
 
 - id: hp-new-minheap
   source: new
@@ -209,6 +546,11 @@
 
     Final: **[1, 4, 2, 9, 8, 7, 6]**
 
+    ```heap
+    array: 1 4 2 9 8 7 6
+    title: final min-heap: every parent ≤ its children
+    ```
+
 - id: hp-new-complexity
   source: new
   lesson: heap
@@ -218,6 +560,12 @@
     getMax **O(1)**; insert, extractMax, remove(i), shiftUp, shiftDown **O(log n)**: they travel at most the height ⌊log₂ n⌋.
 
     In an unsorted array, finding or removing the max is O(n). In a sorted array, inserting is O(n) because of shifting. A heap does both in O(log n).
+
+    ```heap
+    array: 90 70 80 20 10 50 60 15 5 8 7 3 1 2 4
+    hl: 0 1 4 9
+    title: every operation walks at most one root-to-leaf path: ⌊log₂ 15⌋ = 3 levels
+    ```
 
 - id: hp-new-shiftdown-code
   source: new
@@ -241,6 +589,13 @@
 
     A node may have no children, or only a left child. Index 2i+1 or 2i+2 may be past the end of the array, and reading it would go out of bounds.
 
+    ```heap
+    array: 50 30 40 20
+    hl: 1
+    new: 3
+    title: index 1 has only a left child (3); its right child 2·1+2 = 4 is past the end (n = 4)
+    ```
+
 - id: hp-new-complete-count
   source: new
   lesson: heap
@@ -248,6 +603,16 @@
     A heap has height 4. What is the fewest and the most elements it can hold? What array size should you reserve?
   a: |
     A complete tree of height h has between 2^h and 2^(h+1) − 1 nodes: **16 to 31**. Reserve **31** slots.
+
+    ```tree
+    compare
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+    hl: 16
+    title: height 4, fewest: 2⁴ = 16 (one node on the last level)
+    ---
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+    title: height 4, most: 2⁵ − 1 = 31
+    ```
 
 - id: hp-new-priority
   source: new
@@ -258,3 +623,9 @@
     Each element has a priority, and the **highest-priority** element is served first, instead of FIFO order. It's usually implemented with a binary heap.
 
     Uses: CPU scheduling by priority, emergency-room triage, Dijkstra's shortest path, event simulation.
+
+    ```heap
+    array: 9 7 8 3 5 1 4
+    hl: 0
+    title: priorities in a max-heap: the next to serve (9) is always at the root, O(1) to see, O(log n) to remove
+    ```

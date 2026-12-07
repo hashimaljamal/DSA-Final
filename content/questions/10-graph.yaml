@@ -17,6 +17,12 @@
 
     The answer key writes the list column simply as **N** for all three.
 
+    ```graph
+    edges: 0-1 0-2 1-3 2-3
+    pos: 0 0 0, 1 1.2 0, 2 0 1.2, 3 1.2 1.2
+    title: matrix: 4×4 grid of 0/1 · list: 0: 1, 2 · 1: 0, 3 · 2: 0, 3 · 3: 1, 2
+    ```
+
 - id: gr-final-q2
   source: final
   lesson: graph
@@ -27,6 +33,17 @@
     **Answer the course expects: 7 = n − 1.** A connected graph on n vertices needs at least n − 1 edges, and exactly n − 1 with no cycles is a tree. The lecture says this directly.
 
     Note: strictly speaking, 7 edges are *necessary* but don't *guarantee* connectivity (they could form a cycle in one part and leave a vertex isolated). The number that forces connectivity is C(7, 2) + 1 = **22**, because K₇ plus an isolated vertex has 21 edges and is still disconnected. If you have room on the exam, write 7 and mention this.
+
+    ```graph
+    compare
+    edges: 1-2 2-3 3-4 4-5 5-6 6-7 7-8
+    pos: 1 0 0, 2 1 0, 3 2 0, 4 3 0, 5 3 1, 6 2 1, 7 1 1, 8 0 1
+    title: 7 edges can connect 8 vertices (a path)
+    ---
+    edges: 1-2 2-3 3-1 4-5 5-6 6-4 7-8
+    pos: 1 0 0, 2 1 0, 3 0.5 0.9, 4 2 0, 5 3 0, 6 2.5 0.9, 7 1.2 1.7, 8 2.2 1.7
+    title: …but 7 edges can also leave it disconnected
+    ```
 
 - id: gr-final-q3
   source: final
@@ -52,6 +69,14 @@
 
     Each is O(V).
 
+    ```graph
+    edges: a>b a>c a>d b>c c>d
+    pos: a 0 0, b 1.4 0, c 1.4 1.2, d 0 1.2
+    hl: c
+    labels: c=2
+    title: c: out-degree 1 (row c), in-degree 2 (column c: from a and b)
+    ```
+
 - id: gr-final-q4
   source: final
   lesson: graph
@@ -66,6 +91,15 @@
     1. V² = **10,000** cells.
     2. 2E = **240** entries (each undirected edge appears in both lists), plus **100** list heads.
     3. **Adjacency list.** The graph is sparse (E ≈ V), so the matrix would be almost all zeros and waste memory.
+
+    ```graph
+    compare
+    edges: A-B B-C C-D D-E E-A A-F
+    title: sparse: few edges per vertex → list
+    ---
+    edges: A-B A-C A-D A-E B-C B-D B-E C-D C-E D-E
+    title: dense: almost every pair → matrix
+    ```
 
 - id: gr-final-q5
   source: final
@@ -91,6 +125,14 @@
     | Complexity | O(n) | O(V + E) with adjacency lists |
     | Output | Level-order traversal | A **BFS tree** rooted at the source |
 
+    ```graph
+    edges: A-B A-C B-D C-D D-E
+    pos: A 0 0, B 1 0, C 0 1, D 1 1, E 2 1
+    labels: A=1 B=2 C=3 D=4 E=5
+    hledges: A-B A-C B-D D-E
+    title: BFS from A on a graph with a cycle: D is reachable from B and C but is enqueued once (marked when enqueued)
+    ```
+
 - id: gr-lec-bfs-2
   source: lecture
   lesson: graph
@@ -101,6 +143,11 @@
     2: 8, 1, 4 · 8: 2, 0, 9 · 1: 3, 7, 9, 2 · 4: 2, 3 · 0: 8 · 9: 8, 1 · 3: 4, 5, 1 · 7: 1, 6 · 5: 3 · 6: 7
 
     Show the queue after each dequeue, the visit order, and the BFS tree.
+
+    ```graph
+    edges: 2-8 2-1 2-4 8-0 8-9 1-3 1-7 1-9 4-3 3-5 7-6
+    pos: 2 2 0, 8 0.6 1, 1 2 1, 4 3.4 1, 0 0 2, 9 1.2 2, 7 2.2 2, 3 3.2 2, 6 2.2 3, 5 3.2 3
+    ```
   a: |
     | Dequeue | Enqueued (marked visited) | Queue |
     | --- | --- | --- |
@@ -118,12 +165,26 @@
     Visit order: **2 8 1 4 0 9 3 7 5 6**.
     BFS tree: 2 → 8, 1, 4; 8 → 0, 9; 1 → 3, 7; 3 → 5; 7 → 6. It gives the shortest (fewest-edge) path from 2 to every vertex.
 
+    ```graph
+    edges: 2-8 2-1 2-4 8-0 8-9 1-3 1-7 1-9 4-3 3-5 7-6
+    pos: 2 2 0, 8 0.6 1, 1 2 1, 4 3.4 1, 0 0 2, 9 1.2 2, 7 2.2 2, 3 3.2 2, 6 2.2 3, 5 3.2 3
+    hl: 2
+    labels: 2=1 8=2 1=3 4=4 0=5 9=6 3=7 7=8 5=9 6=10
+    hledges: 2-8 2-1 2-4 8-0 8-9 1-3 1-7 3-5 7-6
+    title: badge = visit order; highlighted edges = BFS tree
+    ```
+
 - id: gr-lec-paths
   source: lecture
   lesson: graph
   ref: Slides 7, 9
   q: |
     The graph has V = {a, b, c, d, e} and E = {(a,b), (a,c), (a,d), (b,e), (c,d), (c,e), (d,e)}. Classify each: abedc, bca, abec, cdec, abeda, abeceda.
+
+    ```graph
+    edges: a-b a-c a-d b-e c-d c-e d-e
+    pos: a 0 0, b 1.5 0, c 0.75 0.8, d 0 1.6, e 1.5 1.6
+    ```
   a: |
     | Sequence | Classification |
     | --- | --- |
@@ -136,6 +197,24 @@
 
     Note on abec: the slide marks it "NOT a path". But with the edge list as given, a–b, b–e and e–c all exist, so it is a path. The slide's figure probably differs slightly from its edge list. On the exam, check every consecutive pair against the edges you are given.
 
+    ```graph
+    compare
+    edges: a-b a-c a-d b-e c-d c-e d-e
+    pos: a 0 0, b 1.5 0, c 0.75 0.8, d 0 1.6, e 1.5 1.6
+    hledges: a-b b-e e-d d-a
+    title: abeda: simple cycle
+    ---
+    edges: a-b a-c a-d b-e c-d c-e d-e
+    pos: a 0 0, b 1.5 0, c 0.75 0.8, d 0 1.6, e 1.5 1.6
+    hledges: c-d d-e e-c
+    title: cdec: cycle
+    ---
+    edges: a-b a-c a-d b-e c-d c-e d-e
+    pos: a 0 0, b 1.5 0, c 0.75 0.8, d 0 1.6, e 1.5 1.6
+    hl: b c
+    title: bca: no b–c edge → not a path
+    ```
+
 - id: gr-lec-complete
   source: lecture
   lesson: graph
@@ -147,6 +226,11 @@
 
     Each of the n vertices connects to n − 1 others, but an undirected edge gets counted from both ends, so we divide by 2.
 
+    ```graph
+    edges: 1-2 1-3 1-4 1-5 1-6 2-3 2-4 2-5 2-6 3-4 3-5 3-6 4-5 4-6 5-6
+    title: K₆: every pair joined, 6·5/2 = 15 edges
+    ```
+
 - id: gr-lec-sparse-dense
   source: lecture
   lesson: graph
@@ -156,6 +240,15 @@
   a: |
     - Sparse: m ≈ n → O(n + n) = **O(n)**
     - Dense: m ≈ n² → O(n + n²) = **O(n²)**
+
+    ```graph
+    compare
+    edges: 1-2 2-3 3-4 4-5 5-6 6-1
+    title: sparse: m ≈ n (6 vertices, 6 edges)
+    ---
+    edges: 1-2 1-3 1-4 1-5 1-6 2-3 2-4 2-5 2-6 3-4 3-5 3-6 4-5 4-6 5-6
+    title: dense: m ≈ n² (15 edges)
+    ```
 
 - id: gr-lec-matrix-read
   source: lecture
@@ -169,6 +262,17 @@
     - (c) Directed: the number of 1s. Undirected: the number of 1s ÷ 2.
     - (d) Row i: every j with A[i][j] = 1.
 
+    ```graph
+    compare
+    edges: A-B A-C B-C
+    pos: A 0 0, B 1.2 0, C 0.6 1
+    title: undirected → symmetric matrix; 6 ones / 2 = 3 edges
+    ---
+    edges: A>B A>C B>C
+    pos: A 0 0, B 1.2 0, C 0.6 1
+    title: directed → not symmetric; 3 ones = 3 edges
+    ```
+
 - id: gr-lec-weighted
   source: lecture
   lesson: graph
@@ -177,6 +281,12 @@
     In a weighted adjacency matrix, why do we store ∞ rather than 0 for "no edge"?
   a: |
     In a weighted graph, 0 would mean an edge with weight (cost or distance) **0**. ∞ means there is no connection, i.e. undefined or unreachable. The diagonal is 0 (the cost to stay put).
+
+    ```graph
+    edges: A-B:6 A-C:7 A-D:5 B-C:4 C-D:3
+    pos: A 0 0, B 1.6 0, C 1.6 1.3, D 0 1.3
+    title: no B–D edge → A[B][D] = ∞ (0 would mean a free road)
+    ```
 
 - id: gr-lec-connectivity
   source: lecture
@@ -191,11 +301,27 @@
 
     **Yes.** For example A → B → C is weakly connected, but there's no path from C back to A, so it isn't strongly connected.
 
+    ```graph
+    compare
+    edges: A>B B>C
+    pos: A 0 0, B 1.2 0, C 2.4 0
+    title: weakly connected only: no path back from C
+    ---
+    edges: A>B B>C C>A
+    pos: A 0 0, B 1.2 0, C 0.6 1
+    title: strongly connected: every vertex reaches every other
+    ```
+
 - id: gr-new-build-reps
   source: new
   lesson: graph
   q: |
     An undirected graph has vertices 0–4 and edges (0,1), (0,4), (1,2), (1,3), (1,4), (2,3), (3,4). Write its adjacency matrix and adjacency list, and give each vertex's degree.
+
+    ```graph
+    edges: 0-1 0-4 1-2 1-3 1-4 2-3 3-4
+    pos: 0 0 0, 1 1.3 0, 2 2.4 0.6, 3 1.3 1.3, 4 0 1.3
+    ```
   a: |
     | | 0 | 1 | 2 | 3 | 4 |
     | --- | --- | --- | --- | --- | --- |
@@ -209,11 +335,23 @@
 
     Degrees: 0 → 2, 1 → 4, 2 → 2, 3 → 3, 4 → 3. The sum is 14 = 2 × 7 edges ✔ (handshake rule).
 
+    ```graph
+    edges: 0-1 0-4 1-2 1-3 1-4 2-3 3-4
+    pos: 0 0 0, 1 1.3 0, 2 2.4 0.6, 3 1.3 1.3, 4 0 1.3
+    labels: 0=2 1=4 2=2 3=3 4=3
+    title: degree of each vertex (badge); sum 14 = 2 × 7
+    ```
+
 - id: gr-new-digraph-degrees
   source: new
   lesson: graph
   q: |
     A digraph has edges A→B, A→C, B→C, C→A, C→D, D→B. Give each vertex's in-degree and out-degree, and check that both columns add up to the number of edges.
+
+    ```graph
+    edges: A>B A>C B>C C>A C>D D>B
+    pos: A 0 0, B 1.4 0, C 0.7 1.1, D 2.1 1.1
+    ```
   a: |
     | Vertex | In | Out |
     | --- | --- | --- |
@@ -225,6 +363,13 @@
 
     Both equal |E| = 6.
 
+    ```graph
+    edges: A>B A>C B>C C>A C>D D>B
+    pos: A 0 0, B 1.4 0, C 0.7 1.1, D 2.1 1.1
+    labels: A=1 B=2 C=2 D=1
+    title: in-degree of each vertex (badge)
+    ```
+
 - id: gr-new-bfs-trace
   source: new
   lesson: graph
@@ -234,6 +379,11 @@
     A: B, C · B: A, D, E · C: A, F · D: B · E: B, F, G · F: C, E · G: E
 
     Give the queue after each dequeue and the visit order. Then repeat starting from E.
+
+    ```graph
+    edges: A-B A-C B-D B-E C-F E-F E-G
+    pos: A 1 0, B 0.4 1, C 1.8 1, D 0 2, E 1 2, F 1.8 2, G 1 3
+    ```
   a: |
     **From A:**
 
@@ -252,6 +402,23 @@
     **From E:** E → enqueue B, F, G; B → A, D; F → C; then G, A, D, C.
     Order: **E B F G A D C**
 
+    ```graph
+    compare
+    edges: A-B A-C B-D B-E C-F E-F E-G
+    pos: A 1 0, B 0.4 1, C 1.8 1, D 0 2, E 1 2, F 1.8 2, G 1 3
+    hl: A
+    labels: A=1 B=2 C=3 D=4 E=5 F=6 G=7
+    hledges: A-B A-C B-D B-E C-F E-G
+    title: from A
+    ---
+    edges: A-B A-C B-D B-E C-F E-F E-G
+    pos: A 1 0, B 0.4 1, C 1.8 1, D 0 2, E 1 2, F 1.8 2, G 1 3
+    hl: E
+    labels: E=1 B=2 F=3 G=4 A=5 D=6 C=7
+    hledges: E-B E-F E-G B-A B-D F-C
+    title: from E
+    ```
+
 - id: gr-new-handshake
   source: new
   lesson: graph
@@ -261,6 +428,13 @@
     (a) The sum of degrees = 12 = 2|E| → **6 edges**.
 
     (b) **No.** The sum is 11, which is odd, but the sum of degrees must equal 2|E|, an even number.
+
+    ```graph
+    edges: A-B A-C A-D B-C B-E D-F
+    pos: A 0 0, B 1.4 0, C 0.7 1, D -0.6 1, E 2.1 1, F -0.6 2
+    labels: A=3 B=3 C=2 D=2 E=1 F=1
+    title: (a) one graph with degrees 3 3 2 2 1 1: sum 12 = 2 × 6 edges
+    ```
 
 - id: gr-new-storage
   source: new
@@ -273,6 +447,12 @@
 
     The list uses far less memory (the graph is sparse). The matrix answers the edge test in **O(1)**; the list needs O(deg u). If edge tests are rare, choose the list.
 
+    ```graph
+    edges: A-B B-C C-D A-E E-F F-G G-D B-F
+    pos: A 0 0, B 1 0, C 2 0, D 3 0, E 0 1, F 1 1, G 2 1
+    title: a road map is sparse: each intersection meets only a few roads
+    ```
+
 - id: gr-new-tree-vs-graph
   source: new
   lesson: graph
@@ -282,6 +462,18 @@
     A tree is a **connected graph with no cycles**, with exactly n − 1 edges.
 
     10 vertices and 12 edges is more than 9, so it **has cycles** and is not a tree. Removing **3** edges (one from each cycle, while keeping it connected) leaves a spanning tree with 9 edges.
+
+    ```graph
+    compare
+    edges: A-B A-C B-D B-E C-F
+    pos: A 1 0, B 0.4 1, C 1.6 1, D 0 2, E 0.8 2, F 1.6 2
+    title: tree: 6 vertices, 5 edges, no cycle
+    ---
+    edges: A-B A-C B-D B-E C-F E-F D-E
+    pos: A 1 0, B 0.4 1, C 1.6 1, D 0 2, E 0.8 2, F 1.6 2
+    hledges: E-F D-E
+    title: 7 edges: 2 extra → 2 cycles; remove one edge from each
+    ```
 
 - id: gr-new-bfs-code
   source: new
@@ -307,6 +499,13 @@
     }
     ```
 
+    ```graph
+    edges: 0-1 0-2 1-3 2-3 3-4
+    pos: 0 0 0.5, 1 1 0, 2 1 1, 3 2 0.5, 4 3 0.5
+    labels: 0=1 1=2 2=3 3=4 4=5
+    title: bfs(g, 0) → order 0 1 2 3 4 (3 is enqueued once, from 1)
+    ```
+
 - id: gr-new-terms
   source: new
   lesson: graph
@@ -320,6 +519,25 @@
     - **Weighted graph:** each edge carries a number (cost, distance, time).
     - **Sparse graph:** |E| = O(|V|) (dense: |E| = O(|V|²)).
 
+    ```graph
+    compare
+    edges: A-A A-B
+    pos: A 0 0, B 1.2 0
+    title: self-loop
+    ---
+    edges: A-B:4 B-C:2 A-C:7
+    pos: A 0 0, B 1.2 0, C 0.6 1
+    title: weighted
+    ---
+    edges: A-B B-C C-A
+    pos: A 0 0, B 1.2 0, C 0.6 1
+    title: cyclic
+    ---
+    edges: A-B B-C C-D
+    pos: A 0 0, B 1 0, C 2 0, D 3 0
+    title: acyclic
+    ```
+
 - id: gr-new-undirected-matrix-code
   source: new
   lesson: graph
@@ -328,3 +546,14 @@
   a: |
     - **addEdge:** undirected sets both `adj[u][v] = 1` and `adj[v][u] = 1`; directed sets only `adj[from][to] = 1`. Both reject invalid vertices and u == v (no self-loops).
     - **numEdges:** undirected counts only the upper triangle (j > i) so each edge is counted once; directed sums every cell.
+
+    ```graph
+    compare
+    edges: 0-1
+    pos: 0 0 0, 1 1.2 0
+    title: undirected addEdge(0,1): adj[0][1] = adj[1][0] = 1
+    ---
+    edges: 0>1
+    pos: 0 0 0, 1 1.2 0
+    title: directed addEdge(0,1): only adj[0][1] = 1
+    ```

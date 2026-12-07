@@ -8,6 +8,21 @@
     - **Depth:** the number of edges from the **root down to the node**. The root has depth 0. Depth = level.
     - **Height:** the number of edges on the **longest path from the node down to a leaf**. Every leaf has height 0.
 
+    ```tree
+    compare
+    nest: A(B(D,E(I,J),F),C(G(K),H))
+    hl: E
+    labels: A=0 B=1 C=1 D=2 E=2 F=2 G=2 H=2 I=3 J=3 K=3
+    path: A B E
+    title: depth (badge): E has depth 2 (A → B → E)
+    ---
+    nest: A(B(D,E(I,J),F),C(G(K),H))
+    hl: B
+    labels: A=3 B=2 C=2 D=0 E=1 F=0 G=1 H=0 I=0 J=0 K=0
+    path: B E I
+    title: height (badge): B has height 2 (B → E → I)
+    ```
+
 - id: tr-final-q2
   source: final
   lesson: trees
@@ -17,6 +32,12 @@
   a: |
     (a) **2^(h+1) − 1**  (b) **2^h**  (c) **2^h − 1**
 
+    ```tree
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    new: 8 9 10 11 12 13 14 15
+    title: h = 3: 2⁴ − 1 = 15 nodes, 2³ = 8 leaves (green), 2³ − 1 = 7 internal
+    ```
+
 - id: tr-final-q3
   source: final
   lesson: trees
@@ -25,6 +46,12 @@
     A perfect binary tree has 63 nodes. What is its height? How many nodes are at depth 5?
   a: |
     2^(h+1) − 1 = 63 → 2^(h+1) = 64 → **h = 5**. Depth 5 holds 2^5 = **32** nodes (all leaves).
+
+    ```tree
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    new: 8 9 10 11 12 13 14 15
+    title: same pattern at a smaller size: depth d holds 2^d nodes (depth 3 → 8); with 63 nodes, depth 5 holds 2⁵ = 32
+    ```
 
 - id: tr-final-q4
   source: final
@@ -36,6 +63,15 @@
     - **Every perfect tree is full:** in a perfect tree all leaves are on the same level, so every internal node has exactly 2 children.
     - **Not every full tree is perfect:** in a full tree each node has 0 or 2 children, but leaves can be at different depths (e.g. a root whose left child is a leaf and whose right child has two children).
 
+    ```tree
+    compare
+    array: A B C D E F G
+    title: perfect → also full
+    ---
+    nest: A(B,C(D,E))
+    title: full but not perfect (leaves B and D, E at different depths)
+    ```
+
 - id: tr-final-q9
   source: final
   lesson: trees
@@ -45,6 +81,15 @@
   a: |
     - Minimum: **⌊log₂ n⌋**, i.e. log₂(n + 1) − 1 rounded up, ≈ log n (perfect or complete tree).
     - Maximum: **n − 1** (a skewed tree: one node per level).
+
+    ```tree
+    compare
+    bst: 4 2 6 1 3 5 7
+    title: 7 nodes, minimum height 2 = ⌊log₂ 7⌋
+    ---
+    bst: 1 2 3 4 5 6 7
+    title: 7 nodes, maximum height 6 = n − 1
+    ```
 
 - id: tr-final-q10
   source: final
@@ -62,6 +107,12 @@
 
     A leaf gets 1 + max(−1, −1) = 0, as required. Every node is visited once → **O(n)**.
 
+    ```tree
+    nest: A(B(D,E),C(-,F(G,-)))
+    labels: A=3 B=1 C=2 D=0 E=0 F=1 G=0
+    title: height() returned at each node (badge); empty children return −1
+    ```
+
 - id: tr-final-q11
   source: final
   lesson: trees
@@ -71,6 +122,11 @@
   a: |
     Preorder visits the root then the left subtree; inorder visits the left subtree then the root. These can only match at every node if **no node has a left child**. The tree is **right-skewed** (or a single node).
 
+    ```tree
+    nest: 1(-,2(-,3(-,4)))
+    title: preorder 1 2 3 4 = inorder 1 2 3 4
+    ```
+
 - id: tr-final-q6
   source: final
   lesson: trees
@@ -79,6 +135,11 @@
     Traverse the tree breadth-first from A. List the visited nodes and the queue contents at each step.
 
     Tree: A has children B, G, C. B has children D, F. G has child N. C has child X. F has children W, R.
+
+    ```tree
+    nest: A(B(D,F(W,R)),G(N),C(X))
+    title: the tree
+    ```
   a: |
     | Visited | Queue |
     | --- | --- |
@@ -94,6 +155,12 @@
     | {…, W} | {R} |
     | {A, B, G, C, D, F, N, X, W, R} | { } |
 
+    ```tree
+    nest: A(B(D,F(W,R)),G(N),C(X))
+    labels: A=1 B=2 G=3 C=4 D=5 F=6 N=7 X=8 W=9 R=10
+    title: badge = order of dequeue (level by level, left to right)
+    ```
+
 - id: tr-lec-terms
   source: lecture
   lesson: trees
@@ -102,6 +169,10 @@
     Tree: A is the root with children B and C. B has children D, E, F; E has children I, J. C has children G, H; G has child K.
 
     Give: the leaves, the internal nodes, the degree of B and of the tree, the height of B, the height of the tree, the depth of K, the ancestors of K, and the descendants of B.
+
+    ```tree
+    nest: A(B(D,E(I,J),F),C(G(K),H))
+    ```
   a: |
     | Question | Answer |
     | --- | --- |
@@ -115,16 +186,43 @@
     | Ancestors of K | G, C, A |
     | Descendants of B | D, E, F, I, J |
 
+    ```tree
+    nest: A(B(D,E(I,J),F),C(G(K),H))
+    hl: A
+    new: D I J F K H
+    path: A C G K
+    title: leaves green · root blue · highlighted: path to K (depth 3)
+    ```
+
 - id: tr-lec-traversal-9
   source: lecture
   lesson: trees
   ref: Slide 43
   q: |
     Give the preorder, inorder and postorder traversals of this tree: 1 is the root with children 2 (left) and 7 (right). 2 has children 3 and 6. 3 has children 4 and 5. 7 has children 8 and 9.
+
+    ```tree
+    nest: 1(2(3(4,5),6),7(8,9))
+    ```
   a: |
     - Preorder: **1 2 3 4 5 6 7 8 9**
     - Inorder: **4 3 5 2 6 1 8 7 9**
     - Postorder: **4 5 3 6 2 8 9 7 1**
+
+    ```tree
+    compare
+    nest: 1(2(3(4,5),6),7(8,9))
+    labels: 1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8 9=9
+    title: preorder (badge = order)
+    ---
+    nest: 1(2(3(4,5),6),7(8,9))
+    labels: 4=1 3=2 5=3 2=4 6=5 1=6 8=7 7=8 9=9
+    title: inorder
+    ---
+    nest: 1(2(3(4,5),6),7(8,9))
+    labels: 4=1 5=2 3=3 6=4 2=5 8=6 9=7 7=8 1=9
+    title: postorder
+    ```
 
 - id: tr-lec-traversal-aj
   source: lecture
@@ -132,10 +230,29 @@
   ref: Slide 44
   q: |
     Tree: A has children B and C. B has children D and E; E has a left child H. C has children F and G; G has children I and J. Give all three depth-first traversals.
+
+    ```tree
+    nest: A(B(D,E(H,-)),C(F,G(I,J)))
+    ```
   a: |
     - Preorder: **A B D E H C F G I J**
     - Inorder: **D B H E A F C I G J**
     - Postorder: **D H E B F I J G C A**
+
+    ```tree
+    compare
+    nest: A(B(D,E(H,-)),C(F,G(I,J)))
+    labels: A=1 B=2 D=3 E=4 H=5 C=6 F=7 G=8 I=9 J=10
+    title: preorder
+    ---
+    nest: A(B(D,E(H,-)),C(F,G(I,J)))
+    labels: D=1 B=2 H=3 E=4 A=5 F=6 C=7 I=8 G=9 J=10
+    title: inorder
+    ---
+    nest: A(B(D,E(H,-)),C(F,G(I,J)))
+    labels: D=1 H=2 E=3 B=4 F=5 I=6 J=7 G=8 C=9 A=10
+    title: postorder
+    ```
 
 - id: tr-lec-array
   source: lecture
@@ -148,6 +265,13 @@
     - Parent of 10 = (10 − 1)/2 = 4.5 → **4** (integer division).
     - Parent of 9 = (9 − 1)/2 = **4**.
 
+    ```heap
+    array: A B C D F E X Y Z G H
+    hl: 4
+    new: 9 10
+    title: F at index 4 → children at 9 and 10; both have parent (9−1)/2 = (10−1)/2 = 4 (other letters are placeholders)
+    ```
+
 - id: tr-lec-perfect-15
   source: lecture
   lesson: trees
@@ -156,6 +280,11 @@
     (a) How many nodes does a perfect binary tree of height 3 have? (b) What is the height of a perfect binary tree with 15 nodes?
   a: |
     (a) 2^(3+1) − 1 = **15**  (b) log₂(15 + 1) − 1 = 4 − 1 = **3**
+
+    ```tree
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    title: perfect, height 3, 15 nodes
+    ```
 
 - id: tr-lec-shapes
   source: lecture
@@ -170,6 +299,21 @@
     - **Skewed:** every node has only a left child (left-skewed) or only a right child (right-skewed). The height is n − 1.
 
     The lecture calls **perfect** and **complete** trees balanced.
+
+    ```tree
+    compare
+    nest: A(B,C(D,E))
+    title: full
+    ---
+    array: A B C D E F G
+    title: perfect
+    ---
+    array: A B C D E F
+    title: complete
+    ---
+    nest: A(-,B(-,C(-,D)))
+    title: right-skewed
+    ```
 
 - id: tr-new-reconstruct
   source: new
@@ -186,6 +330,12 @@
 
     Postorder: **4 5 2 6 3 1**. Level order: **1 2 3 4 5 6**.
 
+    ```tree
+    nest: 1(2(4,5),3(6,-))
+    labels: 1=1 2=2 3=3 4=4 5=5 6=6
+    title: the tree (badge = level order)
+    ```
+
 - id: tr-new-expression
   source: new
   lesson: trees
@@ -200,6 +350,11 @@
 
     Value: 7 × 3 = 21.
 
+    ```tree
+    nest: ×(+(3,4),−(5,2))
+    title: expression tree: operators inside, operands at the leaves
+    ```
+
 - id: tr-new-complete-height
   source: new
   lesson: trees
@@ -211,6 +366,15 @@
     (b) Fewest = h + 1 = **5** (skewed); most = 2^5 − 1 = **31** (perfect)
 
     (c) 2^5 = **32**
+
+    ```tree
+    compare
+    nest: A(B(C(D(E,-),-),-),-)
+    title: height 4, fewest nodes: 5
+    ---
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+    title: height 4, most nodes: 31
+    ```
 
 - id: tr-new-count-leaves
   source: new
@@ -232,6 +396,13 @@
 
     Both combine the children's answers before finishing the node, so they work in **postorder**. O(n).
 
+    ```tree
+    nest: A(B(D,E),C(-,F))
+    new: D E F
+    labels: A=6 B=3 C=2 D=1 E=1 F=1
+    title: countNodes() returned at each node (badge); countLeaves() = 3 (green)
+    ```
+
 - id: tr-new-pre-post
   source: new
   lesson: trees
@@ -239,6 +410,15 @@
     In a binary tree, preorder and postorder are identical. What can the tree be?
   a: |
     Preorder starts with the root and postorder ends with it. For the sequences to be identical, the root must be both first and last, so the tree has **exactly one node** (or is empty).
+
+    ```tree
+    compare
+    nest: A
+    title: one node: pre = post = A
+    ---
+    nest: A(B,-)
+    title: two nodes: pre A B, post B A → differ
+    ```
 
 - id: tr-new-array-skewed
   source: new
@@ -249,6 +429,11 @@
     The right child of index i is at 2i + 2, so the nodes sit at indices 0, 2, 6, 14. The array needs **15 slots**, and **11 are wasted** (2^(h+1) − 1 slots for h + 1 nodes, with h = 3).
 
     A complete tree fills slots 0 … n−1 with no gaps (any empty slots are all at the very end), so nothing is wasted. That's why heaps use arrays.
+
+    ```heap
+    array: A - B - - - C - - - - - - - D
+    title: nodes at 0, 2, 6, 14: 15 slots for 4 nodes
+    ```
 
 - id: tr-new-bfs-code
   source: new
@@ -274,6 +459,12 @@
 
     A tree has no cycles and exactly one path to each node, so no node can be reached twice.
 
+    ```tree
+    nest: 1(2(4,5),3(6,7))
+    labels: 1=1 2=2 3=3 4=4 5=5 6=6 7=7
+    title: level order visits by depth, left to right (badge)
+    ```
+
 - id: tr-new-full-leaves
   source: new
   lesson: trees
@@ -284,6 +475,13 @@
 
     In general, a full binary tree with I internal nodes has I + 1 leaves.
 
+    ```tree
+    array: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    hl: 1 2 3 4 5 6 7
+    new: 8 9 10 11 12 13 14 15
+    title: one full tree with 7 internal (blue) → 8 leaves (green), 15 nodes, 14 edges
+    ```
+
 - id: tr-new-edges
   source: new
   lesson: trees
@@ -291,3 +489,15 @@
     A tree has 25 nodes. How many edges does it have? What happens if you add one more edge between two existing nodes?
   a: |
     **24** edges (n − 1). Adding any edge between existing nodes creates a **cycle**, so the structure is no longer a tree.
+
+    ```graph
+    compare
+    edges: A-B A-C B-D B-E
+    pos: A 1 0, B 0.4 1, C 1.6 1, D 0 2, E 0.8 2
+    title: tree: 5 nodes, 4 edges
+    ---
+    edges: A-B A-C B-D B-E D-E
+    pos: A 1 0, B 0.4 1, C 1.6 1, D 0 2, E 0.8 2
+    hledges: B-D D-E E-B
+    title: one more edge (D–E) → cycle B–D–E
+    ```

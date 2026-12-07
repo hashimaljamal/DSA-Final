@@ -29,6 +29,7 @@
     renderer: {
       code(code, lang) {
         const language = (lang || '').trim().toLowerCase();
+        if (window.Diagrams && window.Diagrams.langs.includes(language)) return window.Diagrams.render(language, code);
         if (language === 'latex' || language === 'math') {
           try {
             return '<div class="math-block">' +
