@@ -344,6 +344,24 @@ legend {
 .lec-prog { height: 3px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 3px; }
 .lec-prog span { display: block; height: 100%; background: var(--good); }
 
+.course-prog { margin: 0 6px 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); }
+.course-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.course-pct { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.course-time { font-size: 12.5px; color: var(--muted); font-weight: 600; text-align: right; }
+.course-track { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 8px 0 6px; }
+.course-track span { display: block; height: 100%; width: 0; background: var(--good); border-radius: 99px; transition: width .3s; }
+.course-count { font-size: 12px; color: var(--muted); }
+.lec-row { position: relative; }
+.lec-row .lec-item { padding-right: 38px; }
+.lec-mark {
+  position: absolute; right: 8px; top: 9px; width: 22px; height: 22px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid var(--border); background: var(--surface); color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+  display: grid; place-items: center;
+}
+.lec-mark:hover { border-color: var(--good); }
+.lec-row.done .lec-mark { background: var(--good); border-color: var(--good); }
+[data-theme="dark"] .lec-row.done .lec-mark { color: #0b1220; }
+.lec-row.done .lec-sub { color: var(--good); }
 .lec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .lec-kicker { font-size: 13px; color: var(--muted); font-weight: 600; }
 .lec-title { font-size: 26px; line-height: 1.2; margin: 2px 0 0; }

@@ -33,25 +33,87 @@
   }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  /* ---------- lecture list ---------- */
+  /* ---------- lecture list & progress ---------- */
+  const isDone = lec => (watched[lec.id] || 0) >= lec.duration * 0.95;
+  const pctOf = lec => Math.min(100, Math.round(100 * (watched[lec.id] || 0) / (lec.duration || 1)));
+  function fmtLong(t) {
+    t = Math.round(t / 60);
+    const h = Math.floor(t / 60), m = t % 60;
+    return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m`;
+  }
+
   function renderList() {
     const ol = $('lec-list');
     ol.innerHTML = '';
     L.forEach(lec => {
       const li = document.createElement('li');
+      li.className = 'lec-row';
+      li.dataset.id = lec.id;
       const b = document.createElement('button');
       b.className = 'lec-item' + (current && current.id === lec.id ? ' active' : '');
       b.setAttribute('aria-current', current && current.id === lec.id ? 'true' : 'false');
-      const pct = Math.min(100, Math.round(100 * (watched[lec.id] || 0) / (lec.duration || 1)));
       b.innerHTML =
         `<span class="lec-num">${esc(lec.num)}</span>` +
         `<span class="lec-meta"><span class="lec-name">${esc(lec.title)}</span>` +
-        `<span class="lec-sub">${fmt(lec.duration)}${pct >= 95 ? ' · ✓ watched' : pct > 0 ? ' · ' + pct + '%' : ''}</span>` +
-        `<span class="lec-prog"><span style="width:${pct}%"></span></span></span>`;
+        `<span class="lec-sub"></span>` +
+        `<span class="lec-prog"><span></span></span></span>`;
       b.addEventListener('click', () => load(lec.id, true));
-      li.appendChild(b);
+      const t = document.createElement('button');
+      t.className = 'lec-mark';
+      t.addEventListener('click', e => { e.stopPropagation(); setWatched(lec, !isDone(lec)); });
+      li.append(b, t);
       ol.appendChild(li);
     });
+    updateProgress();
+  }
+
+  /* Refresh every progress display without rebuilding the list (keeps keyboard focus). */
+  function updateProgress() {
+    let total = 0, seen = 0, done = 0;
+    L.forEach(lec => {
+      total += lec.duration;
+      seen += Math.min(lec.duration, watched[lec.id] || 0);
+      if (isDone(lec)) done++;
+      const li = document.querySelector(`#lec-list .lec-row[data-id="${lec.id}"]`);
+      if (!li) return;
+      const pct = pctOf(lec), d = isDone(lec);
+      li.classList.toggle('done', d);
+      li.querySelector('.lec-sub').textContent = fmt(lec.duration) + (d ? ' · ✓ watched' : pct > 0 ? ' · ' + pct + '%' : '');
+      li.querySelector('.lec-prog span').style.width = (d ? 100 : pct) + '%';
+      const t = li.querySelector('.lec-mark');
+      t.textContent = d ? '✓' : '';
+      t.title = d ? 'Mark as unwatched' : 'Mark as watched';
+      t.setAttribute('aria-label', `${t.title}: ${lec.title}`);
+      t.setAttribute('aria-pressed', String(d));
+    });
+    const pct = total ? Math.round(100 * seen / total) : 0;
+    $('course-pct').textContent = pct + '%';
+    $('course-bar').style.width = (total ? 100 * seen / total : 0) + '%';
+    $('course-bar').parentElement.setAttribute('aria-valuenow', String(pct));
+    $('course-time').textContent = `${fmtLong(seen)} of ${fmtLong(total)} watched`;
+    $('course-count').textContent = `${done} of ${L.length} lectures done · ${fmtLong(total - seen)} left`;
+    const show = document.querySelector('#panel-lectures .show-side');
+    if (show) show.lastChild.textContent = `Lectures · ${pct}% watched`;
+    if (current) {
+      const d = isDone(current);
+      const mb = $('lec-mark');
+      mb.textContent = d ? '✓ Watched' : 'Mark as watched';
+      mb.setAttribute('aria-pressed', String(d));
+      mb.title = d ? 'Click to mark this lecture as unwatched' : 'Mark this lecture as fully watched';
+    }
+  }
+
+  function setWatched(lec, done) {
+    if (done) {
+      watched[lec.id] = lec.duration;
+    } else {
+      watched[lec.id] = 0;
+      positions[lec.id] = 0;
+      if (current && current.id === lec.id && video) { video.pause(); video.currentTime = 0; }
+    }
+    store.set('lecPos', positions);
+    store.set('lecMax', watched);
+    updateProgress();
   }
 
   /* ---------- speed ---------- */
@@ -143,7 +205,7 @@
     });
     video.addEventListener('timeupdate', onTime);
     video.addEventListener('pause', savePos);
-    video.addEventListener('ended', () => { watched[lec.id] = lec.duration; savePos(); renderList(); });
+    video.addEventListener('ended', () => { watched[lec.id] = lec.duration; savePos(); updateProgress(); });
 
     renderTranscript();
     renderList();
@@ -155,6 +217,7 @@
 
   function savePos() {
     if (!video || !current) return;
+    if (video.currentTime < 1 && !(positions[current.id] > 1)) return;   // nothing played yet (or just reset)
     positions[current.id] = video.currentTime;
     watched[current.id] = Math.max(watched[current.id] || 0, video.currentTime);
     store.set('lecPos', positions);
@@ -211,7 +274,7 @@
       }
     }
     const now = Date.now();
-    if (now - saveTimer > 5000) { saveTimer = now; savePos(); }
+    if (now - saveTimer > 5000) { saveTimer = now; savePos(); updateProgress(); }
   }
 
   function search() {
@@ -259,6 +322,7 @@
     $('lec-fwd').addEventListener('click', () => { if (video) video.currentTime += 10; });
     $('lec-prev').addEventListener('click', () => { const i = L.indexOf(current); if (i > 0) load(L[i - 1].id, true); });
     $('lec-next').addEventListener('click', () => { const i = L.indexOf(current); if (i < L.length - 1) load(L[i + 1].id, true); });
+    $('lec-mark').addEventListener('click', () => current && setWatched(current, !isDone(current)));
     $('lec-notes').addEventListener('click', () => window.DSA && window.DSA.openNotes(current.notes));
     $('lec-practice').addEventListener('click', () => window.DSA && window.DSA.openPractice(current.lesson));
     $('tx-search').addEventListener('input', search);

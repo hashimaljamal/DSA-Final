@@ -50,6 +50,11 @@
   <section class="panel" id="panel-lectures" role="tabpanel" hidden>
     <div class="lec-layout">
       <aside class="lec-list-wrap" aria-label="Lecture list" data-side="Lectures">
+        <div class="course-prog" aria-label="Course progress">
+          <div class="course-top"><span class="course-pct" id="course-pct">0%</span><span class="course-time" id="course-time"></span></div>
+          <div class="course-track" role="progressbar" aria-label="Total watched" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="course-bar"></span></div>
+          <div class="course-count" id="course-count"></div>
+        </div>
         <ol class="lec-list" id="lec-list"></ol>
       </aside>
       <div class="lec-main">
@@ -59,6 +64,7 @@
             <h1 class="lec-title" id="lec-title">Loading…</h1>
           </div>
           <div class="lec-links">
+            <button class="btn toggle" id="lec-mark" aria-pressed="false">Mark as watched</button>
             <button class="btn" id="lec-notes">Open notes</button>
             <button class="btn" id="lec-practice">Practice this lesson</button>
           </div>
