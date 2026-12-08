@@ -189,6 +189,7 @@ def main() -> int:
     content = {
         "notes": (CONTENT / "notes.md").read_text(encoding="utf-8"),
         "summary": (CONTENT / "summary.md").read_text(encoding="utf-8"),
+        "structures": (CONTENT / "structures.md").read_text(encoding="utf-8"),
         "cheatsheet": (CONTENT / "cheatsheet.md").read_text(encoding="utf-8"),
     }
     out = (

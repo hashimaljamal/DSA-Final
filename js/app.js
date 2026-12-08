@@ -70,7 +70,7 @@
   }
 
   /* ---------- browser-tab title: shows what you're looking at ---------- */
-  const TAB_LABEL = { notes: 'Notes', lectures: 'Lectures', materials: 'Material', practice: 'Practice', summary: 'Summary', cheatsheet: 'Cheat sheet' };
+  const TAB_LABEL = { notes: 'Notes', lectures: 'Lectures', materials: 'Material', practice: 'Practice', summary: 'Summary', structures: 'Structures', cheatsheet: 'Cheat sheet' };
   const titleDetail = {};
   let currentTab = null;
   function setTitle(tab, detail) {
@@ -129,7 +129,7 @@
   }
 
   /* ---------- tabs ---------- */
-  const TABS = ['notes', 'lectures', 'materials', 'practice', 'summary', 'cheatsheet'];
+  const TABS = ['notes', 'lectures', 'materials', 'practice', 'summary', 'structures', 'cheatsheet'];
   /* ---------- collapsible sidebars (Notes, Lectures, Material, Summary; Practice has its own) ---------- */
   const CHEV = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
   const smallScreen = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
@@ -194,6 +194,10 @@
         const q = filter.value.trim().toLowerCase();
         links.forEach(([h, a]) => { a.style.display = !q || a.textContent.toLowerCase().includes(q) ? '' : 'none'; });
       });
+    } else if (name === 'structures') {
+      const body = document.getElementById('structures-body');
+      render(C.structures, body, 'st');
+      buildToc(body, document.getElementById('structures-toc-list'), 'structures');
     } else if (name === 'summary') {
       const body = document.getElementById('summary-body');
       render(C.summary, body, 's');

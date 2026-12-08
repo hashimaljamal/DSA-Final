@@ -27,6 +27,7 @@
       <button role="tab" data-tab="materials" aria-selected="false">Material</button>
       <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
       <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
+      <button role="tab" data-tab="structures" aria-selected="false">Structures</button>
       <button role="tab" data-tab="cheatsheet" aria-selected="false">Cheat sheet</button>
     </nav>
     <button class="icon-btn" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
@@ -226,6 +227,14 @@
     <div class="doc-layout">
       <aside class="toc" aria-label="Summary contents" data-side="Contents"><nav id="summary-toc-list"></nav></aside>
       <article class="prose" id="summary-body"></article>
+    </div>
+  </section>
+
+  <!-- STRUCTURES -->
+  <section class="panel" id="panel-structures" role="tabpanel" hidden>
+    <div class="doc-layout">
+      <aside class="toc" aria-label="Structures contents" data-side="Contents"><nav id="structures-toc-list"></nav></aside>
+      <article class="prose" id="structures-body"></article>
     </div>
   </section>
 
